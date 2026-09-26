@@ -1030,9 +1030,9 @@ export const SCHEME_ROWS: SchemeRow[] = [
     group: "loanwords"
   },
   {
-    roman: "rZyab",
-    bangla: "র‌্যাব",
-    note: "rZy writes the ZWNJ-separated <span lang='bn'>র‌্য</span> used in loanword spellings",
+    roman: "rZab",
+    bangla: "র‍্যাব",
+    note: "rZ writes the ZWJ-joined <span lang='bn'>র‍্য</span> used in loanword spellings",
     group: "loanwords"
   },
   {

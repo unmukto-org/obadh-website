@@ -52,12 +52,12 @@ export const SITE = {
   license: 'MIT',
   /** Keep in step with the repos. */
   versions: {
-    engine: '0.9.3',
+    engine: '0.9.4',
     ios: '0.1.0',
     macos: '1.0',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
-  privacyUpdated: '2026-08-15',
+  privacyUpdated: '2026-09-25',
   /** Deployment targets, from each app's project.yml. */
   minOS: {
     ios: '18',

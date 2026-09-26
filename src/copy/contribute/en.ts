@@ -169,7 +169,7 @@ export const contribute: BlockContent = {
         {
           name: 'The rules themselves',
           meta: 'data/rules/',
-          body: '<code>data/conjuncts.csv</code> carries 352 conjuncts with their components and an example word each. If you think a rule is wrong, that is a bug report with a linguistics argument attached, and it is welcome. Aliases are not added because another keyboard accepts them.',
+          body: '<code>data/conjuncts.csv</code> carries 351 conjuncts with their components and an example word each. If you think a rule is wrong, that is a bug report with a linguistics argument attached, and it is welcome. Aliases are not added because another keyboard accepts them.',
         },
         {
           name: 'The apps in Bangla',

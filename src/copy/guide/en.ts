@@ -190,8 +190,8 @@ export const guide: GuideContent = {
       body: [
         '<code>q</code> and <code>x</code> have no Bangla sound of their own, and neither is left as Latin. Each takes the convention Bangla writing already settled on: <code>q</code> is <span lang="bn">ক</span> and <code>x</code> is the <span lang="bn">ক্স</span> cluster.',
         'Standing alone, <code>w</code> is the <span lang="bn">ওয়</span> glide, and <code>aY</code> is the <span lang="bn">অ্যা</span> most borrowed words need.',
-        // The two Bangla strings below differ by one U+200C: র‌্য carries the ZWNJ, র্য does not.
-        '<code>rZy</code> is a narrow signal with one job. It writes the ZWNJ-separated <span lang="bn">র‌্য</span> used in spellings like <span lang="bn">র‌্যাব</span>, which is a different shape from the true conjunct <span lang="bn">র্য</span>. Elsewhere a stray <code>Z</code> folds to <span lang="bn">য</span>, so <code>namaZ</code> gives <span lang="bn">নামায</span>.',
+        // The two Bangla strings below differ by one U+200D: র‍্য carries the ZWJ, র্য does not.
+        '<code>rZ</code> is a narrow signal with one job. It writes the ZWJ-joined <span lang="bn">র‍্য</span> used in spellings like <span lang="bn">র‍্যাব</span>, which is a different shape from the true conjunct <span lang="bn">র্য</span>. Elsewhere a stray <code>Z</code> folds to <span lang="bn">য</span>, so <code>namaZ</code> gives <span lang="bn">নামায</span>.',
       ],
     },
 
@@ -211,6 +211,7 @@ export const guide: GuideContent = {
       short: '<span lang="bn">খণ্ড ত</span>',
       body: [
         'You will rarely type this one by hand, because <code>ts</code> already composes it. Reach for the explicit form at the end of a word, where nothing follows to trigger it: <code>t</code> and two backticks.',
+        'The iPhone and iPad keyboard takes <code>tq</code> for it as well, since a backtick is two layers down on a phone. One backspace after it leaves you with <code>t</code>.',
       ],
     },
   ],

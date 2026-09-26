@@ -76,7 +76,7 @@ export const home: HomeContent = {
       {
         id: 'corrections',
         heading: 'You keep the last say',
-        body: 'Your spelling comes up first, the correction beside it. Nothing changes under your fingers.',
+        body: 'Both spellings sit in the strip, and taking either is one tap.',
       },
       {
         id: 'learns',

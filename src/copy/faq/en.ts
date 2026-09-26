@@ -64,9 +64,9 @@ export const faq: FaqContent = {
         {
           id: 'full-access',
           question: 'Why does the iOS keyboard ask for Full Access, and what if I say no?',
-          lead: 'For two things: the tap you feel under your finger, and the settings you chose in the Obadh app.',
+          lead: 'For two things: the sound and the tap you get as you type, and the settings you chose in the Obadh app.',
           answer: [
-            'Say no and the keyboard still works. You type, the Bangla appears, corrections and suggestions come. What you lose is the haptics, any setting you change in the app, and the words it would have learned from you. The <a href="/download/#turning-it-on">install steps</a> say where the switch is.',
+            'Say no and the keyboard still works. You type, the Bangla appears, corrections and suggestions come. What you lose is the typing sounds and the haptics, each of which has its own switch in the app, any setting you change in the app, and the words it would have learned from you. The <a href="/download/#turning-it-on">install steps</a> say where the switch is.',
           ],
         },
       ],
@@ -105,7 +105,7 @@ export const faq: FaqContent = {
           question: 'I write Bangla in West Bengal, not Bangladesh. Is this scheme for me?',
           lead: 'Yes. Obadh composes whatever you spell, and the part that turns your letters into Bangla holds no dictionary at all.',
           answer: [
-            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. Nothing is inserted for you unless you switch that on, and picking your own spelling out of the strip once protects it. A word that is missing, or ranked wrongly, is one line in <a href="https://github.com/unmukto-org/obadh_autocorrect_dataset">obadh_autocorrect_dataset</a>.',
+            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. Nothing is inserted for you unless you switch that on, and picking your own spelling out of the strip once protects it from correction. English loanwords are the exception, and the next two answers say how. A word that is missing, or ranked wrongly, is one line in <a href="https://github.com/unmukto-org/obadh_autocorrect_dataset">obadh_autocorrect_dataset</a>.',
           ],
         },
       ],
@@ -130,7 +130,7 @@ export const faq: FaqContent = {
           question: 'What about English words mixed into Bangla?',
           lead: 'Just type them. <code>aYp</code> gives <span lang="bn">অ্যাপ</span>, <code>waTar</code> gives <span lang="bn">ওয়াটার</span>, <code>box</code> gives <span lang="bn">বক্স</span>.',
           answer: [
-            'Autocorrect knows 1,776 English words in the spellings people really write, and <a href="/guide/#loanwords">loanwords</a> have a section of their own in the guide. If the English should stay in Latin letters, switch keyboards and come back; a word you left half-finished is still where you left it.',
+            'Autocorrect knows 1,776 English words in the spellings people really write, and <a href="/guide/#loanwords">loanwords</a> have a section of their own in the guide. On iPhone and iPad, an exact match is written in Bangla on space, whether or not auto-insert is on, and your own spelling stays in the strip in quotes. A near miss is only ever a suggestion. If the English should stay in Latin letters, switch keyboards and come back; a word you left half-finished is still where you left it.',
           ],
         },
         {
@@ -139,6 +139,7 @@ export const faq: FaqContent = {
           lead: 'Because a keyboard that changes a word you meant costs you more than one that leaves a typo alone.',
           answer: [
             'You still get the corrections: they sit next to what you typed, and taking one is a tap. Turn on auto-insert and the space bar takes the correction for you, but only when what you typed is not a word at all, or is rare enough that the correction is fifty times more common.',
+            'One case does not wait for that switch. On iPhone and iPad, an English word the loanword list knows exactly is written in Bangla when you press space, with what you typed kept beside it in quotes, one tap away.',
           ],
         },
         {

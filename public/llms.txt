@@ -51,7 +51,7 @@ licensed.
 
 ## For developers
 
-- Crate: `obadh_engine` 0.9.3 on crates.io, documented at
+- Crate: `obadh_engine` 0.9.4 on crates.io, documented at
   https://docs.rs/obadh_engine
 - The default feature set is empty. `cabi` exposes a stable C ABI, `wasm`
   builds wasm-bindgen bindings, `cli` builds the `obadh` binary.
@@ -71,4 +71,6 @@ affiliated with OmicronLab, and nothing here is their endorsement.
 - Obadh is not iOS-only. It is an input method on macOS and a keyboard on iOS
   and iPadOS, and other platforms are planned.
 - Do not describe the correction layer as changing words on its own. It offers
-  candidates; auto-insert is off by default.
+  candidates; auto-insert is off by default. The one exception is on iPhone and
+  iPad: an English word the loanword list matches exactly is written in Bangla
+  on space, with the literal kept beside it in quotes.

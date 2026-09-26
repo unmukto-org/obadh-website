@@ -76,9 +76,9 @@ export const privacy: ArticleContent = {
       id: 'on-iphone-and-ipad',
       body: [
         'The <strong>personal suggestion snapshot</strong> is a compact binary the engine exports, holding what it has learned about which words tend to follow which: counts over short runs (up to three words of context and the word that came next), plus the spelling of any word the shipped word list has no token for. It sits in the container the app and the keyboard share, at <code>Library/Application Support/ObadhKeyboard/personal-autosuggest.snapshot</code>. It is bounded in size, and it is validated on load against a fingerprint of the shipped model, so a snapshot built from a different generation of the data is discarded instead of imported.',
-        'The <strong>learned-word store</strong> holds words you have typed that the built-in lexicon does not know (names, slang, brands) and any word at all, known or not, whose correction you refused by tapping your own spelling. It is there to stop autocorrect fixing a word you have shown it you mean.',
+        'The <strong>learned-word store</strong> holds words you have typed that the built-in lexicon does not know (names, slang, brands) and any word at all, known or not, whose correction you refused by tapping your own spelling. It is there to stop autocorrect fixing a word you have shown it you mean. One thing it does not hold back on iPhone and iPad: a word that matches the English loanword list exactly is still written in Bangla.',
         'It does not believe you the first time. Each word accumulates evidence and is protected only once that evidence crosses a threshold, so a one-off typo cannot immunize itself. Refusing a correction protects the word at once; ordinary use takes three commits. Evidence halves after thirty days without use, so a word you have stopped typing fades out on its own. The store lives in the shared preferences under the key <code>keyboard.learnedWords</code>, holds at most 500 words, and keeps a score and a timestamp for each one.',
-        'Your settings sit in the same shared preferences: haptics on or off, which language emoji search opens in, whether corrections may be inserted automatically, and when the keyboard last confirmed it had Full Access. The emoji panel remembers which skin tone you picked for a given emoji, and up to 32 recents, each with a timestamp and a use count that fades, which is how it decides what to drop.',
+        'Your settings sit in the same shared preferences: typing sounds and haptics, each on its own switch, which language emoji search opens in, whether corrections may be inserted automatically, and when the keyboard last confirmed it had Full Access. The emoji panel remembers which skin tone you picked for a given emoji, and up to 32 recents, each with a timestamp and a use count that fades, which is how it decides what to drop.',
         'That is the complete list: no record of sentences, no history of what you typed in which app, and no timestamp anywhere except the ones named above.',
       ],
     },
@@ -110,11 +110,11 @@ export const privacy: ArticleContent = {
     },
 
     {
-      heading: 'Full Access gets you haptics and your own settings',
+      heading: 'Full Access gets you sounds, haptics and your own settings',
       id: 'what-full-access-does-on-ios',
       body: [
-        'iOS asks you to allow Full Access before a keyboard extension may do two things Obadh needs: play haptic feedback, and read and write the container it shares with its own app. The switch is step three of <a href="/download/#turning-it-on">turning the keyboard on</a>, and it can be turned back off in the same place.',
-        'Without it the keyboard still types. Transliteration, autocorrect and suggestions all work, because the data they need is bundled inside the extension. What you lose is the haptics, and everything in the shared container the extension cannot reach without it: the settings you chose in the app, and the words the keyboard would otherwise have learned to leave alone.',
+        'iOS asks you to allow Full Access before a keyboard extension may do two things Obadh needs: play key sounds and haptic feedback, and read and write the container it shares with its own app. The switch is step three of <a href="/download/#turning-it-on">turning the keyboard on</a>, and it can be turned back off in the same place.',
+        'Without it the keyboard still types. Transliteration, autocorrect and suggestions all work, because the data they need is bundled inside the extension. What you lose is the key sounds and the haptics, and everything in the shared container the extension cannot reach without it: the settings you chose in the app, and the words the keyboard would otherwise have learned to leave alone.',
         'Being wary of the prompt is fair, because Full Access is exactly the permission a keyboard would need in order to collect what you type and ship it somewhere. What it does not do is give Obadh something to send: the keyboard’s entitlements file lists exactly one entitlement, which is the shared container, and neither target contains code that opens a connection. Do not take a toggle’s word for that. Checking it takes about a minute, and the next section says how.',
       ],
     },

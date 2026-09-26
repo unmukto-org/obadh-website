@@ -196,8 +196,8 @@ export const PAIRS: Pair[] = [
   { roman: 'nggh', bangla: 'ঙ্ঘ', where: 'guide/nasals' },
   { roman: 'songgo', bangla: 'সঙ্গ', where: 'guide/nasals' },
   { roman: ':', bangla: 'ঃ', where: 'guide/marks' },
-  // The same three letters one U+200C apart: rZy carries the ZWNJ, rrY does not.
-  { roman: 'rZy', bangla: 'র‌্য', where: 'guide/loanwords' },
+  // The same three letters one U+200D apart: rZ carries the ZWJ, rrY does not.
+  { roman: 'rZ', bangla: 'র‍্য', where: 'guide/loanwords' },
   { roman: 'rrY', bangla: 'র্য', where: 'guide/loanwords' },
   { roman: 'ka,,', bangla: 'কা', where: 'guide/hasant' },
   { roman: 'ee', bangla: 'এএ', where: 'guide/from-avro' },

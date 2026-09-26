@@ -7,7 +7,7 @@ import { LINKS } from '../../config';
 // Terminology and the Latin-wrapping rules are settled in src/copy/GLOSSARY.bn.md.
 //
 // Latin digits stay wherever the figure is one a maintainer checks against a file
-// (845,461 · 1,815 · 1,776 · 352 · 390 KB · 1.0). Ordinary counts in running
+// (845,461 · 1,815 · 1,776 · 351 · 390 KB · 1.0). Ordinary counts in running
 // prose take Bangla numerals or the Bangla word.
 //
 // `working-on-the-code` and `reporting-something-that-is-wrong` are contract
@@ -166,7 +166,7 @@ export const contribute: BlockContent = {
         {
           name: 'নিয়মগুলো নিজেই',
           meta: 'data/rules/',
-          body: '<code>data/conjuncts.csv</code>-তে আছে <span class="latin">352</span>টি যুক্তবর্ণ, প্রতিটির উপাদান আর একটি করে উদাহরণ শব্দসহ। কোনো নিয়ম ভুল মনে হলে সেটি ভাষাতাত্ত্বিক যুক্তিসহ একটি বাগ রিপোর্ট, আর সেটি স্বাগত। অন্য কোনো কিবোর্ড কোনো বিকল্প রূপ নেয় বলেই অবাধ সেটি যোগ করে না।',
+          body: '<code>data/conjuncts.csv</code>-তে আছে <span class="latin">351</span>টি যুক্তবর্ণ, প্রতিটির উপাদান আর একটি করে উদাহরণ শব্দসহ। কোনো নিয়ম ভুল মনে হলে সেটি ভাষাতাত্ত্বিক যুক্তিসহ একটি বাগ রিপোর্ট, আর সেটি স্বাগত। অন্য কোনো কিবোর্ড কোনো বিকল্প রূপ নেয় বলেই অবাধ সেটি যোগ করে না।',
         },
         {
           name: 'অ্যাপ দুটিকে বাংলায়',

@@ -7,7 +7,7 @@ import { SITE } from '../../config';
 // Terminology is settled in src/copy/GLOSSARY.bn.md.
 //
 // Bangla numerals in running prose; Latin digits for versions, sizes and figures
-// a maintainer checks against a file (0.9.3 · 1.0 · 845,461 · 390 KB · 29 MB).
+// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 390 KB · 29 MB).
 //
 // This page does not gloss অবাধ: telling a Bangla reader what their own everyday
 // word means is an insult with good manners. The English page glosses because it

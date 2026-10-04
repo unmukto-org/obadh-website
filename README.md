@@ -60,15 +60,37 @@ npm run audit          # checks the built site (see below)
 Node 22.11 or later. Astro 6 and 7 need Node ≥ 22.12; the project is pinned to Astro 5 so it
 builds on 22.11. Bump both together when you upgrade Node.
 
-## Before this goes live
+## Search and released apps
 
-Three links point at nothing yet. They are marked `TODO(maintainer)` in `src/config.ts`:
+The canonical origin is `https://obadh.unmukto.org`. The homepage introduces the
+Bangla/Bengali keyboard; platform pages answer different installation and compatibility questions:
 
-| Constant | What it needs |
-|---|---|
-| `LINKS.appStore` | The real App Store listing. Until it exists, `.drafts/copy-shared.md` §5 has the honest fallback: a **Build it from source** button pointing at the iOS repo. |
-| `LINKS.macDmg` | The tagged GitHub release for `Obadh-0.1.0.dmg`. |
-| `LINKS.discord` | The community server invite. |
+- `/bangla-keyboard-for-mac/`: macOS, Apple silicon and Intel, installation and updates.
+- `/bangla-keyboard-for-iphone-ipad/`: iOS/iPadOS setup, Full Access and keyboard behavior.
+- `/guide/`: phonetic typing reference, including differences from Avro.
+- `/faq/`: choosing a keyboard, privacy and common questions.
+
+Both platform pages are English-only. They are linked from the footer, download page
+and FAQ, and Astro includes them in the sitemap. Keep the unpublished Bengali locale
+disabled until its content and corresponding platform pages are ready for review.
+
+`src/config.ts` holds the released App Store URL (app ID `6814609423`), stable Mac
+DMG URL and versions. `src/lib/software-schema.ts` describes the two apps separately,
+so the Mac app never inherits the iOS version. Do not add invented ratings or reviews.
+Full Access is optional for basic typing and required for sounds, haptics, shared
+settings and learned words. The owner confirmed this on 2026-10-04; the 1.0.1 App Store
+release note claiming feedback works without it needs a separate correction.
+
+Before deploying content changes, run `npm run build`, `npm run check`,
+`npm run verify` and `npm run audit`. The build produces `sitemap-index.xml` and
+`sitemap-0.xml`. Submit the sitemap in Search Console after publishing; request a
+crawl of new or materially changed pages, not every page after every commit.
+
+### Historical pre-launch audit
+
+The findings below predate the public iOS and Mac releases. They are retained as
+an audit record, not a statement of current release availability; recheck them
+against the current app sources before using them as product copy.
 
 Also worth settling before launch. Each of these was found by reading the app repositories
 against what this site says, so each one is a sentence here that is not yet true:

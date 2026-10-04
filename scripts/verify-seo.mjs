@@ -162,6 +162,23 @@ for (const file of files) {
   }
   if (!noindex && !html.includes('application/ld+json')) fail(route, 'no structured data');
 
+  // A released product must never send visitors or crawlers to a placeholder.
+  if (/apps\.apple\.com[^"\s<]*id0{5,}/.test(html)) fail(route, 'placeholder App Store URL');
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let graph;
+    try { graph = JSON.parse(json)['@graph'] ?? []; } catch { continue; }
+    for (const app of graph.filter((node) => node['@type'] === 'SoftwareApplication')) {
+      if (!app.softwareVersion || !app.downloadUrl?.startsWith('https://')) {
+        fail(route, 'released app is missing a version or real download URL');
+      }
+      if (app.url?.startsWith(SITE)) {
+        const page = join(DIST, app.url.slice(SITE.length), 'index.html');
+        if (!existsSync(page)) fail(route, `app page missing: ${app.url}`);
+      }
+    }
+  }
+
+
   // Nothing may point into a language that was not built.
   if (!banglaBuilt) {
     const into = html.match(/href="\/bn\/[^"]*"/g) ?? [];

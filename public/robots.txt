@@ -53,8 +53,6 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-# The one page that is not for a reader who arrived from a search result.
-Disallow: /thanks/
-Disallow: /bn/thanks/
+# /thanks/ is crawlable so engines can read its noindex directive.
 
 Sitemap: https://obadh.unmukto.org/sitemap-index.xml

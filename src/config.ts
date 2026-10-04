@@ -53,7 +53,7 @@ export const SITE = {
   /** Keep in step with the repos. */
   versions: {
     engine: '0.9.4',
-    ios: '0.1.0',
+    ios: '1.0.1',
     macos: '1.0',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
@@ -66,8 +66,7 @@ export const SITE = {
 } as const;
 
 export const LINKS = {
-  // TODO(maintainer): replace with the real App Store listing once the app is approved.
-  appStore: 'https://apps.apple.com/app/obadh/id0000000000',
+  appStore: 'https://apps.apple.com/us/app/obadh/id6814609423',
   /* Always the newest release: GitHub resolves /releases/latest/download/ to
      the release marked latest, and the asset is named Obadh.dmg in every
      release, so this never needs editing when a version ships. */
@@ -93,12 +92,14 @@ export const LINKS = {
 } as const;
 
 /** Marks a link whose target does not exist yet, so the UI can say so honestly. */
-export const PLACEHOLDER_LINKS = new Set<string>([LINKS.appStore]);
+export const PLACEHOLDER_LINKS = new Set<string>();
 
 /** Page paths, without locale prefix and always trailing-slashed. */
 export const ROUTES = [
   '/',
   '/download/',
+  '/bangla-keyboard-for-mac/',
+  '/bangla-keyboard-for-iphone-ipad/',
   '/guide/',
   '/developers/',
   '/about/',

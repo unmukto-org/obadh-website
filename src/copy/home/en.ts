@@ -10,9 +10,9 @@ import type { HomeContent } from '../types';
 */
 export const home: HomeContent = {
   meta: {
-    title: 'Obadh: a modern Bangla keyboard for iPhone, iPad and Mac',
+    title: 'Obadh — Free Bangla Keyboard for Mac, iPhone & iPad',
     description:
-      'A modern Bangla keyboard for iPhone, iPad and Mac. Composes a word in three microseconds, corrects as you type, and nothing you type leaves the device.',
+      'Free, open-source Bangla (Bengali) keyboard for Mac, iPhone and iPad. Type phonetically in Roman letters, with offline corrections and no ads.',
     ogTitle: 'Obadh: a modern Bangla keyboard',
     ogDescription:
       'Bangla typing that uses the controls your device already has, corrects as you type, and keeps every word on the device.',
@@ -25,7 +25,7 @@ export const home: HomeContent = {
     headingLead: '{badge} for every device:',
     badgeWord: 'বাংলা',
     headingAccent: 'fast, accurate, modern',
-    lede: '',
+    lede: 'A free Bangla keyboard for Mac, iPhone and iPad. Type in Roman letters; write in Bangla. Works offline, with no ads.',
     cta: 'Get Obadh',
     // Read out in place of the animation, so the two scripts have to be marked:
     // an unmarked Bangla run here is spoken by an English voice.
@@ -39,7 +39,7 @@ export const home: HomeContent = {
       icon: 'speed',
       label: 'Speed',
       heading: 'Keeps up with you',
-      body: 'A word is ready in about three microseconds, on a new phone or an old one.',
+      body: 'Bangla appears as you type, with transliteration running on your device.',
     },
     {
       id: 'accurate',
@@ -148,10 +148,10 @@ export const home: HomeContent = {
 
   avro: {
     label: 'From Avro',
-    heading: 'Nothing new to learn',
+    heading: 'Familiar phonetic typing',
     // One line. The mark above it is the tribute; a paragraph explaining the
     // mark would be a caption, and a caption here means the mark failed.
-    body: ['Avro made typing Bangla ordinary. Obadh keeps its scheme exactly. What is new is underneath.'],
+    body: ['Avro made typing Bangla ordinary. Obadh builds on phonetic typing with its own engine and a documented scheme.'],
     link: 'Where Obadh came from',
     markLabel:
       'Avro\u2019s line, <span lang="bn">ভাষা হোক উন্মুক্ত</span>, with one word written into it to make Obadh\u2019s: <span lang="bn">ভাষা হোক আরও উন্মুক্ত</span>.',

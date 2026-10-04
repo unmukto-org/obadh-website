@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { platformPages } from '../copy/platforms/en';
+import { softwareApplication } from '../lib/software-schema';
+
+export function getStaticPaths() {
+  return platformPages.map((page) => ({ params: { platform: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<Base locale="en" route={`/${page.slug}/`} title={page.meta.title} description={page.meta.description}
+  schema={[softwareApplication(page.platform)]} noSwitch>
+  <PageHead eyebrow={page.eyebrow} heading={page.heading} standfirst={page.intro} />
+  <div class="shell pb-24">
+    <div class="grid justify-items-center gap-4 pb-14 text-center">
+      <a class="btn btn-primary" href={page.action.href}>{page.action.label}</a>
+      <p class="text-sm text-muted">{page.requirement}</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {page.features.map((feature) => <section class="card p-7" data-reveal>
+        <h2 class="text-xl font-semibold tracking-tight">{feature.heading}</h2>
+        <p class="mt-3 text-muted">{feature.body}</p>
+      </section>)}
+    </div>
+    <section class="measure pt-16" id="installation" data-reveal>
+      <h2 class="mb-6 text-2xl font-semibold tracking-tight">
+        {page.platform === 'macos' ? 'Install Obadh on your Mac' : 'Add a Bangla keyboard on iPhone or iPad'}
+      </h2>
+      <ol class="install-list prose">
+        {page.steps.map((step) => <li set:html={step} />)}
+      </ol>
+    </section>
+    {page.sections.map((section) => <section class="measure pt-14" data-reveal>
+      <div class="prose">
+        <h2 class="mb-5 text-2xl font-semibold tracking-tight">{section.heading}</h2>
+        {section.body.map((paragraph) => <p set:html={paragraph} />)}
+      </div>
+    </section>)}
+    <nav class="measure flex flex-wrap gap-x-8 gap-y-3 pt-12" aria-label="Related keyboard pages">
+      <a class="arrow" href={page.other.href}>{page.other.label}</a>
+      <a class="link" href="/download/">All downloads</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .install-list { list-style: decimal; padding-inline-start: 1.4rem; }
+  .install-list li { padding-inline-start: 0.4rem; margin-block: 1rem; }
+  .install-list li::marker { color: var(--color-brand-ink); font-weight: 600; }
+</style>

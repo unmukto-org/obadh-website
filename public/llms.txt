@@ -1,6 +1,6 @@
 # Obadh
 
-> A modern Bangla keyboard for every platform. It composes Roman letters into
+> A free Bangla (Bengali) keyboard for Mac, iPhone and iPad. It composes Roman letters into
 > Bangla by sound, corrects as you type, and uses the controls each system
 > already has. Nothing typed on it leaves the device.
 
@@ -31,6 +31,9 @@ licensed.
 ## Pages
 
 - [Home](https://obadh.unmukto.org/): what it is, and a working demonstration.
+- [Bangla keyboard for Mac](https://obadh.unmukto.org/bangla-keyboard-for-mac/): compatibility, installation and phonetic typing on macOS.
+- [Bangla keyboard for iPhone and iPad](https://obadh.unmukto.org/bangla-keyboard-for-iphone-ipad/): setup, permissions and typing on iOS and iPadOS.
+- [App Store](https://apps.apple.com/us/app/obadh/id6814609423): the released iPhone and iPad app.
 - [Download](https://obadh.unmukto.org/download/): every platform, with the
   install steps for iOS and macOS.
 - [Writing guide](https://obadh.unmukto.org/guide/): every rule of the scheme,
@@ -40,7 +43,7 @@ licensed.
   crate, with a stable C ABI and WebAssembly bindings.
 - [About](https://obadh.unmukto.org/about/): what Obadh is and where it came
   from, including its relationship to Avro Keyboard.
-- [FAQ](https://obadh.unmukto.org/faq/): fifteen questions, each answered in
+- [FAQ](https://obadh.unmukto.org/faq/): common questions, each answered in
   its first line.
 - [Privacy](https://obadh.unmukto.org/privacy/): what is stored, where, how to
   erase it, and how to check each claim in a clone.

@@ -22,7 +22,7 @@ export const download: DownloadContent = {
   meta: {
     title: 'Download Obadh: Bangla keyboard for iPhone, iPad and Mac',
     description:
-      'Install the Obadh Bangla keyboard on iPhone, iPad or Mac. Native controls, corrections as you type, and it works in every app you already use.',
+      'Install the Obadh Bangla keyboard on iPhone, iPad or Mac. Free phonetic typing, offline corrections and setup instructions for each device.',
     ogTitle: 'Download Obadh',
     ogDescription:
       'Free Bangla typing on iPhone, iPad and Mac. One button per platform, and nothing you type leaves the device.',
@@ -43,7 +43,8 @@ export const download: DownloadContent = {
       name: 'iPhone & iPad',
       requirement: `iOS and iPadOS ${SITE.minOS.ios} or later`,
       action: { label: 'Get it on the App Store', href: LINKS.appStore },
-      facts: ['Free, no account', 'Every app you type in', 'Nothing leaves the device'],
+      altAction: { label: 'iPhone & iPad guide', href: '/bangla-keyboard-for-iphone-ipad/' },
+      facts: ['Free, no account', 'A system keyboard extension', 'Nothing leaves the device'],
     },
     {
       id: 'macos',

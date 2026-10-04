@@ -15,7 +15,7 @@
  * crawler acts on without a human reading it first.
  */
 import { ui } from '../i18n/ui';
-import { LINKS, LOCALE_TAG, SITE, SITE_URL, absoluteUrl, localizedPath, type Locale } from '../config';
+import { LINKS, LOCALE_TAG, PUBLISHED_LOCALES, SITE, SITE_URL, absoluteUrl, localizedPath, type Locale } from '../config';
 
 interface Props {
   locale: Locale;
@@ -52,6 +52,9 @@ const COLLECTIVE_URL = SITE.authorUrl;
  */
 const CRUMB: Record<string, string> = {
   '/download/': t.nav.download,
+  '/bangla-keyboard-for-mac/': 'Bangla keyboard for Mac',
+  '/bangla-keyboard-for-iphone-ipad/': 'Bangla keyboard for iPhone and iPad',
+  '/developers/': t.nav.developers,
   '/guide/': t.nav.guide,
   '/about/': t.nav.about,
   '/faq/': t.nav.faq,
@@ -66,13 +69,10 @@ const graph: Record<string, unknown>[] = [
     url: `${SITE_URL}/`,
     name: SITE.name,
     alternateName: SITE.nameBn,
-    // The site's one machine-readable self-description, and the one place the old
-    // framing survived longest. It matches the home page's meta description word
-    // for word on purpose: Obadh is a typing project on one engine, not two Apple
-    // apps, and it does not explain phonetic typing to people who already type it.
+    // Describe the released product; website languages reflect published pages.
     description:
-      'A free and open-source Bangla typing project. One engine behind every platform, everything on your device, no network call at all.',
-    inLanguage: ['en', 'bn'],
+      'Free, open-source Bangla (Bengali) keyboard for Mac, iPhone and iPad, with phonetic typing and offline corrections.',
+    inLanguage: [...PUBLISHED_LOCALES],
     publisher: { '@id': projectId },
   },
   {
@@ -90,6 +90,7 @@ const graph: Record<string, unknown>[] = [
       LINKS.github.org,
       LINKS.github.engine,
       LINKS.github.ios,
+      LINKS.appStore,
       LINKS.github.macos,
       LINKS.crate,
     ],

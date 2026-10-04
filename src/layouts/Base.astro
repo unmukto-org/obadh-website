@@ -92,7 +92,7 @@ const routed = !noindex;
     <meta name="description" content={description} />
     {routed && <link rel="canonical" href={canonical} />}
 
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 
     {
       /* A dangling alternate is worse than an absent one, so the cluster is

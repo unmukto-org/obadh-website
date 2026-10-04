@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { softwareApplication } from '../lib/software-schema';
 import Glyph from '../components/Glyph.astro';
 import HeroType from '../components/HeroType.astro';
 import InputBadge from '../components/InputBadge.astro';
@@ -9,7 +10,7 @@ import PlatformCta from '../components/PlatformCta.astro';
 import PlatformList from '../components/PlatformList.astro';
 import Alpona from '../components/Alpona.astro';
 import AvroLines from '../components/AvroLines.astro';
-import { LINKS, SITE, localizedPath, type Locale } from '../config';
+import { LINKS, localizedPath, type Locale } from '../config';
 import type { HomeContent } from '../copy/types';
 
 interface Props {
@@ -25,22 +26,7 @@ const path = (route: string) => localizedPath(route, locale);
    as an input-source badge instead of as type. */
 const [leadBefore, leadAfter] = c.hero.headingLead.split('{badge}');
 
-const schema = [
-  {
-    '@type': 'SoftwareApplication',
-    name: 'Obadh',
-    alternateName: 'অবাধ',
-    applicationCategory: 'UtilitiesApplication',
-    applicationSubCategory: 'Keyboard',
-    operatingSystem: `iOS ${SITE.minOS.ios}+, iPadOS ${SITE.minOS.ios}+, macOS ${SITE.minOS.macos}+`,
-    softwareVersion: SITE.versions.ios,
-    license: 'https://opensource.org/licenses/MIT',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    inLanguage: ['bn', 'en'],
-    author: { '@id': 'https://obadh.unmukto.org/#unmukto' },
-  },
-];
+const schema = [softwareApplication('ios'), softwareApplication('macos')];
 ---
 
 <Base

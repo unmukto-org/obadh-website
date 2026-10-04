@@ -19,9 +19,9 @@ import type { FaqContent } from '../types';
  */
 export const faq: FaqContent = {
   meta: {
-    title: 'Bangla keyboard questions, answered',
+    title: 'Bangla Keyboard FAQ — Mac, iPhone & iPad | Obadh',
     description:
-      'Is it free, does it work offline, does anything you type leave your device, how to type conjuncts, and keeping the keyboard you already use.',
+      'Choosing a Bangla keyboard for Mac, iPhone or iPad? Read about Obadh’s phonetic typing, offline use, privacy, Full Access and differences from Avro.',
     ogImage: 'faq.png',
     ogImageAlt:
       'The Roman string aji e probhate robir kor above the Bangla it composes, আজি এ প্রভাতে রবির কর',
@@ -76,6 +76,22 @@ export const faq: FaqContent = {
       id: 'coming-from-another-keyboard',
       heading: 'Coming from another keyboard',
       items: [
+        {
+          id: 'choosing-a-keyboard',
+          question: 'How do I choose a Bangla keyboard?',
+          lead: 'The best Bangla keyboard for you depends on your device and how you prefer to type.',
+          answer: [
+            'Obadh is a free option for phonetic typing on <a href="/bangla-keyboard-for-mac/">Mac</a> and <a href="/bangla-keyboard-for-iphone-ipad/">iPhone and iPad</a>, with offline corrections and no ads. If you use a fixed layout such as Bijoy, you may prefer to keep it. If you already type with Avro, check <a href="/guide/#from-avro">the scheme differences</a> and try the <a href="/guide/#try">typing box</a> before switching.',
+          ],
+        },
+        {
+          id: 'apple-keyboard',
+          question: 'Is Obadh an Apple Bangla keyboard?',
+          lead: 'It is an independent Bangla keyboard for Apple devices, made by Unmukto.',
+          answer: [
+            'On iPhone and iPad, Obadh is a keyboard extension; on Mac, it is a system input source. It is not made by Apple. You can keep your existing keyboards and switch between them.',
+          ],
+        },
         {
           id: 'avro-scheme',
           question: 'Can I type in Obadh the way I type in Avro?',
@@ -160,9 +176,9 @@ export const faq: FaqContent = {
         {
           id: 'mac',
           question: 'I want to type Bangla on my Mac. What are my options?',
-          lead: 'Three, and you can keep more than one.',
+          lead: 'You can keep more than one input source on your Mac.',
           answer: [
-            'Obadh is an input source for macOS 15 or later; OmicronLab’s iAvro carries the Avro Phonetic scheme and lists macOS 10.15 as the newest system it supports; Lekho is open source and built on OpenBangla’s riti engine. macOS holds as many input sources as you like, so adding one takes nothing away. The <a href="/download/#macos">install steps</a> are on the download page.',
+            'Obadh adds phonetic Bangla typing on macOS 15 or later, on Apple silicon and Intel. It runs alongside your existing input sources, so you can try it without removing another keyboard. The <a href="/bangla-keyboard-for-mac/">Mac keyboard guide</a> covers installation, switching keyboards and what to expect.',
           ],
         },
         {

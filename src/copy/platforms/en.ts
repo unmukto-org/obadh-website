@@ -1,0 +1,118 @@
+import { LINKS, SITE } from '../../config';
+import type { Meta } from '../types';
+
+interface PlatformPage {
+  slug: string;
+  platform: 'macos' | 'ios';
+  meta: Meta;
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  requirement: string;
+  action: { label: string; href: string };
+  features: { heading: string; body: string }[];
+  steps: string[];
+  sections: { heading: string; body: string[] }[];
+  other: { href: string; label: string };
+}
+
+export const platformPages: PlatformPage[] = [
+  {
+    slug: 'bangla-keyboard-for-mac',
+    platform: 'macos',
+    meta: {
+      title: 'Free Bangla Keyboard for Mac — Obadh for macOS',
+      description: 'Type Bangla on your Mac with Obadh, a free phonetic Bengali keyboard for macOS 15+. Supports Apple silicon and Intel, with offline spelling suggestions.',
+    },
+    eyebrow: 'Obadh for Mac',
+    heading: 'A Bangla keyboard for your Mac',
+    intro: 'Write Bangla in the apps you already use. Obadh turns Roman letters into Bengali text and offers spelling suggestions, all on your Mac.',
+    requirement: `macOS ${SITE.minOS.macos} or later · Apple silicon and Intel · Free`,
+    action: { label: 'Download Obadh for Mac', href: LINKS.macDmg },
+    features: [
+      { heading: 'Phonetic typing', body: 'Use your existing keyboard to spell Bangla words in Roman letters. No separate physical keyboard is needed.' },
+      { heading: 'A macOS input source', body: 'Switch to Obadh from the Input menu, the Globe key or Control-Space. Keep your other keyboards alongside it.' },
+      { heading: 'Offline corrections', body: 'Transliteration and spelling suggestions run locally. No account, ads or internet connection needed for typing.' },
+    ],
+    steps: [
+      'Download and open <code>Obadh.dmg</code>, then double-click <strong>Install Obadh</strong>.',
+      'Click <strong>Get Started</strong>, then <strong>Add Obadh</strong>. Enter your Mac’s password when the installer asks.',
+      'When macOS asks to enable <span lang="bn">বাংলা (অবাধ)</span>, click <strong>Allow</strong>.',
+      'Choose Obadh from the Input menu, or switch with the Globe key or <kbd>Control-Space</kbd>. Open a text field and start typing.',
+    ],
+    sections: [
+      {
+        heading: 'How to type Bangla on a Mac',
+        body: [
+          'With Obadh selected, type <code>ami banglay likhchi</code> to write <span lang="bn">আমি বাংলায় লিখছি</span>. It is phonetic typing: you enter the sounds with Roman letters, and Obadh composes the Bangla script. This is transliteration, not English-to-Bengali translation.',
+          'The <a href="/guide/">Bangla typing guide</a> covers vowels, consonants, conjuncts (<span lang="bn">যুক্তাক্ষর</span>) and punctuation. You can also try its typing box before installing the keyboard.',
+        ],
+      },
+      {
+        heading: 'If you already use Avro or another keyboard',
+        body: [
+          'Obadh is an independent input method with its own engine. Phonetic typing will feel familiar to Avro users, but some spellings differ. Read <a href="/guide/#from-avro">the scheme differences</a> rather than assuming every key combination is identical.',
+          'You do not need to remove another input source to try it. If you prefer a fixed layout, keep using that layout and switch to Obadh when you want phonetic typing. The <a href="/faq/#choosing-a-keyboard">keyboard selection FAQ</a> explains what to consider.',
+        ],
+      },
+      {
+        heading: 'Compatibility and updates',
+        body: [
+          'Obadh requires macOS 15 or later and supports both Apple silicon and Intel Macs. It installs as a system input source, so you type directly into compatible apps instead of copying text from a separate editor.',
+          `For an update, download the newer disk image and run Install Obadh again. The same installer has an Uninstall option. Version history and checksums are available in <a href="${LINKS.macReleases}">the Mac releases</a>.`,
+          'The Mac app includes transliteration and spelling suggestions. The next-word prediction model currently ships on iPhone and iPad, not on Mac. Read <a href="/privacy/">how Obadh handles your typing</a> or <a href="/faq/">the common questions</a> for more detail.',
+        ],
+      },
+    ],
+    other: { href: '/bangla-keyboard-for-iphone-ipad/', label: 'Obadh for iPhone and iPad' },
+  },
+  {
+    slug: 'bangla-keyboard-for-iphone-ipad',
+    platform: 'ios',
+    meta: {
+      title: 'Free Bangla Keyboard for iPhone & iPad — Obadh',
+      description: 'Get Obadh, a free Bangla keyboard for iPhone and iPad. Phonetic Bengali typing, offline corrections, word and emoji suggestions, with no ads or account.',
+    },
+    eyebrow: 'Obadh for iPhone and iPad',
+    heading: 'A Bangla keyboard for iPhone and iPad',
+    intro: 'Type Bangla on iPhone and iPad with familiar keys and gestures. Obadh combines phonetic typing with spelling, next-word and emoji suggestions, all on your device.',
+    requirement: `iOS and iPadOS ${SITE.minOS.ios} or later · Free · No ads`,
+    action: { label: 'Get Obadh on the App Store', href: LINKS.appStore },
+    features: [
+      { heading: 'Familiar controls', body: 'The keyboard follows the system’s key placement. On iPad, flick down on a key for numbers and symbols.' },
+      { heading: 'Suggestions as you type', body: 'See your spelling beside suggested corrections, plus next-word and emoji suggestions. Choose what you want to write.' },
+      { heading: 'Your words stay yours', body: 'Typing and suggestions work offline. There is no account, cloud sync or typing telemetry.' },
+    ],
+    steps: [
+      'Install Obadh from the App Store and open it. The app walks you through setup.',
+      'In <strong>Settings › General › Keyboard › Keyboards › Add New Keyboard</strong>, choose <strong>Obadh</strong>.',
+      'Open Obadh in the keyboard list. <strong>Allow Full Access</strong> is optional for typing; it enables shared settings, learned words, sounds and haptics. See <a href="/faq/#full-access">what the permission changes</a>.',
+      'Open an app with a text field, hold the globe key and select <strong>Obadh</strong>. Start typing in Roman letters.',
+    ],
+    sections: [
+      {
+        heading: 'Bangla typing with Roman letters',
+        body: [
+          'Type <code>ami banglay likhchi</code> to write <span lang="bn">আমি বাংলায় লিখছি</span>. Obadh converts what you spell into Bangla (Bengali) script. It does not translate an English sentence into Bengali.',
+          'The <a href="/guide/">phonetic typing guide</a> shows the key combinations for letters, conjuncts and punctuation. If you have used Avro, <a href="/guide/#from-avro">check the differences</a> before switching.',
+        ],
+      },
+      {
+        heading: 'A keyboard for Apple devices, made by Unmukto',
+        body: [
+          'Obadh is an independent keyboard, not an Apple product. It works alongside the keyboards already on your iPhone or iPad, so you can switch languages with the globe key.',
+          'You can use it in Messages, Notes, email and other apps that allow third-party keyboards. iOS uses the system keyboard in secure password fields, and individual apps can disallow keyboard extensions.',
+        ],
+      },
+      {
+        heading: 'Corrections, privacy and Full Access',
+        body: [
+          'Suggested corrections sit beside what you typed. Auto-insert is off by default. An exact English loanword match is the exception: pressing Space writes its Bangla spelling, while the literal spelling remains available in the suggestion strip.',
+          'Basic typing, corrections and suggestions work without Full Access. Enable it for shared app settings, learned words, sounds and haptics. Granting the permission does not make Obadh send your typing anywhere; <a href="/privacy/">the privacy page</a> explains what is stored locally.',
+          'There are no ads, subscriptions or accounts. If you are deciding which keyboard suits you, start with <a href="/faq/#choosing-a-keyboard">how to choose a Bangla keyboard</a>.',
+        ],
+      },
+    ],
+    other: { href: '/bangla-keyboard-for-mac/', label: 'Obadh for Mac' },
+  },
+];

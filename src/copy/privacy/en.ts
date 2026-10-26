@@ -20,7 +20,7 @@ export const privacy: ArticleContent = {
   meta: {
     title: 'Obadh privacy: nothing you type leaves your device',
     description:
-      'Nothing you type leaves your device. No account, no analytics, no networking code anywhere in it. What stays on your phone, how to erase it, how to check.',
+      'Nothing you type leaves your device. No account, no analytics, and no networking in the keyboard itself. What stays on your device, how to erase it, how to check.',
     ogImage: 'privacy.png',
     ogImageAlt: 'The Roman string ami tOmay bhalObasi above the Bangla it composes, আমি তোমায় ভালোবাসি',
   },
@@ -28,11 +28,11 @@ export const privacy: ArticleContent = {
   eyebrow: 'Privacy',
   heading: 'Nothing you type leaves your device',
   standfirst:
-    'There is no Obadh server, and nothing Obadh ships can open a network connection at all. What it learns stays on the device in your hand, and you can erase it whenever you like.',
+    'There is no Obadh server, and the keyboard itself never opens a network connection. On a Mac, a separate updater asks GitHub once a day whether there is a newer version, and that request carries nothing you type. What Obadh learns stays on the device in your hand, and you can erase it whenever you like.',
 
   // The App Store privacy link points here, so this date is part of the page.
   // It matches SITE.privacyUpdated, which is what the <time> element carries.
-  updated: '15 August 2026',
+  updated: '25 October 2026',
 
   sections: [
     {
@@ -57,7 +57,8 @@ export const privacy: ArticleContent = {
       heading: 'Everything happens on your device',
       id: 'what-obadh-sends',
       body: [
-        'None of it could send anything if it wanted to. The engine is the same Rust on every platform, and its whole dependency list is a serialization library, a finite-state transducer library, memory mapping and a hash function. The layer above it adds no networking either: not the iOS keyboard extension, not the iOS app, not the macOS input method. No <code>URLSession</code>, no sockets, no third-party SDK that might carry its own, and no HTTP client anywhere in any of it.',
+        'None of it could send anything if it wanted to. The engine is the same Rust on every platform, and its whole dependency list is a serialization library, a finite-state transducer library, memory mapping and a hash function. The layer above it adds no networking either: not the iOS keyboard extension, not the iOS app, not the macOS input method. No <code>URLSession</code>, no sockets, no third-party SDK that might carry its own, and no HTTP client in any of them.',
+        'One thing on a Mac does use the network, and it is not the input method. Obadh Updater, a small separate app inside it, asks GitHub once a day, while Obadh is in use, for the newest release of Obadh for Mac. That request is all it sends: no cookies, no identifier, and a User-Agent of <code>Obadh-Updater</code> with no version or system details. GitHub sees the request come from your IP address, as any server would. The updater runs as its own process and never sees a keystroke, and a release cannot be built if the input method links any networking code. Turn the check off in Settings, under Updates. An update is installed only when you choose to and enter your password, and only once it is verified as signed by Obadh’s developer and notarized by Apple.',
         'Transliteration, autocorrect, next-word suggestions and emoji search all run inside the app on your device, against data files bundled in it: an autocorrect lexicon of 8.8 MB and a next-word model of another 29 MB, both shipped with the download. That is most of why the app is the size it is, and it is why all of it still works in airplane mode.',
       ],
     },
@@ -95,7 +96,7 @@ export const privacy: ArticleContent = {
       heading: 'Everything it keeps on your Mac',
       id: 'on-mac',
       body: [
-        'The macOS input method stores its settings in its own preferences domain, <code>org.unmukto.inputmethod.obadh</code>: whether the candidate bar is shown, how many suggestions it offers, whether auto-insert is on. It keeps the same kind of learned-word store as iOS, under the key <code>learnedWords</code> in the same domain, for the same reason. Auto-insert is off by default on both platforms. It does not bundle the next-word suggestion model, so there is no personal snapshot on a Mac at all.',
+        'The macOS input method stores its settings in its own preferences domain, <code>org.unmukto.inputmethod.obadh</code>: whether the candidate bar is shown, how many suggestions it offers, whether auto-insert is on, and whether to check for updates. The updater keeps four entries there too: when it last checked, when a check was last started, the newest version it found, and the last one it told you about. It keeps the same kind of learned-word store as iOS, under the key <code>learnedWords</code> in the same domain, for the same reason. Auto-insert is off by default on both platforms. It does not bundle the next-word suggestion model, so there is no personal snapshot on a Mac at all.',
       ],
     },
 
@@ -125,7 +126,7 @@ export const privacy: ArticleContent = {
       body: [
         'Clone <code>obadh-ios</code> and search it for <code>URLSession</code>, for <code>http</code>, for any networking symbol you can think of. The <code>http</code> hits are the DTD line at the top of every plist, a handful of URLs in comments, and <code>scripts/generate-emoji-data.py</code>, which downloads Unicode and CLDR data on a developer’s machine when the emoji tables are rebuilt. That script and the one under <code>obadh_engine/tools/</code> that fetches lexicon data are build tools, compiled into nothing.',
         'Open <code>Config/ObadhKeyboard.entitlements</code> and count the entitlements: there is one, and it is the app group. <code>Shared/Sources/Engine/PersonalAutosuggestStore.swift</code> is the whole of what gets written to disk, in seventy-three lines, and <code>Shared/Sources/Settings/LearnedWordStore.swift</code> holds the storage format, which is a dictionary of word to score and timestamp.',
-        'The same holds for <code>obadh-macos</code> and for the engine. If you find something this page does not describe, that is a bug in this page, and reporting it as one is welcome.',
+        'The same holds for the engine. In <code>obadh-macos</code> the networking code is all in <code>Sources/Updater</code>, which the input method does not include; <code>scripts/package.sh</code> refuses to build a release whose input method or installer links any network symbol, and <code>docs/updates.md</code> describes exactly what the updater sends and checks. If you find something this page does not describe, that is a bug in this page, and reporting it as one is welcome.',
       ],
     },
 

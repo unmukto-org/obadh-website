@@ -59,7 +59,7 @@ export const platformPages: PlatformPage[] = [
         heading: 'Compatibility and updates',
         body: [
           'Obadh requires macOS 15 or later and supports both Apple silicon and Intel Macs. It installs as a system input source, so you type directly into compatible apps instead of copying text from a separate editor.',
-          `For an update, download the newer disk image and run Install Obadh again. The same installer has an Uninstall option. Version history and checksums are available in <a href="${LINKS.macReleases}">the Mac releases</a>.`,
+          `From version 1.1, Obadh tells you when an update is ready, and installs it once you click Update and enter your Mac’s password. You can also download the newer disk image and run Install Obadh again, which is how to update from 1.0. The same installer has an Uninstall option. Version history and checksums are available in <a href="${LINKS.macReleases}">the Mac releases</a>.`,
           'The Mac app includes transliteration and spelling suggestions. An English word typed in Roman, like <code>school</code>, is written in its Bangla spelling on Space, with the English kept beside it in the suggestion bar, and an emoticon such as <code>:)</code> has its emoji offered there too. The next-word prediction model currently ships on iPhone and iPad, not on Mac. Read <a href="/privacy/">how Obadh handles your typing</a> or <a href="/faq/">the common questions</a> for more detail.',
         ],
       },

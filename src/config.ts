@@ -52,9 +52,9 @@ export const SITE = {
   license: 'MIT',
   /** Keep in step with the repos. */
   versions: {
-    engine: '0.9.4',
+    engine: '0.9.5',
     ios: '1.0.1',
-    macos: '1.0',
+    macos: '1.1',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
   privacyUpdated: '2026-09-25',

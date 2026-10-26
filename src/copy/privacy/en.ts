@@ -6,21 +6,20 @@ import type { ArticleContent } from '../types';
   section under them says what you get, what it keeps, what it reads, how to
   erase it, how to check, never what the software is made of.
 
-  This is the privacy position of a project, not the policy of two Apple apps.
-  iPhone, iPad and Mac are what you can install today, and the answer is meant to be the
-  same one on Linux, Android, Windows and ChromeOS. A platform is named here
-  only where a reader needs it: which file on which system, which permission.
+  Shared claims belong together; networking, permissions and storage belong to
+  the platform they describe. Check the released tags, not unreleased work on
+  an app repository's main branch, and revise the policy before shipping a
+  change to what an app sends or keeps.
 
-  Every claim was checked against the Swift and the Rust. This page got shorter
-  by losing words, never a fact: the entitlement count, the 500-word ceiling,
-  the thirty-day half-life, the three commits and the seventy-three lines are
-  all still here, because they are what makes it checkable rather than earnest.
+  Reviewed against obadh-ios v1.0.1 and obadh-macos 8da440c (version 1.1).
+  Keep these baselines explicit: a config version bump must not silently extend
+  this policy's claims to software whose privacy behavior has not been reviewed.
 */
 export const privacy: ArticleContent = {
   meta: {
     title: 'Obadh privacy: nothing you type leaves your device',
     description:
-      'Nothing you type leaves your device. No account, no analytics, and no networking in the keyboard itself. What stays on your device, how to erase it, how to check.',
+      'No typing telemetry, accounts or analytics. The released iOS app and keyboard have no networking. Mac update traffic is described separately.',
     ogImage: 'privacy.png',
     ogImageAlt: 'The Roman string ami tOmay bhalObasi above the Bangla it composes, আমি তোমায় ভালোবাসি',
   },
@@ -28,7 +27,7 @@ export const privacy: ArticleContent = {
   eyebrow: 'Privacy',
   heading: 'Nothing you type leaves your device',
   standfirst:
-    'There is no Obadh server, and the keyboard itself never opens a network connection. On a Mac, a separate updater asks GitHub once a day whether there is a newer version, and that request carries nothing you type. What Obadh learns stays on the device in your hand, and you can erase it whenever you like.',
+    'Obadh does not send what you type to a server. Typing and suggestions run on your device, without an account, analytics or typing telemetry. What Obadh learns stays there, and you can erase it. The platform sections below explain what each released app sends and keeps.',
 
   // The App Store privacy link points here, so this date is part of the page.
   // It matches SITE.privacyUpdated, which is what the <time> element carries.
@@ -37,8 +36,8 @@ export const privacy: ArticleContent = {
   sections: [
     {
       body: [
-        'A keyboard sees your passwords, your messages, and the questions you would not ask out loud. Suspicion of one is reasonable, and a privacy page is not evidence. Checking is. Every claim below names the file it rests on.',
-        'Obadh is on iPhone, iPad and Mac today; Linux, Android, Windows and ChromeOS are coming. A platform is named below only where a file path or a permission differs from one to the next. The answer does not.',
+        'A keyboard handles your messages, searches, and the words you would not say out loud. Suspicion of one is reasonable, and a privacy page is not evidence. Checking is. The sections below describe the behavior and name the files behind it.',
+        'This page describes the released apps: Obadh 1.0.1 for iPhone and iPad, and Obadh 1.1 for Mac. Linux, Android, Windows and ChromeOS are planned; their privacy details will be described here before they are released.',
       ],
     },
 
@@ -47,28 +46,44 @@ export const privacy: ArticleContent = {
       id: 'what-obadh-collects',
       body: [
         'There is no account, no sign-in, no email address, no advertising identifier, no analytics SDK, no crash reporter, and no telemetry of any kind. Obadh does not know how many people use it, which is a cost the project accepts.',
-        // Re-check this wording against the label actually submitted, before the
-        // listing goes live. The app has no App Store listing yet.
-        'Apple makes every developer declare what an app collects and what it links to your identity. Every line of that form says none, and it will say none on the next platform that asks.',
       ],
     },
 
     {
-      heading: 'Everything happens on your device',
+      heading: 'Typing and suggestions stay on your device',
       id: 'what-obadh-sends',
       body: [
-        'None of it could send anything if it wanted to. The engine is the same Rust on every platform, and its whole dependency list is a serialization library, a finite-state transducer library, memory mapping and a hash function. The layer above it adds no networking either: not the iOS keyboard extension, not the iOS app, not the macOS input method. No <code>URLSession</code>, no sockets, no third-party SDK that might carry its own, and no HTTP client in any of them.',
-        'One thing on a Mac does use the network, and it is not the input method. Obadh Updater, a small separate app inside it, asks GitHub once a day, while Obadh is in use, for the newest release of Obadh for Mac. That request is all it sends: no cookies, no identifier, and a User-Agent of <code>Obadh-Updater</code> with no version or system details. GitHub sees the request come from your IP address, as any server would. The updater runs as its own process and never sees a keystroke, and a release cannot be built if the input method links any networking code. Turn the check off in Settings, under Updates. An update is installed only when you choose to and enter your password, and only once it is verified as signed by Obadh’s developer and notarized by Apple.',
-        'Transliteration, autocorrect, next-word suggestions and emoji search all run inside the app on your device, against data files bundled in it: an autocorrect lexicon of 8.8 MB and a next-word model of another 29 MB, both shipped with the download. That is most of why the app is the size it is, and it is why all of it still works in airplane mode.',
+        'Transliteration, autocorrect, next-word suggestions where available, and emoji search run locally against data bundled with the app. They do not send the text you type to a server, and typing still works without an internet connection.',
+        'Both apps use the Rust engine. Its runtime dependencies provide serialization, finite-state transducers, memory mapping and hashing; the engine contains no HTTP client or socket code.',
       ],
     },
 
     {
-      heading: 'It reads the word you are typing, then forgets it',
+      heading: 'On iPhone and iPad, neither the app nor the keyboard connects',
+      id: 'ios-networking',
+      body: [
+        'The released Obadh app and keyboard extension for iPhone and iPad contain no networking code: no <code>URLSession</code>, no HTTP client and no socket calls. Neither makes update checks, downloads models or opens a network connection. Granting Full Access does not enable a network feature in either of them. Apple’s App Store handles app downloads and updates separately.',
+        'The iPhone and iPad download includes the autocorrect lexicon and next-word model, so suggestions work in airplane mode too. The released app’s App Store privacy label says Data Not Collected.',
+      ],
+    },
+
+    {
+      heading: 'On a Mac, a separate updater connects',
+      id: 'mac-updates',
+      body: [
+        'Obadh for Mac’s input method contains no networking code. A separate app inside it, Obadh Updater, checks GitHub for releases. Automatic checks are on by default and start when you activate Obadh. After a successful check, another automatic check is not due for 24 hours. Failed checks may be retried after an hour; opening the updater or choosing Check Now can check sooner. Turn automatic checks off in Obadh Settings, under Updates. Manual checks and update downloads remain available.',
+        'Checks go to GitHub’s release API. If you choose Update Now, the updater also downloads the selected release’s package from GitHub, following HTTPS redirects to its release CDN on subdomains of <code>githubusercontent.com</code>. Neither request sends your typing, learned words, cookies, account credentials, or an app-generated user or device identifier. The fixed User-Agent is <code>Obadh-Updater</code>, with no installed version or system details in that header.',
+        'GitHub and the servers delivering its assets can see your source IP address, the time of the request, the requested path and HTTP headers. The package download’s path identifies the release being requested. GitHub handles this request information under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. Opening a release page in your browser uses that browser’s own cookies and settings, separately from the updater.',
+        'The updater runs separately from the input method and does not receive keystrokes. It installs an update only after you choose it, macOS authorizes administrator access, and the package passes the developer-signature and Apple-notarization checks. macOS may also contact Apple for its own security checks; <a href="https://support.apple.com/en-us/102445">Apple describes those checks</a> separately from GitHub’s update traffic.',
+      ],
+    },
+
+    {
+      heading: 'What the keyboards read while you type',
       id: 'what-the-keyboard-reads-while-you-type',
       body: [
-        'Rewriting a word in place as you type it, and correcting one you have moved the cursor back into, both need the text immediately around the cursor; any keyboard that can edit a word reads it. That text is used for the keystroke and then gone. What stays behind is the two things listed below, and neither of them holds a sentence.',
-        'One thing iOS handles for you whichever keyboard you use: a custom keyboard is not allowed into a secure text field. Tap a password field and the system keyboard takes over.',
+        'Each keyboard uses the input needed to compose the current word. Obadh does not keep an app-by-app typing history; the local learning that remains is described in the platform sections below.',
+        'On iPhone and iPad, editing a word around the cursor and offering next-word suggestions also use nearby text. That processing stays on the device. iOS does not allow a custom keyboard into a secure text field: tap a password field and the system keyboard takes over.',
       ],
     },
 
@@ -80,23 +95,26 @@ export const privacy: ArticleContent = {
         'The <strong>learned-word store</strong> holds words you have typed that the built-in lexicon does not know (names, slang, brands) and any word at all, known or not, whose correction you refused by tapping your own spelling. It is there to stop autocorrect fixing a word you have shown it you mean. One thing it does not hold back on iPhone and iPad: a word that matches the English loanword list exactly is still written in Bangla.',
         'It does not believe you the first time. Each word accumulates evidence and is protected only once that evidence crosses a threshold, so a one-off typo cannot immunize itself. Refusing a correction protects the word at once; ordinary use takes three commits. Evidence halves after thirty days without use, so a word you have stopped typing fades out on its own. The store lives in the shared preferences under the key <code>keyboard.learnedWords</code>, holds at most 500 words, and keeps a score and a timestamp for each one.',
         'Your settings sit in the same shared preferences: typing sounds and haptics, each on its own switch, which language emoji search opens in, whether corrections may be inserted automatically, and when the keyboard last confirmed it had Full Access. The emoji panel remembers which skin tone you picked for a given emoji, and up to 32 recents, each with a timestamp and a use count that fades, which is how it decides what to drop.',
-        'That is the complete list: no record of sentences, no history of what you typed in which app, and no timestamp anywhere except the ones named above.',
+        'These stores are not a running transcript or a history of what you typed in each app. The personal snapshot can retain short word sequences as described above; the timestamped entries are the learned-word store, emoji recents and Full Access status.',
       ],
     },
 
     {
-      heading: 'On a Mac it sees every keystroke you type',
+      heading: 'On a Mac it receives the keystrokes you type through it',
       id: 'why-the-mac-input-method-is-not-sandboxed',
       body: [
-        'That is what an input method is, on every platform and from every vendor: while it is the selected input source, everything you type goes through it. Obadh’s input method also runs outside the App Sandbox, because Text Input Services will not register a sandboxed input source. What differs between one input method and the next is what happens after the keystroke, and here that is a transliteration, a lookup in a local lexicon, and forgetting.',
+        'While Obadh is the active input method in a text field, it receives the keystrokes needed to compose the text. Its input method runs outside the App Sandbox, because Text Input Services will not register a sandboxed input source. What differs between one input method and the next is what happens after the keystroke, and here that is a transliteration, a lookup in a local lexicon, and forgetting.',
       ],
     },
 
     {
-      heading: 'Everything it keeps on your Mac',
+      heading: 'Settings and learned words on your Mac',
       id: 'on-mac',
       body: [
-        'The macOS input method stores its settings in its own preferences domain, <code>org.unmukto.inputmethod.obadh</code>: whether the candidate bar is shown, how many suggestions it offers, whether auto-insert is on, and whether to check for updates. The updater keeps four entries there too: when it last checked, when a check was last started, the newest version it found, and the last one it told you about. It keeps the same kind of learned-word store as iOS, under the key <code>learnedWords</code> in the same domain, for the same reason. Auto-insert is off by default on both platforms. It does not bundle the next-word suggestion model, so there is no personal snapshot on a Mac at all.',
+        'The macOS input method stores its settings in its own preferences domain, <code>org.unmukto.inputmethod.obadh</code>: whether the candidate bar is shown, how many suggestions it offers, whether auto-insert is on, and whether to check for updates. Four more entries record the last successful check or completed update, the last automatic-check attempt, the version currently offered when it is newer, and the last version announced in a notification. These stay on the Mac.',
+        'The learned-word store uses the key <code>learnedWords</code> in the same domain. Like the iPhone and iPad store, it keeps words, scores and timestamps to stop unwanted corrections. Auto-insert is off by default on both platforms. The Mac download includes the spelling lexicon, but no next-word model or personal next-word snapshot.',
+        'macOS also keeps update notifications and local diagnostic logs. The updater logs versions, outcomes and error details, not keystrokes; Obadh does not upload those logs.',
+        'For testing, an administrator can create <code>/Library/Preferences/org.unmukto.inputmethod.obadh.updater.plist</code> with a different update-feed URL. Check and download requests then go to that server instead of GitHub, with the same package-verification requirements. This file is not created by a normal installation and contains no typing data. The <a href="https://github.com/unmukto-org/obadh-macos/blob/main/docs/updates.md">update documentation</a> describes how to set and remove it.',
       ],
     },
 
@@ -124,9 +142,9 @@ export const privacy: ArticleContent = {
       heading: 'Check every line of this yourself',
       id: 'checking-this-yourself',
       body: [
-        'Clone <code>obadh-ios</code> and search it for <code>URLSession</code>, for <code>http</code>, for any networking symbol you can think of. The <code>http</code> hits are the DTD line at the top of every plist, a handful of URLs in comments, and <code>scripts/generate-emoji-data.py</code>, which downloads Unicode and CLDR data on a developer’s machine when the emoji tables are rebuilt. That script and the one under <code>obadh_engine/tools/</code> that fetches lexicon data are build tools, compiled into nothing.',
-        'Open <code>Config/ObadhKeyboard.entitlements</code> and count the entitlements: there is one, and it is the app group. <code>Shared/Sources/Engine/PersonalAutosuggestStore.swift</code> is the whole of what gets written to disk, in seventy-three lines, and <code>Shared/Sources/Settings/LearnedWordStore.swift</code> holds the storage format, which is a dictionary of word to score and timestamp.',
-        'The same holds for the engine. In <code>obadh-macos</code> the networking code is all in <code>Sources/Updater</code>, which the input method does not include; <code>scripts/package.sh</code> refuses to build a release whose input method or installer links any network symbol, and <code>docs/updates.md</code> describes exactly what the updater sends and checks. If you find something this page does not describe, that is a bug in this page, and reporting it as one is welcome.',
+        'Clone <code>obadh-ios</code> and check out the released <code>v1.0.1</code> tag, then search the app, keyboard and shared Swift sources for <code>URLSession</code>, <code>URLRequest</code> or socket calls: there are none. URLs in plist DTD declarations, comments and developer scripts are not network calls in the app. Scripts that fetch Unicode, CLDR or lexicon data run on a developer’s machine and are not compiled into the app.',
+        'In that iOS tag, <code>Config/ObadhKeyboard.entitlements</code> lists one entitlement: the app group. The seventy-three lines of <code>Shared/Sources/Engine/PersonalAutosuggestStore.swift</code> handle the personal snapshot file. <code>Shared/Sources/Settings/LearnedWordStore.swift</code> holds the learned-word storage format: a dictionary of words, each with a score and timestamp.',
+        'For Obadh for Mac 1.1, the networking code in <code>obadh-macos</code> is in <code>Sources/Updater</code>, which the input method does not include. The release script, <code>scripts/package.sh</code>, checks the input method and installer binaries for known networking symbols, including <code>URLSession</code> and socket APIs, and rejects a build if it finds them. <code>docs/updates.md</code> describes the updater’s requests and verification. If you find something this page does not describe, reporting it as a bug in this page is welcome.',
       ],
     },
 
@@ -134,7 +152,7 @@ export const privacy: ArticleContent = {
       heading: 'This site has no analytics either',
       id: 'what-this-website-collects',
       body: [
-        'These pages are static files. They run no analytics, set no cookies, embed nothing from another domain, and load no third-party fonts or scripts; the typefaces come from this site like everything else. The one thing kept is the light or dark theme you chose, in your browser’s local storage under <code>obadh-theme</code>, read by this site and nothing else.',
+        'These pages are static files. They run no analytics, set no cookies, embed nothing from another domain, and load no third-party fonts or scripts; the typefaces come from this site like everything else. A page can read an existing light or dark theme preference from your browser’s local storage under <code>obadh-theme</code>; that preference is not sent to the server.',
         'The box you can type Bangla into runs the engine as WebAssembly inside your browser tab. It makes no request while you type and it sends nothing anywhere. What you type there stays in the tab and is gone when you close it.',
         'The pages sit on someone else’s server, and that server keeps the ordinary request log any web server keeps: an IP address, a timestamp, the page requested, the browser string. Obadh adds nothing on top of that, reads none of it, and has no way to connect any of it to anything you typed.',
       ],

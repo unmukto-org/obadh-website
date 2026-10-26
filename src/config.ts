@@ -57,7 +57,7 @@ export const SITE = {
     macos: '1.1',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
-  privacyUpdated: '2026-10-25',
+  privacyUpdated: '2026-10-26',
   /** Deployment targets, from each app's project.yml. */
   minOS: {
     ios: '18',

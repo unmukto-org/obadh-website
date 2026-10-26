@@ -32,7 +32,7 @@ export const privacy: ArticleContent = {
 
   // The App Store privacy link points here, so this date is part of the page.
   // It matches SITE.privacyUpdated, which is what the <time> element carries.
-  updated: '25 October 2026',
+  updated: '26 October 2026',
 
   sections: [
     {

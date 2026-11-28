@@ -38,14 +38,20 @@ export const about: BlockContent = {
       id: 'the-short-version',
       heading: 'In short',
       items: [
-        { term: 'Today', value: 'iPhone and iPad on iOS 18 or later. Mac on macOS 15 or later.' },
+        {
+          term: 'Today',
+          value: 'iPhone and iPad on iOS 18 or later. Mac on macOS 15 or later. Android 8.0 or later.',
+        },
         {
           term: 'Not yet',
           value:
-            'Linux, Android, Windows and ChromeOS. Nobody has started any of the four, and <a href="/contribute/#the-platforms-that-need-someone">one of them could be yours</a>.',
+            'Linux, Windows and ChromeOS. Nobody has started any of the three, and <a href="/contribute/#the-platforms-that-need-someone">one of them could be yours</a>.',
         },
         { term: 'Price', value: 'Free to use. No ads, nothing to sign in to.' },
-        { term: 'License', value: `MIT, throughout. Engine ${SITE.versions.engine}, Mac app ${SITE.versions.macos}.` },
+        {
+          term: 'License',
+          value: `MIT for the engine and the Apple apps, GPL-3.0 for the Android app. Engine ${SITE.versions.engine}, Mac app ${SITE.versions.macos}, Android app ${SITE.versions.android}.`,
+        },
         { term: 'Built by', value: '<a href="https://unmukto.org">Unmukto</a>, an open source collective.' },
       ],
     },
@@ -103,7 +109,11 @@ export const about: BlockContent = {
       heading: 'Why it never guesses',
       body: [
         'Type a word nobody has ever written down (your friend’s name, your village, a line of Nazrul in the spelling of 1922) and Obadh still gets it right, the same way every time.',
-        'The layer that turns Roman into Bangla holds no dictionary at all. <code>kt</code> becomes <span lang="bn">ক্ত</span> because a rule says a consonant meeting a consonant binds, and that rule is a file in <a href="https://github.com/unmukto-org/obadh_engine">the repository</a> with tests over it. Corrections are a separate layer, and they only ever offer; nothing is inserted for you unless you switch that on.',
+        'The layer that turns Roman into Bangla holds no dictionary at all. <code>kt</code> becomes <span lang="bn">ক্ত</span> because a rule says a consonant meeting a consonant binds, and that rule is a file in <a href="https://github.com/unmukto-org/obadh_engine">the repository</a> with tests over it.',
+        // Figures from the engine README's transliteration-channel table (top-3,
+        // test split, 0.9.5 in parentheses). Dakshina is Wikipedia sentences
+        // romanized by people; BanglaTLit is social media comments.
+        'Corrections are a separate layer, and they only offer words from the lexicon. Since engine 0.10 that layer includes a model trained on how people spell Bangla casually, such as <code>valo</code> for <span lang="bn">ভালো</span> or <code>plz</code> for <span lang="bn">প্লিজ</span>. On an open benchmark of text romanized by people, the intended word is now among the first three suggestions 95.1% of the time in Wikipedia sentences and 93.0% in social media comments, up from 67.6% and 59.4%. Space inserts a correction only when it is confident, and backspace puts back what you typed. Slurs and vulgar words are never offered unless you type them exactly.',
       ],
     },
 
@@ -130,13 +140,15 @@ export const about: BlockContent = {
     {
       // copy-shared.md §9 flagged that only obadh_engine has a tracked LICENSE file and asked
       // for this to be narrowed to the engine. Settled the other way: the author's intent is
-      // MIT throughout, the fix is two files in obadh-ios and obadh-macos, and it is with him.
-      // Do not narrow or hedge this, here or on /download/ or in the structured data.
+      // MIT for the engine and the Apple apps, and the fix is two files in obadh-ios and
+      // obadh-macos. The Android app is the one exception, and not a hedge: it is built on
+      // HeliBoard, and obadh-android's LICENSE is GPL-3.0-only.
       kind: 'prose',
       id: 'the-license',
       heading: 'The license',
       body: [
-        'MIT, throughout. Use Obadh for anything including work you are paid for, read the source, change it, ship your own version; keep the copyright notice on any copy you pass on, and expect no warranty.',
+        'The engine and the iPhone, iPad and Mac apps are MIT licensed. Use them for anything including work you are paid for, read the source, change it, ship your own version; keep the copyright notice on any copy you pass on, and expect no warranty.',
+        'The Android app is GPL-3.0, because it is built on the HeliBoard keyboard, which is GPL. You may do the same things with it, as long as what you distribute from it stays GPL-3.0 and comes with its source. The engine inside it is still MIT.',
         'The part that matters is not the price. If this project stopped tomorrow, everything needed to keep it alive is already in the hands of anyone who wants it.',
       ],
     },

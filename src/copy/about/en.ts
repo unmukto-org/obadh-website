@@ -1,5 +1,6 @@
 import type { BlockContent } from '../types';
 import { SITE } from '../../config';
+import { licenseMeaning as meaning, licenseName as lic } from '../../lib/licenses';
 
 /*
   Six blocks, in the order a reader wants them: what it is, where it came from,
@@ -50,7 +51,7 @@ export const about: BlockContent = {
         { term: 'Price', value: 'Free to use. No ads, nothing to sign in to.' },
         {
           term: 'License',
-          value: `MIT for the engine and the Apple apps, GPL-3.0 for the Android app. Engine ${SITE.versions.engine}, Mac app ${SITE.versions.macos}, Android app ${SITE.versions.android}.`,
+          value: `Engine ${SITE.versions.engine}, ${lic('engine')}. iPhone and iPad app ${SITE.versions.ios}, ${lic('ios')}. Mac app ${SITE.versions.macos}, ${lic('macos')}. Android app ${SITE.versions.android}, ${lic('android')}.`,
         },
         { term: 'Built by', value: '<a href="https://unmukto.org">Unmukto</a>, an open source collective.' },
       ],
@@ -138,17 +139,19 @@ export const about: BlockContent = {
     },
 
     {
-      // copy-shared.md §9 flagged that only obadh_engine has a tracked LICENSE file and asked
-      // for this to be narrowed to the engine. Settled the other way: the author's intent is
-      // MIT for the engine and the Apple apps, and the fix is two files in obadh-ios and
-      // obadh-macos. The Android app is the one exception, and not a hedge: it is built on
-      // HeliBoard, and obadh-android's LICENSE is GPL-3.0-only.
+      // Each piece's license is its repository's LICENSE file: obadh_engine MIT,
+      // obadh-ios MPL-2.0, obadh-android GPL-3.0-only (it is built on HeliBoard).
+      // The names come from SITE.licenses, so they change in one place. State them
+      // as facts; do not narrow or hedge them.
       kind: 'prose',
       id: 'the-license',
-      heading: 'The license',
+      heading: 'The licenses',
       body: [
-        'The engine and the iPhone, iPad and Mac apps are MIT licensed. Use them for anything including work you are paid for, read the source, change it, ship your own version; keep the copyright notice on any copy you pass on, and expect no warranty.',
-        'The Android app is GPL-3.0, because it is built on the HeliBoard keyboard, which is GPL. You may do the same things with it, as long as what you distribute from it stays GPL-3.0 and comes with its source. The engine inside it is still MIT.',
+        'Every part of Obadh is open source, and each carries its own license. None comes with a warranty.',
+        `The engine is ${lic('engine')}: ${meaning('engine', 'en')}`,
+        `The iPhone and iPad app is ${lic('ios')}: ${meaning('ios', 'en')}`,
+        `The Mac app is ${lic('macos')}: ${meaning('macos', 'en')}`,
+        `The Android app is ${lic('android')}, because it is built on the HeliBoard keyboard: ${meaning('android', 'en')}`,
         'The part that matters is not the price. If this project stopped tomorrow, everything needed to keep it alive is already in the hands of anyone who wants it.',
       ],
     },

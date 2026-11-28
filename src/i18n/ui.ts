@@ -1,4 +1,5 @@
 import { SITE, type Locale } from '../config';
+import { licenseName as lic } from '../lib/licenses';
 
 /**
  * Strings that appear on more than one page. Page content lives in
@@ -17,15 +18,19 @@ export interface UIStrings {
    * `getObadh` is what anyone we cannot place (or cannot ship to) still sees.
    */
   getFor: { mac: string; iphone: string; ipad: string; android: string };
-  /** The hero button on a platform Obadh has not reached. `{platform}` is filled in. */
-  comingFor: string;
+  /**
+   * The hero button on a planned platform, in the same word the platform rows
+   * use. `{platform}` is filled in.
+   */
+  plannedFor: string;
   /** Names for that slot, so the button can say which platform it means. */
   platformNames: {
     windows: string;
     linux: string;
     chromeos: string;
-    other: string;
   };
+  /** The hero button on a device nobody has planned for. */
+  notForDevice: string;
   languageLabel: string;
   otherLanguage: string;
   ogImageAlt: string;
@@ -92,13 +97,13 @@ export const ui: Record<Locale, UIStrings> = {
       ipad: 'Download for iPad',
       android: 'Download for Android',
     },
-    comingFor: 'Coming soon for {platform}',
+    plannedFor: 'Planned for {platform}',
     platformNames: {
       windows: 'Windows',
       linux: 'Linux',
       chromeos: 'ChromeOS',
-      other: 'your device',
     },
+    notForDevice: 'Not available for your device',
     languageLabel: 'Language',
     otherLanguage: 'বাংলা',
     ogImageAlt:
@@ -109,7 +114,7 @@ export const ui: Record<Locale, UIStrings> = {
       playground: 'Engine playground',
       discord: 'Discord',
       privacy: 'Privacy',
-      licenseLine: `MIT licensed. Engine ${SITE.versions.engine}, Mac app ${SITE.versions.macos}. Built by Unmukto.`,
+      licenseLine: `Engine ${SITE.versions.engine} (${lic('engine')}), iPhone and iPad app ${SITE.versions.ios} (${lic('ios')}), Mac app ${SITE.versions.macos} (${lic('macos')}), Android app ${SITE.versions.android} (${lic('android')}). Built by Unmukto.`,
       staticNote: 'This site is static. No analytics, no cookies.',
     },
     placeholderNote: 'Not live yet',
@@ -167,13 +172,13 @@ export const ui: Record<Locale, UIStrings> = {
       ipad: 'আইপ্যাডের জন্য ডাউনলোড',
       android: 'অ্যান্ড্রয়েডের জন্য ডাউনলোড',
     },
-    comingFor: '{platform}-এর জন্য আসছে',
+    plannedFor: '{platform}-এর জন্য পরিকল্পনায়',
     platformNames: {
       windows: 'উইন্ডোজ',
       linux: 'লিনাক্স',
       chromeos: 'ক্রোমওএস',
-      other: 'আপনার যন্ত্র',
     },
+    notForDevice: 'আপনার ডিভাইসের জন্য এখনো নেই',
     // Translated rather than left in English: আলো and আঁধার are the words the
     // home page already uses for the two modes it measures the keyboard in.
     // সিস্টেম, not অটো, because the option means "whatever the system is set to"
@@ -190,7 +195,7 @@ export const ui: Record<Locale, UIStrings> = {
       // Latin digits: a version is a string someone compares against a repo tag,
       // and every other page prints these two the same way. This line is rendered
       // as plain text, so the figures cannot take their usual span.
-      licenseLine: `এমআইটি লাইসেন্স। ইঞ্জিন ${SITE.versions.engine}, ম্যাক অ্যাপ ${SITE.versions.macos}। বানিয়েছে উন্মুক্ত।`,
+      licenseLine: `ইঞ্জিন ${SITE.versions.engine} (${lic('engine')}), আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios} (${lic('ios')}), ম্যাক অ্যাপ ${SITE.versions.macos} (${lic('macos')}), অ্যান্ড্রয়েড অ্যাপ ${SITE.versions.android} (${lic('android')})। বানিয়েছে উন্মুক্ত।`,
       staticNote: 'এই সাইটটি স্ট্যাটিক। কোনো অ্যানালিটিকস নেই, কুকি নেই।',
     },
     placeholderNote: 'এখনো চালু হয়নি',

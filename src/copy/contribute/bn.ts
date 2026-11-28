@@ -1,4 +1,5 @@
 import type { BlockContent } from '../types';
+import { licenseNameBn as licBn } from '../../lib/licenses';
 import { LINKS } from '../../config';
 
 // এটি একটি আমন্ত্রণ, প্রকল্পের বর্ণনা নয়: শুরু হয় এক বিকেলে শেষ করা যায় এমন কাজ
@@ -46,7 +47,7 @@ export const contribute: BlockContent = {
         },
       ],
       after:
-        'সবকিছু আছে <a href="https://github.com/unmukto-org"><span class="latin" lang="en">github.com/unmukto-org</span></a>-এ, আর সবটাই ওপেন সোর্স: ইঞ্জিন আর অ্যাপলের অ্যাপগুলো এমআইটি লাইসেন্সে, অ্যান্ড্রয়েড অ্যাপটি <span class="latin" lang="en">GPL-3.0</span> লাইসেন্সে।',
+        `সবকিছু আছে <a href="https://github.com/unmukto-org"><span class="latin" lang="en">github.com/unmukto-org</span></a>-এ, আর সবটাই ওপেন সোর্স: ইঞ্জিন ${licBn('engine')}, আইফোন ও আইপ্যাডের অ্যাপ ${licBn('ios')}, ম্যাকের অ্যাপ ${licBn('macos')} আর অ্যান্ড্রয়েডের অ্যাপ ${licBn('android')} লাইসেন্সে।`,
     },
 
     {

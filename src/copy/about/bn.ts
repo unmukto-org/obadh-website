@@ -1,5 +1,6 @@
 import type { BlockContent } from '../types';
 import { SITE } from '../../config';
+import { licenseMeaning as meaning, licenseNameBn as licBn } from '../../lib/licenses';
 
 // ছয়টি ব্লক, পাঠকের চাওয়ার ক্রমেই: কী, কোথা থেকে এল, কেন আন্দাজে কিছু করে না,
 // নামটি, কার হাতে তৈরি, লাইসেন্স।
@@ -46,7 +47,7 @@ export const about: BlockContent = {
         { term: 'দাম', value: 'ব্যবহার করতে খরচ নেই। বিজ্ঞাপন নেই, সাইন ইন করার কিছু নেই।' },
         {
           term: 'লাইসেন্স',
-          value: `ইঞ্জিন আর অ্যাপলের অ্যাপগুলো এমআইটি, অ্যান্ড্রয়েড অ্যাপ GPL-3.0। ইঞ্জিন ${SITE.versions.engine}, ম্যাক অ্যাপ ${SITE.versions.macos}, অ্যান্ড্রয়েড অ্যাপ ${SITE.versions.android}।`,
+          value: `ইঞ্জিন ${SITE.versions.engine}, ${licBn('engine')}। আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios}, ${licBn('ios')}। ম্যাক অ্যাপ ${SITE.versions.macos}, ${licBn('macos')}। অ্যান্ড্রয়েড অ্যাপ ${SITE.versions.android}, ${licBn('android')}।`,
         },
         {
           term: 'বানিয়েছে',
@@ -134,11 +135,15 @@ export const about: BlockContent = {
 
     {
       kind: 'prose',
+      // Names from SITE.licenses, meanings from src/lib/licenses.ts, as on en.ts.
       id: 'the-license',
       heading: 'লাইসেন্স',
       body: [
-        'ইঞ্জিন আর আইফোন, আইপ্যাড ও ম্যাকের অ্যাপ এমআইটি লাইসেন্সে। যেকোনো কাজে এগুলো ব্যবহার করুন, পয়সার কাজেও; সোর্স পড়ুন, বদলান, নিজের সংস্করণ ছাড়ুন; যে কপি হাতবদল করবেন তাতে কপিরাইট নোটিশটি রাখুন, আর কোনো ওয়ারেন্টি আশা করবেন না।',
-        'অ্যান্ড্রয়েড অ্যাপটি <span class="latin" lang="en">GPL-3.0</span> লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো, যা <span class="latin" lang="en">GPL</span>। এটি নিয়েও একই কাজগুলো করা যায়, শর্ত একটাই: এ থেকে যা বিলোবেন তা <span class="latin" lang="en">GPL-3.0</span>-ই থাকবে, সঙ্গে থাকবে তার সোর্স কোড। এর ভেতরের ইঞ্জিনটি তবুও এমআইটি।',
+        'অবাধের প্রতিটি অংশ ওপেন সোর্স, আর প্রতিটির লাইসেন্স আলাদা। কোনোটির সঙ্গেই ওয়ারেন্টি নেই।',
+        `ইঞ্জিন ${licBn('engine')} লাইসেন্সে: ${meaning('engine', 'bn')}`,
+        `আইফোন ও আইপ্যাডের অ্যাপ ${licBn('ios')} লাইসেন্সে: ${meaning('ios', 'bn')}`,
+        `ম্যাকের অ্যাপ ${licBn('macos')} লাইসেন্সে: ${meaning('macos', 'bn')}`,
+        `অ্যান্ড্রয়েডের অ্যাপ ${licBn('android')} লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো: ${meaning('android', 'bn')}`,
         'দামটাই আসল কথা নয়। এই প্রকল্প কাল থেমে গেলেও একে বাঁচিয়ে রাখার সবকিছু আগে থেকেই আছে যে কারো হাতে, যিনি চান।',
       ],
     },

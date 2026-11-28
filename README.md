@@ -116,8 +116,8 @@ against what this site says, so each one is a sentence here that is not yet true
 - **`obadh_engine/README.md`** still says the optimized WASM is "about 280 KB". The artifact is
   390,759 bytes. This site says 390 KB; the README is the last place carrying the old figure.
 - **The domain.** Everything canonical comes from `SITE_URL`. To move the site:
-  `SITE_URL=https://obadh.io npm run build`. Also update `public/robots.txt`, `public/llms.txt`
-  and the `SITE` constant in `scripts/og.mjs`, which are static files and do not read the env.
+  `SITE_URL=https://obadh.io npm run build`. Also update `public/robots.txt`, the URLs written
+  into `src/pages/llms.txt.ts` and the `SITE` constant in `scripts/og.mjs`, which do not read the env.
 
 ## How it is put together
 
@@ -370,5 +370,7 @@ self-hosted in `public/fonts/`. No request leaves the page.
 
 ## License
 
-MIT, like the rest of the project. The literary quotations are short passages from published
-works, attributed on the page.
+MIT. The project's other repositories carry their own licenses (the engine MIT, obadh-ios
+MPL-2.0, obadh-android GPL-3.0-only); `SITE.licenses` in `src/config.ts` is where the site
+states them, and /about/#the-license explains each. The literary quotations are short passages
+from published works, attributed on the page.

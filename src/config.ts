@@ -49,7 +49,18 @@ export const SITE = {
   */
   author: 'Unmukto',
   authorUrl: 'https://unmukto.org',
-  license: 'MIT',
+  /**
+   * One license per released piece, from each repository's LICENSE file. Every
+   * license sentence on the site reads these, so a change is made here once.
+   * The meaning of each one, in both languages, is in src/lib/licenses.ts.
+   */
+  licenses: {
+    engine: 'MIT',
+    ios: 'MPL-2.0',
+    // pending owner confirmation: obadh-macos has no LICENSE file yet
+    macos: 'MPL-2.0',
+    android: 'GPL-3.0-only',
+  },
   /** Keep in step with the repos. */
   versions: {
     engine: '0.10.0',

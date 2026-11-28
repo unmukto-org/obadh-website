@@ -1,13 +1,22 @@
-# Obadh
+import type { APIRoute } from 'astro';
+import { SITE } from '../config';
+import { licenseName as lic } from '../lib/licenses';
+
+/*
+  /llms.txt, generated so the license names and versions come from
+  src/config.ts like every other page. Everything else is plain text: edit it
+  here. It was a static file in public/ until the licenses differed per app.
+*/
+const body = `# Obadh
 
 > A free Bangla (Bengali) keyboard for Mac, iPhone, iPad and Android. It composes Roman
 > letters into Bangla by sound, corrects as you type, and uses the controls each
 > system already has. Nothing typed on it leaves the device.
 
 Obadh is built by Unmukto, an open source collective that builds and maintains
-free software for the Bangla language and for Bangladesh. The engine and the
-Apple apps are MIT licensed; the Android app is GPL-3.0, because it is built on
-the HeliBoard keyboard.
+free software for the Bangla language and for Bangladesh. The engine is
+${lic('engine')}, the iPhone and iPad app ${lic('ios')}, the Mac app ${lic('macos')}, and the
+Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
 
 ## What it is
 
@@ -15,7 +24,7 @@ the HeliBoard keyboard.
   later) and on Android (8.0 or later, as an APK on GitHub; a Google Play
   release is being prepared). Linux, Windows and ChromeOS are planned, and
   nobody has started them.
-- Typing is phonetic: Roman letters compose Bangla. `ami banglay likhchi`
+- Typing is phonetic: Roman letters compose Bangla. \`ami banglay likhchi\`
   gives আমি বাংলায় লিখছি.
 - A word composes in about three microseconds.
 - Corrections come from a finite-state lexicon of 845,461 Bangla words, plus
@@ -40,8 +49,8 @@ the HeliBoard keyboard.
 - There is no account, no sync and no telemetry. The iPhone and iPad keyboard
   extension contains no networking code. The privacy page lists every request
   each app can make.
-- Price: free to use. License: MIT for the engine and the Apple apps, GPL-3.0
-  for the Android app.
+- Price: free to use. Licenses: engine ${lic('engine')}, iPhone and iPad app
+  ${lic('ios')}, Mac app ${lic('macos')}, Android app ${lic('android')}.
 
 ## Pages
 
@@ -71,10 +80,10 @@ the HeliBoard keyboard.
 
 ## For developers
 
-- Crate: `obadh_engine` 0.10.0 on crates.io, documented at
+- Crate: \`obadh_engine\` ${SITE.versions.engine} on crates.io, documented at
   https://docs.rs/obadh_engine
-- The default feature set is empty. `cabi` exposes a stable C ABI, `wasm`
-  builds wasm-bindgen bindings, `cli` builds the `obadh` binary.
+- The default feature set is empty. \`cabi\` exposes a stable C ABI, \`wasm\`
+  builds wasm-bindgen bindings, \`cli\` builds the \`obadh\` binary.
 - Repositories: https://github.com/unmukto-org
 - A JavaScript package for the web is planned and unstarted. The WebAssembly
   bindings exist; the published npm wrapper does not.
@@ -93,3 +102,7 @@ affiliated with OmicronLab, and nothing here is their endorsement.
 - The correction layer can change a word on space, because auto-insert is on
   by default, but only when it is confident, and backspace right after undoes
   it. Auto-insert can be turned off, and then corrections wait in the strip.
+`;
+
+export const GET: APIRoute = () =>
+  new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });

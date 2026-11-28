@@ -1,4 +1,5 @@
 import type { HomeContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 
 /*
   Terminology is settled in src/copy/GLOSSARY.bn.md.
@@ -175,7 +176,7 @@ export const home: HomeContent = {
 
   open: {
     heading: 'ওপেন সোর্স',
-    lede: 'এমআইটি লাইসেন্স। অ্যান্ড্রয়েড অ্যাপটি GPL-3.0 লাইসেন্সে।',
+    lede: `ইঞ্জিন ${lic('engine')}, আইফোন ও আইপ্যাডের অ্যাপ ${lic('ios')}, ম্যাকের অ্যাপ ${lic('macos')}, অ্যান্ড্রয়েডের অ্যাপ ${lic('android')}।`,
     link: 'অবদান রাখুন',
   },
 };

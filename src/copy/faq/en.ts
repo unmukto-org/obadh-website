@@ -1,4 +1,5 @@
 import type { FaqContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 
 /**
  * The rule on this page: `lead` is the answer. Yes, no, completely, three,
@@ -42,7 +43,7 @@ export const faq: FaqContent = {
           question: 'Is Obadh free?',
           lead: 'Yes. The keyboard is free to use, with no ads and no account to make.',
           answer: [
-            'The engine and the Apple apps are MIT licensed and the Android app is GPL-3.0, so anyone can read the source, change it, or ship their own version, including for a platform Obadh has not reached yet. <a href="/about/#the-license">What the licenses let you do</a> is on the about page.',
+            `The engine is ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, the Mac app ${lic('macos')} and the Android app ${lic('android')}, so anyone can read the source, change it, or ship their own version, including for a platform Obadh has not reached yet. <a href="/about/#the-license">What each license lets you do</a> is on the about page.`,
           ],
         },
         {

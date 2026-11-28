@@ -5,7 +5,8 @@
  *   iPhone, iPad  →  the App Store listing
  *   Mac           →  the disk image, and a click that lands on /thanks/
  *   Android       →  the latest obadh-android release on GitHub
- *   anything else →  "Coming soon for <name>", pointing at /download/
+ *   Windows, Linux, ChromeOS  →  "Planned for <name>", pointing at /download/
+ *   anything else →  "Not available for your device", pointing at /download/
  *
  * The user agents are real strings, not invented ones. The iPad pair matters
  * most: modern iPadOS asks for the desktop site and so arrives with a Mac's
@@ -65,7 +66,7 @@ const CASES = [
     name: 'Windows Chrome',
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
     touch: 0,
-    label: { en: 'Coming soon for Windows', bn: 'উইন্ডোজ-এর জন্য আসছে' },
+    label: { en: 'Planned for Windows', bn: 'উইন্ডোজ-এর জন্য পরিকল্পনায়' },
     href: /\/download\/$/,
     direct: false,
   },
@@ -73,7 +74,7 @@ const CASES = [
     name: 'Linux Firefox',
     ua: 'Mozilla/5.0 (X11; Linux x86_64; rv:135.0) Gecko/20100101 Firefox/135.0',
     touch: 0,
-    label: { en: 'Coming soon for Linux', bn: 'লিনাক্স-এর জন্য আসছে' },
+    label: { en: 'Planned for Linux', bn: 'লিনাক্স-এর জন্য পরিকল্পনায়' },
     href: /\/download\/$/,
     direct: false,
   },
@@ -91,7 +92,7 @@ const CASES = [
     name: 'ChromeOS',
     ua: 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
     touch: 0,
-    label: { en: 'Coming soon for ChromeOS', bn: 'ক্রোমওএস-এর জন্য আসছে' },
+    label: { en: 'Planned for ChromeOS', bn: 'ক্রোমওএস-এর জন্য পরিকল্পনায়' },
     href: /\/download\/$/,
     direct: false,
   },
@@ -99,7 +100,7 @@ const CASES = [
     name: 'something else entirely',
     ua: 'Mozilla/5.0 (PlayStation; PlayStation 5/2.26) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0 Safari/605.1.15',
     touch: 0,
-    label: { en: 'Coming soon for your device', bn: 'আপনার যন্ত্র-এর জন্য আসছে' },
+    label: { en: 'Not available for your device', bn: 'আপনার ডিভাইসের জন্য এখনো নেই' },
     href: /\/download\/$/,
     direct: false,
   },

@@ -2,7 +2,7 @@ import type { GuideContent } from '../types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'Bangla Phonetic Typing Guide — Obadh Keyboard',
+    title: 'Bangla Phonetic Typing Guide | Obadh Keyboard',
     description:
       'Every Roman spelling and the Bangla you get from it: vowels, consonants, conjuncts such as ঞ্জ and ক্ষ, reph, chandrabindu, Bangla numerals and the dari.',
     ogImage: 'guide.png',

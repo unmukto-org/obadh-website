@@ -19,9 +19,9 @@ import type { FaqContent } from '../types';
  */
 export const faq: FaqContent = {
   meta: {
-    title: 'Bangla Keyboard FAQ — Mac, iPhone & iPad | Obadh',
+    title: 'Bangla Keyboard FAQ: Mac, iPhone, iPad & Android | Obadh',
     description:
-      'Choosing a Bangla keyboard for Mac, iPhone or iPad? Read about Obadh’s phonetic typing, offline use, privacy, Full Access and differences from Avro.',
+      'Choosing a Bangla keyboard for Mac, iPhone, iPad or Android? Read about Obadh’s phonetic typing, offline use, privacy, Full Access and differences from Avro.',
     ogImage: 'faq.png',
     ogImageAlt:
       'The Roman string aji e probhate robir kor above the Bangla it composes, আজি এ প্রভাতে রবির কর',
@@ -42,7 +42,7 @@ export const faq: FaqContent = {
           question: 'Is Obadh free?',
           lead: 'Yes. The keyboard is free to use, with no ads and no account to make.',
           answer: [
-            'The engine, the apps built on it and the scripts that build them are all MIT licensed, so anyone can read the source, change it, or ship their own version, including for a platform Obadh has not reached yet. <a href="/about/#the-license">What the license lets you do</a> is on the about page.',
+            'The engine and the Apple apps are MIT licensed and the Android app is GPL-3.0, so anyone can read the source, change it, or ship their own version, including for a platform Obadh has not reached yet. <a href="/about/#the-license">What the licenses let you do</a> is on the about page.',
           ],
         },
         {
@@ -50,7 +50,7 @@ export const faq: FaqContent = {
           question: 'Does anything I type leave my device?',
           lead: 'No.',
           answer: [
-            'Transliteration, corrections, next-word suggestions and emoji search all happen inside the keyboard. There is no account, no sync, no telemetry, and the keyboard has no networking code in it. <a href="/privacy/">What Obadh does with your typing</a> names the file behind each of those claims, and shows you how to check them in a clone.',
+            'Transliteration, corrections, next-word suggestions and emoji search all happen on the device. There is no account, no sync and no telemetry. The few requests an app can make, such as the iPhone and iPad app downloading its voice model, carry nothing you type. <a href="/privacy/">What Obadh does with your typing</a> lists each of them, names the file behind each claim, and shows you how to check them in a clone.',
           ],
         },
         {
@@ -58,15 +58,15 @@ export const faq: FaqContent = {
           question: 'Does Obadh work without an internet connection?',
           lead: 'Completely.',
           answer: [
-            'Turn off Wi-Fi and mobile data and nothing about typing changes: the rules, the 845,461-word dictionary and, on iPhone and iPad, the next-word model are all inside the app already.',
+            'Turn off Wi-Fi and mobile data and nothing about typing changes: the rules, the 845,461-word dictionary, the transliteration model and, on iPhone, iPad and Android, the next-word model are all inside the app already. Voice typing on iPhone and iPad needs one download first, and then works offline too.',
           ],
         },
         {
           id: 'full-access',
           question: 'Why does the iOS keyboard ask for Full Access, and what if I say no?',
-          lead: 'For two things: the sound and the tap you get as you type, and the settings you chose in the Obadh app.',
+          lead: 'For three things: the sound and the tap you get as you type, voice typing, and the settings you chose in the Obadh app.',
           answer: [
-            'Say no and the keyboard still works. You type, the Bangla appears, corrections and suggestions come. What you lose is the typing sounds and the haptics, each of which has its own switch in the app, any setting you change in the app, and the words it would have learned from you. The <a href="/download/#turning-it-on">install steps</a> say where the switch is.',
+            'Say no and the keyboard still works. You type, the Bangla appears, corrections and suggestions come. What you lose is the typing sounds and the haptics, each of which has its own switch in the app, voice typing, any setting you change in the app, and the words it would have learned from you. The <a href="/download/#turning-it-on">install steps</a> say where the switch is.',
           ],
         },
       ],
@@ -81,7 +81,7 @@ export const faq: FaqContent = {
           question: 'How do I choose a Bangla keyboard?',
           lead: 'The best Bangla keyboard for you depends on your device and how you prefer to type.',
           answer: [
-            'Obadh is a free option for phonetic typing on <a href="/bangla-keyboard-for-mac/">Mac</a> and <a href="/bangla-keyboard-for-iphone-ipad/">iPhone and iPad</a>, with offline corrections and no ads. If you use a fixed layout such as Bijoy, you may prefer to keep it. If you already type with Avro, check <a href="/guide/#from-avro">the scheme differences</a> and try the <a href="/guide/#try">typing box</a> before switching.',
+            'Obadh is a free option for phonetic typing on <a href="/bangla-keyboard-for-mac/">Mac</a>, <a href="/bangla-keyboard-for-iphone-ipad/">iPhone and iPad</a> and <a href="/download/#android">Android</a>, with offline corrections and no ads. If you use a fixed layout such as Bijoy, you may prefer to keep it. If you already type with Avro, check <a href="/guide/#from-avro">the scheme differences</a> and try the <a href="/guide/#try">typing box</a> before switching.',
           ],
         },
         {
@@ -121,7 +121,7 @@ export const faq: FaqContent = {
           question: 'I write Bangla in West Bengal, not Bangladesh. Is this scheme for me?',
           lead: 'Yes. Obadh composes whatever you spell, and the part that turns your letters into Bangla holds no dictionary at all.',
           answer: [
-            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. Nothing is inserted for you unless you switch that on, and picking your own spelling out of the strip once protects it from correction. English loanwords are the exception, and the next two answers say how. A word that is missing, or ranked wrongly, is one line in <a href="https://github.com/unmukto-org/obadh_autocorrect_dataset">obadh_autocorrect_dataset</a>.',
+            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. When space inserts a correction you did not want, backspace puts your spelling back, and that, or picking your own spelling out of the strip once, protects it from correction. English loanwords are the exception, and the next two answers say how. A word that is missing, or ranked wrongly, is one line in <a href="https://github.com/unmukto-org/obadh_autocorrect_dataset">obadh_autocorrect_dataset</a>.',
           ],
         },
       ],
@@ -150,12 +150,21 @@ export const faq: FaqContent = {
           ],
         },
         {
+          // The id predates the change of default and is kept, because it is an anchor.
           id: 'autocorrect-default',
-          question: 'Why is autocorrect off by default?',
-          lead: 'Because a keyboard that changes a word you meant costs you more than one that leaves a typo alone.',
+          question: 'Does Obadh change a word on its own?',
+          lead: 'When it is confident, yes, and backspace right after puts back what you typed.',
           answer: [
-            'You still get the corrections: they sit next to what you typed, and taking one is a tap. Turn on auto-insert and the space bar takes the correction for you, but only when what you typed is not a word at all, or is rare enough that the correction is fifty times more common.',
-            'One case does not wait for that switch. On iPhone and iPad, an English word the loanword list knows exactly is written in Bangla when you press space, with what you typed kept beside it in quotes, one tap away.',
+            'Auto-insert is on by default on every platform. Space takes the top correction only when what you typed is not a word at all, is much rarer than the correction, or is a casual spelling the transliteration model is confident about. Backspace right after puts your spelling back and keeps it from being corrected again. On a Mac the changed word stays underlined until the next key, and that is when backspace can undo it.',
+            'Turn auto-insert off in the app’s settings and the corrections wait in the strip instead, one tap away. One case does not depend on that switch: on iPhone and iPad, an English word the loanword list knows exactly is written in Bangla when you press space, with what you typed kept beside it in quotes.',
+          ],
+        },
+        {
+          id: 'voice-typing',
+          question: 'Can I type Bangla by voice?',
+          lead: 'On iPhone and iPad, yes: turn on Voice Typing in the Obadh app, and the keyboard’s microphone opens the app to listen.',
+          answer: [
+            'Speech is recognized on the device, after a one-time download of about 94 MB, and the audio is never stored or sent. It needs Full Access, because the keyboard opens the app to start it. On Android, the keyboard’s microphone hands over to the phone’s own voice input, such as Google voice typing, when one is installed.',
           ],
         },
         {
@@ -183,10 +192,10 @@ export const faq: FaqContent = {
         },
         {
           id: 'other-platforms',
-          question: 'When will there be a Linux, Windows or Android version?',
-          lead: 'No dates, and none of the four has been started in the open yet.',
+          question: 'When will there be a Linux, Windows or ChromeOS version?',
+          lead: 'No dates, and none of the three has been started in the open yet.',
           answer: [
-            'iPhone, iPad and Mac are what you can install today. Each of the others needs an input method written against its own framework, and that is <a href="/download/#other-platforms">most of the work</a>. In the meantime, on Linux, OpenBangla Keyboard is free software and carries Avro Phonetic alongside Probhat, Munir Optima and Jatiya.',
+            'iPhone, iPad, Mac and Android are what you can install today. Each of the others needs an input method written against its own framework, and that is <a href="/download/#other-platforms">most of the work</a>. In the meantime, on Linux, OpenBangla Keyboard is free software and carries Avro Phonetic alongside Probhat, Munir Optima and Jatiya.',
           ],
         },
         {
@@ -194,7 +203,7 @@ export const faq: FaqContent = {
           question: 'I found a bug, or I want to work on this. Where do I go?',
           lead: 'GitHub, in the repository that owns the problem.',
           answer: [
-            '<a href="https://github.com/unmukto-org/obadh_engine">obadh_engine</a> for a wrong letter or a rule that misfires, <a href="https://github.com/unmukto-org/obadh-ios">obadh-ios</a> for the keyboard, <a href="https://github.com/unmukto-org/obadh-macos">obadh-macos</a> for the Mac input method. <a href="/contribute/">Where to start</a> has the rest, including <a href="/contribute/#reporting-something-that-is-wrong">a test that tells you which repository</a> a problem belongs to.',
+            '<a href="https://github.com/unmukto-org/obadh_engine">obadh_engine</a> for a wrong letter or a rule that misfires, <a href="https://github.com/unmukto-org/obadh-ios">obadh-ios</a> for the keyboard, <a href="https://github.com/unmukto-org/obadh-macos">obadh-macos</a> for the Mac input method, <a href="https://github.com/unmukto-org/obadh-android">obadh-android</a> for the Android keyboard. <a href="/contribute/">Where to start</a> has the rest, including <a href="/contribute/#reporting-something-that-is-wrong">a test that tells you which repository</a> a problem belongs to.',
           ],
         },
       ],

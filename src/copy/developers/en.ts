@@ -61,12 +61,12 @@ export const developers: DevelopersContent = {
 
   bindings: {
     heading: 'From other languages',
-    lede: 'Two optional features carry the engine out of Rust. Both are built and shipping: the iOS and macOS apps go through the C ABI, and the typing box on this site goes through the WebAssembly build.',
+    lede: 'Two optional features carry the engine out of Rust. Both are built and shipping: the iOS, macOS and Android apps go through the C ABI, and the typing box on this site goes through the WebAssembly build.',
     rows: [
       {
         name: 'Native code',
         feature: 'cabi',
-        body: 'A stable, versioned C ABI. UTF-8 buffers in, packed records out, no objects and no callbacks. This is how both Apple apps reach the engine.',
+        body: 'A stable, versioned C ABI. UTF-8 buffers in, packed records out, no objects and no callbacks. This is how the Apple apps reach the engine, and the Android app through a thin JNI layer over it.',
       },
       {
         name: 'The browser',
@@ -102,6 +102,7 @@ export const developers: DevelopersContent = {
       },
       { repo: 'ios', name: 'obadh-ios', body: 'The iPhone and iPad keyboard, in Swift.' },
       { repo: 'macos', name: 'obadh-macos', body: 'The Mac input method, through InputMethodKit.' },
+      { repo: 'android', name: 'obadh-android', body: 'The Android keyboard, in Kotlin, over JNI.' },
     ],
   },
 };

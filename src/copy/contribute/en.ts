@@ -3,7 +3,7 @@ import { LINKS } from '../../config';
 
 /*
   An invitation with first steps, not a description of the project. It opens
-  with three things a person can finish this afternoon, and the four platforms
+  with three things a person can finish this afternoon, and the three platforms
   nobody has started come second, because they are the best thing this page has
   to offer.
 
@@ -19,7 +19,7 @@ export const contribute: BlockContent = {
   meta: {
     title: 'Contribute to Obadh',
     description:
-      'Four platforms have nobody on them yet, and the easiest first contribution is one line in a text file. Where to start on Obadh, in code and out of it.',
+      'Three platforms have nobody on them yet, and the easiest first contribution is one line in a text file. Where to start on Obadh, in code and out of it.',
     ogImage: 'contribute.png',
     ogImageAlt: 'The Roman string bhalObasa above the Bangla it composes, ভালোবাসা',
   },
@@ -27,7 +27,7 @@ export const contribute: BlockContent = {
   eyebrow: 'Contribute',
   heading: 'Where to start',
   standfirst:
-    'Most of what would help here is not code. A missing word is one line in a text file, a useful bug report is three lines, and four platforms have nobody on them at all.',
+    'Most of what would help here is not code. A missing word is one line in a text file, a useful bug report is three lines, and three platforms have nobody on them at all.',
 
   blocks: [
     {
@@ -45,11 +45,11 @@ export const contribute: BlockContent = {
         },
         {
           heading: 'Type on a phone nobody here has',
-          body: 'Say what device, what iOS version, and what app. The bugs that survive to release are the ones that only happen on somebody else’s phone.',
+          body: 'Say what device, what iOS or Android version, and what app. The bugs that survive to release are the ones that only happen on somebody else’s phone.',
         },
       ],
       after:
-        'Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is MIT licensed.',
+        'Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is open source: MIT for the engine and the Apple apps, GPL-3.0 for the Android app.',
     },
 
     {
@@ -58,17 +58,12 @@ export const contribute: BlockContent = {
       id: 'the-platforms-that-need-someone',
       heading: 'Take a platform nobody has started',
       intro:
-        'Linux, Android, Windows and ChromeOS are marked Coming across this site, and coming means nobody has started them. No dates, no repositories, no work in progress. Each one is yours if you want it.',
+        'Linux, Windows and ChromeOS are marked Planned across this site, and planned means nobody has started them. No dates, no repositories, no work in progress. Each one is yours if you want it.',
       items: [
         {
           name: 'Linux',
           meta: 'IBus or Fcitx5',
-          body: 'This is two jobs. X11 and Wayland handle text input differently enough that finishing one does not hand you the other. It is the same C ABI the Apple apps call, so the Rust underneath is a header and a link step.',
-        },
-        {
-          name: 'Android',
-          meta: 'InputMethodService, JNI',
-          body: 'A keyboard drawn from nothing, over a JNI layer on the ABI. The engine README already lists an Android keyboard among the callers the <code>cabi</code> feature is for. The largest of the four by some distance, and nearly all of that size is the keyboard rather than the engine under it.',
+          body: 'This is two jobs. X11 and Wayland handle text input differently enough that finishing one does not hand you the other. It is the same C ABI the Apple and Android apps call, so the Rust underneath is a header and a link step.',
         },
         {
           name: 'Windows',
@@ -78,11 +73,11 @@ export const contribute: BlockContent = {
         {
           name: 'ChromeOS',
           meta: 'IME API extension',
-          body: 'Nothing to link at all: the engine already runs in a browser, and the box on the <a href="/guide/#try">guide page</a> is an optimized WebAssembly build of about 390 KB. The smallest of the four.',
+          body: 'Nothing to link at all: the engine already runs in a browser, and the box on the <a href="/guide/#try">guide page</a> is an optimized WebAssembly build of about 390 KB. The smallest of the three.',
         },
       ],
       after:
-        'None of the four is a transliteration problem: the engine is written and tested, and you reach it through a stable C ABI. Open an issue and say which platform before you start. That is not to ask permission; it is so two people do not spend three months on the same keyboard, and so the repository is public from its first commit.',
+        'None of the three is a transliteration problem: the engine is written and tested, and you reach it through a stable C ABI. Open an issue and say which platform before you start. That is not to ask permission; it is so two people do not spend three months on the same keyboard, and so the repository is public from its first commit.',
     },
 
     {
@@ -138,7 +133,7 @@ export const contribute: BlockContent = {
     {
       kind: 'prose',
       body: [
-        '<code>init.sh</code> pulls the data submodules and the Git LFS objects, which is where the lexicon and the model artifacts live. Both apps need more of a toolchain: Xcode, XcodeGen, and a Rust toolchain that can build the static library the Swift side links. <code>./scripts/bootstrap.sh</code> in either app repo does the setup, and <a href="/about/#how-it-is-built">how the pieces fit together</a> is worth ten minutes before the first pull request.',
+        '<code>init.sh</code> pulls the data submodules and the Git LFS objects, which is where the lexicon and the model artifacts live. The Apple apps need more of a toolchain: Xcode, XcodeGen, and a Rust toolchain that can build the static library the Swift side links. The Android app needs a JDK, the Android SDK and NDK, and <code>cargo-ndk</code>. <code>./scripts/bootstrap.sh</code> in each app repo does the setup, and <a href="/about/#how-it-is-built">how the pieces fit together</a> is worth ten minutes before the first pull request.',
         'Two things in the tree will cost you an afternoon if nobody warns you. The Xcode projects are generated from <code>project.yml</code>, so edits to the <code>.xcodeproj</code> are thrown away the next time anyone runs XcodeGen. And on macOS, do not delete and recopy the installed input-method bundle, and do not launch it with <code>open</code>: either one eventually swallows every keystroke until you repair it. Both are hazards of doing by hand what the installer does properly.',
         'What gets a change merged is a test, and the habits are already in the tree to copy. A change to the deterministic core will get more questions than any other kind, because the rule you are changing is a rule somebody’s fingers already know, on every platform at once. Bring the reason: what a native speaker expects, what the orthography says, what it costs at the keyboard.',
       ],
@@ -179,7 +174,7 @@ export const contribute: BlockContent = {
         {
           name: 'Design',
           meta: 'everything except the keyboard',
-          body: 'The emoji panel, the containing app and this website are open, and each of the four platforms above arrives with an interface to draw from nothing. The keyboard itself is the exception: its geometry and colour are pinned by measurement, so a proposal that moves them needs the measurement that justifies it.',
+          body: 'The emoji panel, the containing app and this website are open, and each of the three platforms above arrives with an interface to draw from nothing. The keyboard itself is the exception: its geometry and colour are pinned by measurement, so a proposal that moves them needs the measurement that justifies it.',
         },
       ],
     },
@@ -189,7 +184,7 @@ export const contribute: BlockContent = {
       layout: 'rows',
       id: 'the-repositories',
       heading: 'Where everything lives',
-      intro: 'Five repositories, and the line under each one says what belongs in it.',
+      intro: 'Six repositories, and the line under each one says what belongs in it.',
       items: [
         {
           name: 'obadh_engine',
@@ -205,6 +200,11 @@ export const contribute: BlockContent = {
           name: 'obadh-macos',
           href: LINKS.github.macos,
           body: 'The macOS input method. The underlined text before you commit, the candidate bar and where it sits, input-source registration, the disk image.',
+        },
+        {
+          name: 'obadh-android',
+          href: LINKS.github.android,
+          body: 'The Android keyboard, built on HeliBoard, and the app that sets it up. Anything you can see or touch on an Android phone: the keys and gestures, the toolbar, the emoji and clipboard panels, themes, the setup flow.',
         },
         {
           name: 'obadh_autocorrect_dataset',
@@ -226,9 +226,9 @@ export const contribute: BlockContent = {
       id: 'where-to-talk',
       heading: 'Before you file, and after',
       body: [
-        `Some questions are faster asked than filed: whether something is a bug or a typing habit, what a rule was supposed to do, whether anyone has started on Android. Ask them in the <a href="${LINKS.discord}">Discord</a>. The server is new and the apps are at 0.1.0, so expect a quiet room rather than a crowd.`,
+        `Some questions are faster asked than filed: whether something is a bug or a typing habit, what a rule was supposed to do, whether anyone has started on Linux. Ask them in the <a href="${LINKS.discord}">Discord</a>. The server is new, so expect a quiet room rather than a crowd.`,
         'GitHub issues are the record, and questions are fine there too. An issue that turns out not to be a bug has still told the project that something was unclear, and unlike a message in a chat it is still findable in a year.',
-        'Reviews can be slow. An issue can sit for a month, usually because the person who read it was deep in something else. What you get back is a project that fits in your head: one engine, two apps so far, a couple of data repositories, and no framework you have to learn before you can read the code. A rule you fix reaches every platform at once, because there is one implementation of it.',
+        'Reviews can be slow. An issue can sit for a month, usually because the person who read it was deep in something else. What you get back is a project that fits in your head: one engine, three apps so far, a couple of data repositories, and no framework you have to learn before you can read the code. A rule you fix reaches every platform at once, because there is one implementation of it.',
       ],
     },
   ],

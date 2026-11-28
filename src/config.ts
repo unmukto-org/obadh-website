@@ -57,7 +57,6 @@ export const SITE = {
   licenses: {
     engine: 'MIT',
     ios: 'MPL-2.0',
-    // pending owner confirmation: obadh-macos has no LICENSE file yet
     macos: 'MPL-2.0',
     android: 'GPL-3.0-only',
   },

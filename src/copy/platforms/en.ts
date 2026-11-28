@@ -107,7 +107,7 @@ export const platformPages: PlatformPage[] = [
       {
         heading: 'Bangla voice typing',
         body: [
-          'Turn on Voice Typing in the Obadh app, and the microphone at the start of the suggestion strip opens the app to listen. When you finish and go back to the app you were typing in, the keyboard inserts the text. Speech is recognized on the device, with a model of about 94 MB that the app downloads once from Hugging Face, and the audio is never stored or sent. <a href="/privacy/#ios-voice-typing">How voice typing handles your speech</a> is on the privacy page.',
+          'Turn on Voice Typing in the Obadh app, and the microphone at the start of the suggestion strip opens the app to listen. When you finish and go back to the app you were typing in, the keyboard inserts the text. Speech is recognized on the device, with a model of about 29 MB that the app downloads once from GitHub, and the audio is never stored or sent. <a href="/privacy/#ios-voice-typing">How voice typing handles your speech</a> is on the privacy page.',
         ],
       },
       {

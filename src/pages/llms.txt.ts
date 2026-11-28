@@ -43,7 +43,7 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
 - The transliteration layer holds no dictionary at all. It is rule-based, so a
   word nobody has ever written down still composes the same way every time.
 - Voice typing on iPhone and iPad recognizes Bangla speech on the device. The
-  app downloads the speech model once from Hugging Face when voice typing is
+  app downloads the speech model once from GitHub when voice typing is
   set up; audio never leaves the device. On Android, the microphone hands over
   to the system's own voice input.
 - There is no account, no sync and no telemetry. The iPhone and iPad keyboard

@@ -8,7 +8,7 @@
  * their hand, or checking whether their platform is on the list yet. All three
  * want every platform visible at once with the button beside it.
  *
- * Five anchors are a contract other pages link into: ios, macos,
+ * Six anchors are a contract other pages link into: ios, macos, android,
  * turning-it-on, other-platforms and build-from-source.
  */
 import Base from './Base.astro';
@@ -25,9 +25,9 @@ interface Props {
 const { locale, content } = Astro.props;
 const c = content;
 
-const schema = [softwareApplication('ios'), softwareApplication('macos')];
+const schema = [softwareApplication('ios'), softwareApplication('macos'), softwareApplication('android')];
 
-const setup = [c.setup.ios, c.setup.macos];
+const setup = [c.setup.ios, c.setup.macos, c.setup.android];
 ---
 
 <Base
@@ -47,7 +47,7 @@ const setup = [c.setup.ios, c.setup.macos];
     <!-- ------------------------------------------------------- available -- -->
     <h2 class="visually-hidden">{c.releasesHeading}</h2>
 
-    <ul class="grid gap-5 pt-10 md:grid-cols-2">
+    <ul class="grid gap-5 pt-10 md:grid-cols-2 lg:grid-cols-3">
       {
         c.releases.map((release, index) => (<li
             class="card release grid content-start gap-5 p-7 sm:p-8"
@@ -90,7 +90,7 @@ const setup = [c.setup.ios, c.setup.macos];
         <p class="max-w-2xl text-muted">{c.setup.lede}</p>
       </div>
 
-      <div class="grid gap-5 pt-8 md:grid-cols-2">
+      <div class="grid gap-5 pt-8 md:grid-cols-2 lg:grid-cols-3">
         {
           setup.map((column, index) => (<div class="card grid content-start gap-4 p-7" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
               <h3 class="text-lg font-semibold tracking-tight">{column.heading}</h3>

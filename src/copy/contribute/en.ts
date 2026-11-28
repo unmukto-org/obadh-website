@@ -1,4 +1,5 @@
 import type { BlockContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 import { LINKS } from '../../config';
 
 /*
@@ -49,7 +50,7 @@ export const contribute: BlockContent = {
         },
       ],
       after:
-        'Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is open source: MIT for the engine and the Apple apps, GPL-3.0 for the Android app.',
+        `Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is open source: the engine is ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, the Mac app ${lic('macos')} and the Android app ${lic('android')}.`,
     },
 
     {

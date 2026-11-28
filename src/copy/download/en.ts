@@ -1,4 +1,5 @@
 import type { DownloadContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 import { LINKS, SITE } from '../../config';
 
 /*
@@ -119,9 +120,9 @@ export const download: DownloadContent = {
 
   source: {
     heading: 'Build it yourself',
-    // obadh-android's LICENSE is GPL-3.0, because the keyboard is built on
-    // HeliBoard; its README says the engine inside it stays MIT.
-    lede: 'The engine and the Apple apps are MIT licensed. The Android app is GPL-3.0, because it is built on the HeliBoard keyboard. Each repository builds on its own.',
+    // License names come from SITE.licenses. obadh-android is GPL-3.0 because
+    // the keyboard is built on HeliBoard; its README says the engine inside stays MIT.
+    lede: `The engine is ${lic('engine')}, the iPhone and iPad app ${lic('ios')} and the Mac app ${lic('macos')}. The Android app is ${lic('android')}, because it is built on the HeliBoard keyboard. Each repository builds on its own.`,
     repos: [
       { repo: 'engine', name: 'obadh_engine', body: 'The Rust engine, and the command-line tool.' },
       { repo: 'ios', name: 'obadh-ios', body: 'The iPhone and iPad keyboard.' },

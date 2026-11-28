@@ -1,4 +1,5 @@
 import type { DownloadContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 import { LINKS, SITE } from '../../config';
 
 /*
@@ -103,7 +104,7 @@ export const download: DownloadContent = {
 
   source: {
     heading: 'নিজে বিল্ড করুন',
-    lede: 'ইঞ্জিন আর অ্যাপলের দুই অ্যাপ এমআইটি লাইসেন্সে। অ্যান্ড্রয়েড অ্যাপটি GPL-3.0 লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো। প্রতিটি রিপোজিটরি আলাদাভাবেই বিল্ড হয়।',
+    lede: `ইঞ্জিন ${lic('engine')}, আইফোন ও আইপ্যাডের অ্যাপ ${lic('ios')} আর ম্যাকের অ্যাপ ${lic('macos')} লাইসেন্সে। অ্যান্ড্রয়েডের অ্যাপ ${lic('android')} লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো। প্রতিটি রিপোজিটরি আলাদাভাবেই বিল্ড হয়।`,
     repos: [
       { repo: 'engine', name: 'obadh_engine', body: 'রাস্টে লেখা ইঞ্জিন, সঙ্গে কমান্ড-লাইন টুল।' },
       { repo: 'ios', name: 'obadh-ios', body: 'আইফোন ও আইপ্যাডের কিবোর্ড।' },

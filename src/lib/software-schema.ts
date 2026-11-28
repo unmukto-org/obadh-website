@@ -1,11 +1,12 @@
 import { LINKS, SITE, absoluteUrl } from '../config';
+import { licenseUrl } from './licenses';
 
 export type ReleasedPlatform = 'macos' | 'ios' | 'android';
 
 /**
  * Keep each released app's platform, version and download address together.
- * Each app is described on its own, so one never inherits another's version
- * or system requirement.
+ * Each app is described on its own, so one never inherits another's version,
+ * system requirement or license.
  */
 const APPS = {
   ios: {
@@ -59,6 +60,7 @@ export function softwareApplication(platform: ReleasedPlatform) {
     sameAs: app.sameAs,
     image: absoluteUrl('/icons/app-512.png'),
     isAccessibleForFree: true,
+    license: licenseUrl(platform),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     inLanguage: ['bn', 'en'],
     author: { '@id': absoluteUrl('/#unmukto') },

@@ -1,4 +1,5 @@
 import type { HomeContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 
 /*
   Written for someone who wants to type Bangla, not for someone who wants to
@@ -164,7 +165,7 @@ export const home: HomeContent = {
 
   open: {
     heading: 'Open source',
-    lede: 'MIT licensed. The Android app is GPL-3.0.',
+    lede: `Engine ${lic('engine')}, iPhone and iPad app ${lic('ios')}, Mac app ${lic('macos')}, Android app ${lic('android')}.`,
     link: 'Contribute',
   },
 };

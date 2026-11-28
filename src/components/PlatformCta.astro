@@ -4,6 +4,7 @@
  *
  *   iPhone, iPad  →  the App Store listing
  *   Mac           →  starts the disk image, then goes to /thanks/ with the steps
+ *   Android       →  the latest GitHub release, where the APK is
  *   anything else →  "Coming soon for Windows", and goes to /download/
  *
  * That is the difference between this and the button in the header, which
@@ -30,6 +31,7 @@ const targets = {
   mac: LINKS.macDmg,
   iphone: LINKS.appStore,
   ipad: LINKS.appStore,
+  android: LINKS.androidReleases,
 };
 
 const soon = Object.fromEntries(

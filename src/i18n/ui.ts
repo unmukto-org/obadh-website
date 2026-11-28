@@ -16,14 +16,13 @@ export interface UIStrings {
    * The download button renames itself to the device in front of the reader.
    * `getObadh` is what anyone we cannot place (or cannot ship to) still sees.
    */
-  getFor: { mac: string; iphone: string; ipad: string };
+  getFor: { mac: string; iphone: string; ipad: string; android: string };
   /** The hero button on a platform Obadh has not reached. `{platform}` is filled in. */
   comingFor: string;
   /** Names for that slot, so the button can say which platform it means. */
   platformNames: {
     windows: string;
     linux: string;
-    android: string;
     chromeos: string;
     other: string;
   };
@@ -57,6 +56,7 @@ export interface UIStrings {
       engine: string;
       ios: string;
       macos: string;
+      android: string;
       autocorrectData: string;
       autosuggestData: string;
     };
@@ -90,12 +90,12 @@ export const ui: Record<Locale, UIStrings> = {
       mac: 'Download for Mac',
       iphone: 'Download for iPhone',
       ipad: 'Download for iPad',
+      android: 'Download for Android',
     },
     comingFor: 'Coming soon for {platform}',
     platformNames: {
       windows: 'Windows',
       linux: 'Linux',
-      android: 'Android',
       chromeos: 'ChromeOS',
       other: 'your device',
     },
@@ -125,6 +125,7 @@ export const ui: Record<Locale, UIStrings> = {
         engine: 'Transliteration, correction and suggestion, in Rust',
         ios: 'The iPhone and iPad keyboard',
         macos: 'The Mac input method',
+        android: 'The Android keyboard',
         autocorrectData: 'The correction lexicon and how it is built',
         autosuggestData: 'The next-word corpus and model',
       },
@@ -164,12 +165,12 @@ export const ui: Record<Locale, UIStrings> = {
       mac: 'ম্যাকের জন্য ডাউনলোড',
       iphone: 'আইফোনের জন্য ডাউনলোড',
       ipad: 'আইপ্যাডের জন্য ডাউনলোড',
+      android: 'অ্যান্ড্রয়েডের জন্য ডাউনলোড',
     },
     comingFor: '{platform}-এর জন্য আসছে',
     platformNames: {
       windows: 'উইন্ডোজ',
       linux: 'লিনাক্স',
-      android: 'অ্যান্ড্রয়েড',
       chromeos: 'ক্রোমওএস',
       other: 'আপনার যন্ত্র',
     },
@@ -205,6 +206,7 @@ export const ui: Record<Locale, UIStrings> = {
         engine: 'লিপ্যন্তর, সংশোধন আর পরামর্শ, রাস্টে লেখা',
         ios: 'আইফোন ও আইপ্যাডের কিবোর্ড',
         macos: 'ম্যাকের ইনপুট মেথড',
+        android: 'অ্যান্ড্রয়েডের কিবোর্ড',
         autocorrectData: 'সংশোধনের শব্দভাণ্ডার, আর তা যেভাবে তৈরি হয়',
         autosuggestData: 'পরের শব্দের কর্পাস আর মডেল',
       },

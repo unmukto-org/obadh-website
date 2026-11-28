@@ -165,7 +165,7 @@ export const faq: FaqContent = {
           question: 'Can I type Bangla by voice?',
           lead: 'On iPhone and iPad, yes: turn on Voice Typing in the Obadh app, and the keyboard’s microphone opens the app to listen.',
           answer: [
-            'Speech is recognized on the device, after a one-time download of about 94 MB, and the audio is never stored or sent. It needs Full Access, because the keyboard opens the app to start it. On Android, the keyboard’s microphone hands over to the phone’s own voice input, such as Google voice typing, when one is installed.',
+            'Speech is recognized on the device, after a one-time download of about 29 MB, and the audio is never stored or sent. It needs Full Access, because the keyboard opens the app to start it. On Android, the keyboard’s microphone hands over to the phone’s own voice input, such as Google voice typing, when one is installed.',
           ],
         },
         {

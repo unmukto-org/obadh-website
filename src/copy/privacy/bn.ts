@@ -12,7 +12,7 @@ import type { ArticleContent } from '../types';
 // file names stay in Latin.
 //
 // Latin digits stay wherever the figure is one a person checks or copies
-// (94 MB, 6 MiB, 500, 32, 20, 64, 73, versions, file paths, keys). Ordinary
+// (29 MB, 6 MiB, 500, 32, 20, 64, 73, versions, file paths, keys). Ordinary
 // counts and durations in running prose take Bangla numerals or the Bangla word.
 export const privacy: ArticleContent = {
   meta: {
@@ -62,8 +62,8 @@ export const privacy: ArticleContent = {
       id: 'ios-networking',
       body: [
         'আইফোন আর আইপ্যাডের অবাধ কিবোর্ড এক্সটেনশনে নেটওয়ার্কের কোনো কোড নেই: <code>URLSession</code> নেই, <span class="latin" lang="en">HTTP</span> ক্লায়েন্ট নেই, সকেট নেই। সে আপডেট খোঁজে না, কিছু নামায় না, কোনো নেটওয়ার্ক সংযোগ খোলে না, আর ফুল অ্যাক্সেস দিলেও তা বদলায় না। অ্যাপ নামানো আর আপডেটের কাজ অ্যাপলের অ্যাপ স্টোর আলাদাভাবে সামলায়।',
-        'অবাধ অ্যাপটি এক ধরনের অনুরোধই পাঠায়, আর তা কেবল ভয়েস টাইপিংয়ের জন্য। অ্যাপে আপনি চালু না করা পর্যন্ত ভয়েস টাইপিং বন্ধ থাকে, আর কথা চেনার মডেলটি নামে কেবল তখনই, যখন আপনি <span class="latin" lang="en">Download</span>-এ ট্যাপ করেন, অ্যাপের <span class="latin" lang="en">Voice Typing</span> সেটিংসে কিংবা তার ভয়েসের পর্দায়। অ্যাপ তখন মডেলের চারটি ফাইল, সব মিলিয়ে প্রায় <span class="latin">94 MB</span>, নামায় <code>huggingface.co</code>-র কয়েকটি নির্দিষ্ট ঠিকানা থেকে, যেখানে মডেলটির নির্মাতারা সেটি প্রকাশ করেছেন। নামানোর মাঝে অ্যাপ ছেড়ে গেলে <span class="latin" lang="en">iOS</span> বাকিটা পেছনে শেষ করে নিতে পারে।',
-        'এই অনুরোধগুলোতে কোনো কুকি, লগইনের তথ্য, লেখা, অডিও, কিংবা ব্যবহারকারী বা ডিভাইসের কোনো শনাক্তকারী থাকে না, আর তাদের <span class="latin" lang="en">User-Agent</span> সবসময় একই, <code>Obadh</code>। ব্যবহারের আগে প্রতিটি ফাইল অ্যাপের ভেতরে বসানো একটি <span class="latin" lang="en">SHA-256</span> হ্যাশের সঙ্গে মিলিয়ে দেখা হয়। <span class="latin" lang="en">Hugging Face</span>, আর নামানোর অনুরোধ সে যে সার্ভারে পাঠিয়ে দেয়, তারা আপনার আইপি ঠিকানা, সময় আর কোন ফাইল চাওয়া হয়েছে তা দেখতে পায়, আর তা সামলায় <a href="https://huggingface.co/privacy"><span class="latin" lang="en">Hugging Face</span>-এর গোপনীয়তা নীতি</a> অনুযায়ী। মডেল একবার বসে গেলে ভয়েস টাইপিং আর কোনো অনুরোধ পাঠায় না।',
+        'অবাধ অ্যাপটি এক ধরনের অনুরোধই পাঠায়, আর তা কেবল ভয়েস টাইপিংয়ের জন্য। অ্যাপে আপনি চালু না করা পর্যন্ত ভয়েস টাইপিং বন্ধ থাকে, আর কথা চেনার মডেলটি নামে কেবল তখনই, যখন আপনি <span class="latin" lang="en">Download</span>-এ ট্যাপ করেন, অ্যাপের <span class="latin" lang="en">Voice Typing</span> সেটিংসে কিংবা তার ভয়েসের পর্দায়। অ্যাপ তখন মডেলের চারটি ফাইল, সব মিলিয়ে প্রায় <span class="latin">29 MB</span>, নামায় <code>github.com</code>-এ অবাধের নিজের রিপোজিটরির একটি নির্দিষ্ট রিলিজ থেকে। নামানোর মাঝে অ্যাপ ছেড়ে গেলে <span class="latin" lang="en">iOS</span> বাকিটা পেছনে শেষ করে নিতে পারে।',
+        'এই অনুরোধগুলোতে কোনো কুকি, লগইনের তথ্য, লেখা, অডিও, কিংবা ব্যবহারকারী বা ডিভাইসের কোনো শনাক্তকারী থাকে না, আর তাদের <span class="latin" lang="en">User-Agent</span> সবসময় একই, <code>Obadh</code>। ব্যবহারের আগে প্রতিটি ফাইল অ্যাপের ভেতরে বসানো একটি <span class="latin" lang="en">SHA-256</span> হ্যাশের সঙ্গে মিলিয়ে দেখা হয়। <span class="latin" lang="en">GitHub</span>, আর নামানোর অনুরোধ সে যে সার্ভারে পাঠিয়ে দেয়, তারা আপনার আইপি ঠিকানা, সময় আর কোন ফাইল চাওয়া হয়েছে তা দেখতে পায়, আর তা সামলায় <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"><span class="latin" lang="en">GitHub</span>-এর গোপনীয়তা বিবৃতি</a> অনুযায়ী। মডেল একবার বসে গেলে ভয়েস টাইপিং আর কোনো অনুরোধ পাঠায় না।',
         'আইফোন আর আইপ্যাডের ডাউনলোডেই অটোকারেক্টের শব্দভাণ্ডার, লিপ্যন্তরের মডেল আর পরের শব্দের মডেল দেওয়া থাকে, তাই এয়ারপ্লেন মোডেও লেখা আর পরামর্শ চলে।',
       ],
     },

@@ -5,7 +5,8 @@
  *   iPhone, iPad  →  the App Store listing
  *   Mac           →  starts the disk image, then goes to /thanks/ with the steps
  *   Android       →  the latest GitHub release, where the APK is
- *   anything else →  "Coming soon for Windows", and goes to /download/
+ *   Windows, Linux, ChromeOS  →  "Planned for Windows", and goes to /download/
+ *   anything else →  "Not available for your device", and goes to /download/
  *
  * That is the difference between this and the button in the header, which
  * keeps the generic label and opens /download/, where every platform is listed
@@ -34,12 +35,12 @@ const targets = {
   android: LINKS.androidReleases,
 };
 
-const soon = Object.fromEntries(
-  Object.entries(t.platformNames).map(([key, name]) => [
-    key,
-    t.comingFor.replace('{platform}', name),
-  ]),
-);
+const soon = {
+  ...Object.fromEntries(
+    Object.entries(t.platformNames).map(([key, name]) => [key, t.plannedFor.replace('{platform}', name)]),
+  ),
+  other: t.notForDevice,
+};
 ---
 
 <a

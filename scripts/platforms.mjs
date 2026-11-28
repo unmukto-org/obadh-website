@@ -4,6 +4,7 @@
  *
  *   iPhone, iPad  →  the App Store listing
  *   Mac           →  the disk image, and a click that lands on /thanks/
+ *   Android       →  the latest obadh-android release on GitHub
  *   anything else →  "Coming soon for <name>", pointing at /download/
  *
  * The user agents are real strings, not invented ones. The iPad pair matters
@@ -80,9 +81,11 @@ const CASES = [
     name: 'Android Chrome',
     ua: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',
     touch: 5,
-    label: { en: 'Coming soon for Android', bn: 'অ্যান্ড্রয়েড-এর জন্য আসছে' },
-    href: /\/download\/$/,
-    direct: false,
+    label: { en: 'Download for Android', bn: 'অ্যান্ড্রয়েডের জন্য ডাউনলোড' },
+    /* The APK's file name carries its version, so the stable address is the
+       latest release page rather than a file. */
+    href: /^https:\/\/github\.com\/unmukto-org\/obadh-android\/releases\/latest$/,
+    direct: true,
   },
   {
     name: 'ChromeOS',
@@ -217,7 +220,7 @@ check(
 );
 
 await page.goto(`${origin}/download/`, { waitUntil: 'domcontentloaded' });
-for (const id of ['ios', 'macos', 'turning-it-on', 'other-platforms', 'build-from-source']) {
+for (const id of ['ios', 'macos', 'android', 'turning-it-on', 'other-platforms', 'build-from-source']) {
   check(`/download/ still has #${id}`, (await page.locator(`#${id}`).count()) === 1);
 }
 await bare.close();

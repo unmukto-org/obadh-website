@@ -62,8 +62,8 @@ const CARDS = [
   },
   {
     name: 'download',
-    en: { title: 'Native on iPhone, iPad and Mac' },
-    bn: { title: 'আইফোন, আইপ্যাড আর ম্যাকে নেটিভ' },
+    en: { title: 'Native on iPhone, iPad, Mac and Android' },
+    bn: { title: 'আইফোন, আইপ্যাড, ম্যাক আর অ্যান্ড্রয়েডে নেটিভ' },
     roman: 'obadhe bangla likhun',
     bangla: 'অবাধে বাংলা লিখুন',
     bar: ['লিখুন', 'লিখুণ'],

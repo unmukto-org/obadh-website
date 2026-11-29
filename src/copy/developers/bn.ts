@@ -30,7 +30,7 @@ export const developers: DevelopersContent = {
     facts: [
       { term: 'ক্রেট', value: `obadh_engine ${SITE.versions.engine}` },
       { term: 'লাইসেন্স', value: 'এমআইটি' },
-      { term: 'আকার', value: 'ওয়েব-অ্যাসেম্বলিতে কম্পাইল করলে প্রায় 390 KB' },
+      { term: 'আকার', value: 'ওয়েব-অ্যাসেম্বলিতে কম্পাইল করলে প্রায় 502 KB' },
       { term: 'ডেটা', value: 'মূল অংশে কোনো শব্দতালিকা বা ডেটা ফাইল নেই' },
     ],
     blocks: [

@@ -8,7 +8,7 @@ import { LINKS } from '../../config';
 // Terminology and the Latin-wrapping rules are settled in src/copy/GLOSSARY.bn.md.
 //
 // Latin digits stay wherever the figure is one a maintainer checks against a file
-// (845,461 · 1,815 · 1,776 · 351 · 390 KB · 1.0). Ordinary counts in running
+// (845,461 · 1,815 · 1,776 · 351 · 502 KB · 1.0). Ordinary counts in running
 // prose take Bangla numerals or the Bangla word.
 //
 // `working-on-the-code` and `reporting-something-that-is-wrong` are contract
@@ -71,7 +71,7 @@ export const contribute: BlockContent = {
         {
           name: 'ক্রোমওএস',
           meta: 'IME API extension',
-          body: 'লিংক করার কিছুই নেই, ইঞ্জিন ব্রাউজারে এমনিতেই চলে, আর <a href="/bn/guide/#try">লেখার নিয়মের পাতায়</a> যে বাক্সটি আছে সেটি <span class="latin">390 KB</span>-র মতো একটি অপ্টিমাইজ করা <span class="latin" lang="en">WebAssembly</span> বিল্ড। তিনটির মধ্যে এটিই সবচেয়ে ছোট।',
+          body: 'লিংক করার কিছুই নেই, ইঞ্জিন ব্রাউজারে এমনিতেই চলে, আর <a href="/bn/guide/#try">লেখার নিয়মের পাতায়</a> যে বাক্সটি আছে সেটি <span class="latin">502 KB</span>-র মতো একটি অপ্টিমাইজ করা <span class="latin" lang="en">WebAssembly</span> বিল্ড। তিনটির মধ্যে এটিই সবচেয়ে ছোট।',
         },
       ],
       after:

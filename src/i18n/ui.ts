@@ -126,7 +126,7 @@ export const ui: Record<Locale, UIStrings> = {
       github: 'GitHub',
       githubLabel: 'Obadh source code on GitHub',
       reposTitle: 'Source code',
-      groups: { engine: 'Engine', apps: 'Apps', data: 'Data' },
+      groups: { engine: 'Engine', apps: 'Apps', data: 'Data and models' },
       repos: {
         engine: 'Transliteration, correction and suggestion, in Rust',
         ios: 'The iPhone and iPad keyboard',
@@ -208,7 +208,7 @@ export const ui: Record<Locale, UIStrings> = {
       github: 'গিটহাব',
       githubLabel: 'গিটহাবে অবাধের সোর্স কোড',
       reposTitle: 'সোর্স কোড',
-      groups: { engine: 'ইঞ্জিন', apps: 'অ্যাপ', data: 'ডেটা' },
+      groups: { engine: 'ইঞ্জিন', apps: 'অ্যাপ', data: 'ডেটা ও মডেল' },
       repos: {
         engine: 'লিপ্যন্তর, সংশোধন আর পরামর্শ, রাস্টে লেখা',
         ios: 'আইফোন ও আইপ্যাডের কিবোর্ড',

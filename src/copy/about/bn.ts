@@ -8,7 +8,7 @@ import { licenseMeaning as meaning, licenseNameBn as licBn } from '../../lib/lic
 // Terminology is settled in src/copy/GLOSSARY.bn.md.
 //
 // Bangla numerals in running prose; Latin digits for versions, sizes and figures
-// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 390 KB · 29 MB).
+// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 502 KB · 29 MB).
 //
 // This page does not gloss অবাধ: telling a Bangla reader what their own everyday
 // word means is an insult with good manners. The English page glosses because it
@@ -110,7 +110,7 @@ export const about: BlockContent = {
       body: [
         'এমন একটি শব্দ লিখুন যা কেউ কখনো লেখেনি (বন্ধুর নাম, নিজের গ্রাম, ১৯২২-এর বানানে নজরুলের একটি লাইন) অবাধ প্রতিবারই সেটি একইভাবে ঠিক তুলে আনবে।',
         'রোমানকে যে স্তরটি বাংলা করে, তার ভেতরে কোনো অভিধান নেই। <code>kt</code> থেকে <span lang="bn">ক্ত</span> হয় কারণ একটি নিয়ম বলে ব্যঞ্জনে ব্যঞ্জনে মিললে যুক্ত হয়, আর সেই নিয়মটি <a href="https://github.com/unmukto-org/obadh_engine">রিপোজিটরির</a> একটি ফাইল, তার উপরে টেস্ট আছে।',
-        'সংশোধন আলাদা স্তর, আর সে কেবল শব্দভাণ্ডারের শব্দই প্রস্তাব করে। ইঞ্জিন <span class="latin">0.10</span> থেকে এই স্তরে আছে একটি মডেল, মানুষ ঘরোয়াভাবে বাংলা যে বানানে লেখেন তা থেকে শেখা, যেমন <span lang="bn">ভালো</span>-র জন্য <code>valo</code>, <span lang="bn">প্লিজ</span>-এর জন্য <code>plz</code>। মানুষের রোমান হরফে লেখা একটি উন্মুক্ত বেঞ্চমার্কে প্রথম তিনটি পরামর্শের মধ্যে ঠিক শব্দটি থাকছে উইকিপিডিয়ার বাক্যে <span class="latin">95.1%</span> আর সোশ্যাল মিডিয়ার মন্তব্যে <span class="latin">93.0%</span> ক্ষেত্রে, আগে যা ছিল <span class="latin">67.6%</span> আর <span class="latin">59.4%</span>। নিশ্চিত হলে তবেই স্পেস একটি সংশোধন বসায়, আর ব্যাকস্পেস চাপলে আপনার লেখাটি ফিরে আসে। গালি আর অশ্লীল শব্দ কখনো পরামর্শে আসে না, যদি না আপনি হুবহু সেটিই লেখেন।',
+        'সংশোধন আলাদা স্তর, আর সে কেবল শব্দভাণ্ডারের শব্দই প্রস্তাব করে। ইঞ্জিন <span class="latin">0.10</span> থেকে এই স্তরে আছে একটি মডেল, মানুষ ঘরোয়াভাবে বাংলা যে বানানে লেখেন তা থেকে শেখা, যেমন <span lang="bn">ভালো</span>-র জন্য <code>valo</code>, <span lang="bn">প্লিজ</span>-এর জন্য <code>plz</code>। মানুষের রোমান হরফে লেখা একটি উন্মুক্ত বেঞ্চমার্কে প্রথম তিনটি পরামর্শের মধ্যে ঠিক শব্দটি থাকছে উইকিপিডিয়ার বাক্যে <span class="latin">95.1%</span> আর সোশ্যাল মিডিয়ার মন্তব্যে <span class="latin">93.0%</span> ক্ষেত্রে, আগে যা ছিল <span class="latin">67.6%</span> আর <span class="latin">59.4%</span>। নিশ্চিত হলে তবেই স্পেস একটি সংশোধন বসায়, আর ব্যাকস্পেস চাপলে আপনার লেখাটি ফিরে আসে। এক বা দুই অক্ষরের শব্দ, আর বড় হাতের অক্ষর দিয়ে লেখা শব্দ কখনো বদলানো হয় না। গালি আর অশ্লীল শব্দ কখনো পরামর্শে আসে না, ইউনিকোডের যে বানানেই হোক; তবে আপনি যেকোনো শব্দই লিখতে পারেন।',
       ],
     },
 

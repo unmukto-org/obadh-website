@@ -168,7 +168,6 @@ export const PAIRS: Pair[] = [
   { roman: 'kSh', bangla: 'ক্ষ', where: 'faq/conjuncts' },
   { roman: 'nj', bangla: 'ঞ্জ', where: 'faq/conjuncts' },
   { roman: 'gg', bangla: 'জ্ঞ', where: 'faq/conjuncts' },
-  { roman: 'jn', bangla: 'জ্ঞ', where: 'faq/conjuncts' },
   { roman: 'jNG', bangla: 'জ্ঞ', where: 'faq/conjuncts' },
   { roman: 'kk', bangla: 'ক্ক', where: 'faq/conjuncts' },
   { roman: 'rrk', bangla: 'র্ক', where: 'faq/conjuncts' },

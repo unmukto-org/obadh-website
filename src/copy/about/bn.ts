@@ -1,5 +1,5 @@
 import type { BlockContent } from '../types';
-import { SITE } from '../../config';
+import { LINKS, SITE } from '../../config';
 import { licenseMeaning as meaning, licenseNameBn as licBn } from '../../lib/licenses';
 
 // ছয়টি ব্লক, পাঠকের চাওয়ার ক্রমেই: কী, কোথা থেকে এল, কেন আন্দাজে কিছু করে না,
@@ -144,6 +144,7 @@ export const about: BlockContent = {
         `আইফোন ও আইপ্যাডের অ্যাপ ${licBn('ios')} লাইসেন্সে: ${meaning('ios', 'bn')}`,
         `ম্যাকের অ্যাপ ${licBn('macos')} লাইসেন্সে: ${meaning('macos', 'bn')}`,
         `অ্যান্ড্রয়েডের অ্যাপ ${licBn('android')} লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো: ${meaning('android', 'bn')}`,
+        `ভয়েস টাইপিংয়ের মডেল ${licBn('speech')} লাইসেন্সে, <a href="${LINKS.github.speech}">যে রিপোজিটরি সেটি বানায়</a> তার মতোই: ${meaning('speech', 'bn')} মডেলটি <span class="latin" lang="en">Alpha Cephei</span>-এর <span class="latin" lang="en">Vosk small streaming</span> বাংলা মডেলের <span class="latin">0.60</span> সংস্করণের <span class="latin" lang="en">int8</span> রূপ।`,
         'দামটাই আসল কথা নয়। এই প্রকল্প কাল থেমে গেলেও একে বাঁচিয়ে রাখার সবকিছু আগে থেকেই আছে যে কারো হাতে, যিনি চান।',
       ],
     },

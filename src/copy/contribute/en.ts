@@ -185,7 +185,7 @@ export const contribute: BlockContent = {
       layout: 'rows',
       id: 'the-repositories',
       heading: 'Where everything lives',
-      intro: 'Six repositories, and the line under each one says what belongs in it.',
+      intro: 'Seven repositories, and the line under each one says what belongs in it.',
       items: [
         {
           name: 'obadh_engine',
@@ -217,6 +217,11 @@ export const contribute: BlockContent = {
           href: 'https://github.com/unmukto-org/obadh_autosuggest_dataset',
           body: 'The sentence corpus, the vocabulary, and the next-word models.',
         },
+        {
+          name: 'obadh-speech',
+          href: LINKS.github.speech,
+          body: 'The voice typing model, with the scripts that build, verify and evaluate it. A word the recognizer mishears belongs here; the microphone button, the shortcut and how the text is inserted belong to the app.',
+        },
       ],
       after:
         'The <a href="https://obadh.unmukto.org/playground/">engine playground</a> runs the autocorrect and suggestion layers as well as the deterministic core, which the box on the guide page does not.',
@@ -229,7 +234,7 @@ export const contribute: BlockContent = {
       body: [
         `Some questions are faster asked than filed: whether something is a bug or a typing habit, what a rule was supposed to do, whether anyone has started on Linux. Ask them in the <a href="${LINKS.discord}">Discord</a>. The server is new, so expect a quiet room rather than a crowd.`,
         'GitHub issues are the record, and questions are fine there too. An issue that turns out not to be a bug has still told the project that something was unclear, and unlike a message in a chat it is still findable in a year.',
-        'Reviews can be slow. An issue can sit for a month, usually because the person who read it was deep in something else. What you get back is a project that fits in your head: one engine, three apps so far, a couple of data repositories, and no framework you have to learn before you can read the code. A rule you fix reaches every platform at once, because there is one implementation of it.',
+        'Reviews can be slow. An issue can sit for a month, usually because the person who read it was deep in something else. What you get back is a project that fits in your head: one engine, three apps so far, a few data and model repositories, and no framework you have to learn before you can read the code. A rule you fix reaches every platform at once, because there is one implementation of it.',
       ],
     },
   ],

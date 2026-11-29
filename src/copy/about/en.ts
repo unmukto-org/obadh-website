@@ -1,5 +1,5 @@
 import type { BlockContent } from '../types';
-import { SITE } from '../../config';
+import { LINKS, SITE } from '../../config';
 import { licenseMeaning as meaning, licenseName as lic } from '../../lib/licenses';
 
 /*
@@ -140,7 +140,8 @@ export const about: BlockContent = {
 
     {
       // Each piece's license is its repository's LICENSE file: obadh_engine MIT,
-      // obadh-ios MPL-2.0, obadh-android GPL-3.0-only (it is built on HeliBoard).
+      // obadh-ios MPL-2.0, obadh-android GPL-3.0-only (it is built on HeliBoard),
+      // obadh-speech Apache-2.0 (as is the Vosk model its release is built from).
       // The names come from SITE.licenses, so they change in one place. State them
       // as facts; do not narrow or hedge them.
       kind: 'prose',
@@ -152,6 +153,7 @@ export const about: BlockContent = {
         `The iPhone and iPad app is ${lic('ios')}: ${meaning('ios', 'en')}`,
         `The Mac app is ${lic('macos')}: ${meaning('macos', 'en')}`,
         `The Android app is ${lic('android')}, because it is built on the HeliBoard keyboard: ${meaning('android', 'en')}`,
+        `The voice typing model is ${lic('speech')}, like the <a href="${LINKS.github.speech}">repository that builds it</a>: ${meaning('speech', 'en')} It is an int8 build of Alpha Cephei’s Vosk small streaming Bangla model, version 0.60.`,
         'The part that matters is not the price. If this project stopped tomorrow, everything needed to keep it alive is already in the hands of anyone who wants it.',
       ],
     },

@@ -1,7 +1,7 @@
 import { SITE } from '../config';
 
 /** SPDX identifiers the site knows how to describe. */
-export type LicenseId = 'MIT' | 'MPL-2.0' | 'GPL-3.0-only';
+export type LicenseId = 'MIT' | 'MPL-2.0' | 'GPL-3.0-only' | 'Apache-2.0';
 
 /**
  * The name a reader sees, the license text, and what it means in practice, in
@@ -27,6 +27,14 @@ export const LICENSE_INFO: Record<
     meaning: {
       en: 'you may use, change and ship it, including in closed products, but changes to Obadh’s own files stay MPL-2.0 and their source must be offered.',
       bn: 'এটি ব্যবহার করা, বদলানো আর ছাড়া যায়, বন্ধ সোর্সের পণ্যেও, তবে অবাধের নিজের ফাইলে করা বদল <span class="latin" lang="en">MPL-2.0</span>-ই থাকে, আর সেগুলোর সোর্স দিতে হয়।',
+    },
+  },
+  'Apache-2.0': {
+    name: 'Apache-2.0',
+    url: 'https://www.apache.org/licenses/LICENSE-2.0',
+    meaning: {
+      en: 'you may use, change and ship it for anything, including closed and paid products, as long as the license and its notices go with it and changed files say they were changed.',
+      bn: 'যেকোনো কাজে এটি ব্যবহার করা, বদলানো আর ছাড়া যায়, বন্ধ সোর্সের বা পয়সার পণ্যেও, শুধু লাইসেন্স আর তার নোটিশগুলো সঙ্গে রাখতে হয়, আর বদলানো ফাইলে বদলের কথা লিখে দিতে হয়।',
     },
   },
   'GPL-3.0-only': {

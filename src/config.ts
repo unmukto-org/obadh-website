@@ -59,6 +59,9 @@ export const SITE = {
     ios: 'MPL-2.0',
     macos: 'MPL-2.0',
     android: 'GPL-3.0-only',
+    /* obadh-speech: its code, and the voice typing model it builds, an int8
+       build of Alpha Cephei's Vosk small streaming bn 0.60. Both Apache-2.0. */
+    speech: 'Apache-2.0',
   },
   /** Keep in step with the repos. */
   versions: {
@@ -105,6 +108,10 @@ export const LINKS = {
     ios: 'https://github.com/unmukto-org/obadh-ios',
     macos: 'https://github.com/unmukto-org/obadh-macos',
     android: 'https://github.com/unmukto-org/obadh-android',
+    /* The voice typing model: iOS and Android download it from this
+       repository's release bn-streaming-int8-1, and the Mac installer bundles
+       the same files. */
+    speech: 'https://github.com/unmukto-org/obadh-speech',
     autocorrectData: 'https://github.com/unmukto-org/obadh_autocorrect_dataset',
     autosuggestData: 'https://github.com/unmukto-org/obadh_autosuggest_dataset',
     website: 'https://github.com/unmukto-org/obadh-website',

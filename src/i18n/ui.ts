@@ -64,6 +64,7 @@ export interface UIStrings {
       android: string;
       autocorrectData: string;
       autosuggestData: string;
+      speech: string;
     };
   };
   /**
@@ -133,6 +134,7 @@ export const ui: Record<Locale, UIStrings> = {
         android: 'The Android keyboard',
         autocorrectData: 'The correction lexicon and how it is built',
         autosuggestData: 'The next-word corpus and model',
+        speech: 'The voice typing model and how it is built',
       },
     },
     typingBox: {
@@ -214,6 +216,7 @@ export const ui: Record<Locale, UIStrings> = {
         android: 'অ্যান্ড্রয়েডের কিবোর্ড',
         autocorrectData: 'সংশোধনের শব্দভাণ্ডার, আর তা যেভাবে তৈরি হয়',
         autosuggestData: 'পরের শব্দের কর্পাস আর মডেল',
+        speech: 'ভয়েস টাইপিংয়ের মডেল, আর তা যেভাবে তৈরি হয়',
       },
     },
     typingBox: {

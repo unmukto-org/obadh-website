@@ -89,6 +89,9 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
 - The default feature set is empty. \`cabi\` exposes a stable C ABI, \`wasm\`
   builds wasm-bindgen bindings, \`cli\` builds the \`obadh\` binary.
 - Repositories: https://github.com/unmukto-org
+- The voice typing model is in https://github.com/unmukto-org/obadh-speech,
+  ${lic('speech')}: an int8 build of Alpha Cephei's Vosk small streaming Bangla
+  model 0.60.
 - A JavaScript package for the web is planned and unstarted. The WebAssembly
   bindings exist; the published npm wrapper does not.
 

@@ -8,7 +8,7 @@ import { licenseMeaning as meaning, licenseNameBn as licBn } from '../../lib/lic
 // Terminology is settled in src/copy/GLOSSARY.bn.md.
 //
 // Bangla numerals in running prose; Latin digits for versions, sizes and figures
-// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 502 KB · 29 MB).
+// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 502 KB · 28.6 MB).
 //
 // This page does not gloss অবাধ: telling a Bangla reader what their own everyday
 // word means is an insult with good manners. The English page glosses because it

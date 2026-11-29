@@ -46,10 +46,16 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
   iPad and Android, not on Mac.
 - The transliteration layer holds no dictionary at all. It is rule-based, so a
   word nobody has ever written down still composes the same way every time.
-- Voice typing on iPhone and iPad recognizes Bangla speech on the device. The
-  app downloads the speech model once from GitHub when voice typing is
-  set up; audio never leaves the device. On Android, the microphone hands over
-  to the system's own voice input.
+- Voice typing recognizes Bangla speech on the device, with the same model on
+  iPhone, iPad, Mac and Android. Audio is never stored or sent. On iPhone and
+  iPad the keyboard's microphone opens the app, which records; that needs Full
+  Access. On Mac it is on by default: while Obadh is the selected input
+  source, tap Control-Option-V to start and stop, or hold it while speaking.
+  On Android the keyboard records itself. The iPhone, iPad and Android apps
+  download the 28.6 MB model on request from the public repository
+  https://github.com/unmukto-org/obadh-speech and check each file against a
+  SHA-256 hash built into the app. The Mac installer bundles the same files,
+  so nothing is downloaded there.
 - There is no account, no sync and no telemetry. The iPhone and iPad keyboard
   extension contains no networking code. The privacy page lists every request
   each app can make.

@@ -33,10 +33,14 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
   plz for প্লিজ) and searches the lexicon with them. On an open benchmark of
   human romanizations, top-3 suggestion accuracy rose from 67.6% to 95.1%
   (Dakshina sentences) and from 59.4% to 93.0% (BanglaTLit social media text).
-- Slurs and vulgar words are never offered as suggestions unless typed exactly.
+- Slurs and vulgar words are never suggested, in any Unicode spelling.
+  Anything can still be typed.
+- Since engine 0.11, more spellings match Avro Phonetic: bishwo gives বিশ্ব,
+  oncol gives অঞ্চল, and jn is জ + ন (জ্ঞ is gg or jNG).
 - Auto-insert is on by default on every platform: space inserts a correction
   only when it is confident, and backspace right after puts back what was
-  typed.
+  typed. A word of one or two letters, or one typed with a capital, is never
+  changed.
 - Next-word suggestions come from an n-gram model over a curated corpus, with a
   personal overlay that learns on the device only. That model ships on iPhone,
   iPad and Android, not on Mac.

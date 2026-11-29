@@ -114,7 +114,7 @@ export const about: BlockContent = {
         // Figures from the engine README's transliteration-channel table (top-3,
         // test split, 0.9.5 in parentheses). Dakshina is Wikipedia sentences
         // romanized by people; BanglaTLit is social media comments.
-        'Corrections are a separate layer, and they only offer words from the lexicon. Since engine 0.10 that layer includes a model trained on how people spell Bangla casually, such as <code>valo</code> for <span lang="bn">ভালো</span> or <code>plz</code> for <span lang="bn">প্লিজ</span>. On an open benchmark of text romanized by people, the intended word is now among the first three suggestions 95.1% of the time in Wikipedia sentences and 93.0% in social media comments, up from 67.6% and 59.4%. Space inserts a correction only when it is confident, and backspace puts back what you typed. Slurs and vulgar words are never offered unless you type them exactly.',
+        'Corrections are a separate layer, and they only offer words from the lexicon. Since engine 0.10 that layer includes a model trained on how people spell Bangla casually, such as <code>valo</code> for <span lang="bn">ভালো</span> or <code>plz</code> for <span lang="bn">প্লিজ</span>. On an open benchmark of text romanized by people, the intended word is now among the first three suggestions 95.1% of the time in Wikipedia sentences and 93.0% in social media comments, up from 67.6% and 59.4%. Space inserts a correction only when it is confident, and backspace puts back what you typed. A word of one or two letters, or one typed with a capital, is never changed. Slurs and vulgar words are never suggested, in any Unicode spelling, and you can still type anything.',
       ],
     },
 

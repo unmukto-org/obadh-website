@@ -139,7 +139,7 @@ export const faq: FaqContent = {
           question: 'How do I type <span lang="bn">যুক্তাক্ষর</span>?',
           lead: 'Type the consonants in a row and Obadh joins them: <code>kt</code> gives <span lang="bn">ক্ত</span>, <code>ndr</code> gives <span lang="bn">ন্দ্র</span>, three consonants and all.',
           answer: [
-            'To keep two apart, put an <code>o</code> between them, so <code>kk</code> is <span lang="bn">ক্ক</span> and <code>kok</code> is <span lang="bn">কক</span>. Reph is a doubled r before the letter it sits over: <code>rrk</code> gives <span lang="bn">র্ক</span>. The guide has <a href="/guide/#conjuncts">the conjuncts</a>, <a href="/guide/#reph">reph</a> and <a href="/guide/#phola">the phola marks</a> as full tables, and <a href="/guide/#jna">the three ways to type <span lang="bn">জ্ঞ</span></a>.',
+            'To keep two apart, put an <code>o</code> between them, so <code>kk</code> is <span lang="bn">ক্ক</span> and <code>kok</code> is <span lang="bn">কক</span>. Reph is a doubled r before the letter it sits over: <code>rrk</code> gives <span lang="bn">র্ক</span>. The guide has <a href="/guide/#conjuncts">the conjuncts</a>, <a href="/guide/#reph">reph</a> and <a href="/guide/#phola">the phola marks</a> as full tables, and <a href="/guide/#jna">the two ways to type <span lang="bn">জ্ঞ</span></a>.',
           ],
         },
         {
@@ -156,7 +156,7 @@ export const faq: FaqContent = {
           question: 'Does Obadh change a word on its own?',
           lead: 'When it is confident, yes, and backspace right after puts back what you typed.',
           answer: [
-            'Auto-insert is on by default on every platform. Space takes the top correction only when what you typed is not a word at all, is much rarer than the correction, or is a casual spelling the transliteration model is confident about. Backspace right after puts your spelling back and keeps it from being corrected again. On a Mac the changed word stays underlined until the next key, and that is when backspace can undo it.',
+            'Auto-insert is on by default on every platform. Space takes the top correction only when what you typed is not a word at all, is much rarer than the correction, or is a casual spelling the transliteration model is confident about. A word of one or two letters, or one typed with a capital, is never changed. Backspace right after puts your spelling back and keeps it from being corrected again. On a Mac the changed word stays underlined until the next key, and that is when backspace can undo it.',
             'Turn auto-insert off in the app’s settings and the corrections wait in the strip instead, one tap away. One case does not depend on that switch: on iPhone and iPad, an English word the loanword list knows exactly is written in Bangla when you press space, with what you typed kept beside it in quotes.',
           ],
         },

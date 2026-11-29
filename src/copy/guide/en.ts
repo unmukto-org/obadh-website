@@ -159,7 +159,7 @@ export const guide: GuideContent = {
       heading: '<span lang="bn">জ্ঞ</span>',
       short: '<span lang="bn">জ্ঞ</span>',
       body: [
-        'Written <span lang="bn">জ</span> plus <span lang="bn">ঞ</span> and pronounced like neither, so there are three ways in and all three land in the same place. Spell it out as <code>jNG</code>, shorten it to <code>jn</code>, or type the sound most people actually make, <code>gg</code>.',
+        'Written <span lang="bn">জ</span> plus <span lang="bn">ঞ</span> and pronounced like neither, so there are two ways in and both land in the same place. Spell it out as <code>jNG</code>, or type the sound most people actually make, <code>gg</code>. From engine 0.11, <code>jn</code> is no longer a third: it writes the two letters <span lang="bn">জ</span> and <span lang="bn">ন</span>, as Avro Phonetic does.',
       ],
     },
 
@@ -237,7 +237,7 @@ export const guide: GuideContent = {
     heading: 'If you are coming from Avro',
     short: 'From Avro',
     body: [
-      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
+      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Since engine 0.11 two more spellings match: a lowercase <code>o</code> after a phola at the end of a word is the inherent vowel, so <code>bishwo</code> is <span lang="bn">বিশ্ব</span>, and <code>nc</code> joins, so <code>oncol</code> is <span lang="bn">অঞ্চল</span>. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
       'Four things are spelled differently. An alias is added to the scheme only where there is a phonetic, orthographic or ergonomic reason for it, so the list is short.',
       '<strong>Long vowels are capitals, not doubled letters.</strong> Avro Phonetic maps <code>ee</code> to <span lang="bn">ঈ</span> and <code>oo</code> to <span lang="bn">উ</span>. Obadh reads a doubled vowel as two vowels, so <span lang="bn">ঈ</span> is <code>I</code> and <span lang="bn">ঊ</span> is <code>U</code>. This is the habit worth changing first: it is the one that bites inside the first sentence.',
       '<strong>The diphthongs are capitals too.</strong> <code>OI</code> is <span lang="bn">ঐ</span> and <code>OU</code> is <span lang="bn">ঔ</span>. Lowercase <code>oi</code> is two vowels in a row, so <code>boi</code> is <span lang="bn">বই</span> and <code>bOI</code> is <span lang="bn">বৈ</span>.',

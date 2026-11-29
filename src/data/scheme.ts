@@ -868,15 +868,15 @@ export const SCHEME_ROWS: SchemeRow[] = [
     group: "jna"
   },
   {
-    roman: "jn",
-    bangla: "জ্ঞ",
-    note: "shorthand",
-    group: "jna"
-  },
-  {
     roman: "gg",
     bangla: "জ্ঞ",
     note: "shorthand by pronunciation",
+    group: "jna"
+  },
+  {
+    roman: "jn",
+    bangla: "জন",
+    note: "not this conjunct: two letters, as in Avro",
     group: "jna"
   },
   {

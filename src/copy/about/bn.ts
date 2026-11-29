@@ -1,5 +1,6 @@
 import type { BlockContent } from '../types';
-import { SITE } from '../../config';
+import { LINKS, SITE } from '../../config';
+import { licenseMeaning as meaning, licenseNameBn as licBn } from '../../lib/licenses';
 
 // ছয়টি ব্লক, পাঠকের চাওয়ার ক্রমেই: কী, কোথা থেকে এল, কেন আন্দাজে কিছু করে না,
 // নামটি, কার হাতে তৈরি, লাইসেন্স।
@@ -7,7 +8,7 @@ import { SITE } from '../../config';
 // Terminology is settled in src/copy/GLOSSARY.bn.md.
 //
 // Bangla numerals in running prose; Latin digits for versions, sizes and figures
-// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 390 KB · 29 MB).
+// a maintainer checks against a file (0.9.4 · 1.0 · 845,461 · 502 KB · 28.6 MB).
 //
 // This page does not gloss অবাধ: telling a Bangla reader what their own everyday
 // word means is an insult with good manners. The English page glosses because it
@@ -34,14 +35,20 @@ export const about: BlockContent = {
       id: 'the-short-version',
       heading: 'সংক্ষেপে',
       items: [
-        { term: 'এখন', value: 'আইওএস 18 বা পরের আইফোন ও আইপ্যাড। ম্যাকওএস 15 বা পরের ম্যাক।' },
+        {
+          term: 'এখন',
+          value: 'আইওএস 18 বা পরের আইফোন ও আইপ্যাড। ম্যাকওএস 15 বা পরের ম্যাক। অ্যান্ড্রয়েড 8.0 বা পরের সংস্করণ।',
+        },
         {
           term: 'এখনো নয়',
           value:
-            'লিনাক্স, অ্যান্ড্রয়েড, উইন্ডোজ আর ক্রোমওএস। চারটির কোনোটিই কেউ শুরু করেনি, আর <a href="/bn/contribute/#the-platforms-that-need-someone">একটি আপনারও হতে পারে</a>।',
+            'লিনাক্স, উইন্ডোজ আর ক্রোমওএস। তিনটির কোনোটিই কেউ শুরু করেনি, আর <a href="/bn/contribute/#the-platforms-that-need-someone">একটি আপনারও হতে পারে</a>।',
         },
         { term: 'দাম', value: 'ব্যবহার করতে খরচ নেই। বিজ্ঞাপন নেই, সাইন ইন করার কিছু নেই।' },
-        { term: 'লাইসেন্স', value: `পুরোটাই এমআইটি। ইঞ্জিন ${SITE.versions.engine}, ম্যাক অ্যাপ ${SITE.versions.macos}।` },
+        {
+          term: 'লাইসেন্স',
+          value: `ইঞ্জিন ${SITE.versions.engine}, ${licBn('engine')}। আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios}, ${licBn('ios')}। ম্যাক অ্যাপ ${SITE.versions.macos}, ${licBn('macos')}। অ্যান্ড্রয়েড অ্যাপ ${SITE.versions.android}, ${licBn('android')}।`,
+        },
         {
           term: 'বানিয়েছে',
           value: '<a href="https://unmukto.org">উন্মুক্ত</a>, একটি ওপেন সোর্স সমষ্টি।',
@@ -102,7 +109,8 @@ export const about: BlockContent = {
       heading: 'কেন আন্দাজে কিছু করে না',
       body: [
         'এমন একটি শব্দ লিখুন যা কেউ কখনো লেখেনি (বন্ধুর নাম, নিজের গ্রাম, ১৯২২-এর বানানে নজরুলের একটি লাইন) অবাধ প্রতিবারই সেটি একইভাবে ঠিক তুলে আনবে।',
-        'রোমানকে যে স্তরটি বাংলা করে, তার ভেতরে কোনো অভিধান নেই। <code>kt</code> থেকে <span lang="bn">ক্ত</span> হয় কারণ একটি নিয়ম বলে ব্যঞ্জনে ব্যঞ্জনে মিললে যুক্ত হয়, আর সেই নিয়মটি <a href="https://github.com/unmukto-org/obadh_engine">রিপোজিটরির</a> একটি ফাইল, তার উপরে টেস্ট আছে। সংশোধন আলাদা স্তর, আর সে কেবল প্রস্তাব দেয়; আপনি চালু না করলে কিছুই নিজে থেকে বসে না।',
+        'রোমানকে যে স্তরটি বাংলা করে, তার ভেতরে কোনো অভিধান নেই। <code>kt</code> থেকে <span lang="bn">ক্ত</span> হয় কারণ একটি নিয়ম বলে ব্যঞ্জনে ব্যঞ্জনে মিললে যুক্ত হয়, আর সেই নিয়মটি <a href="https://github.com/unmukto-org/obadh_engine">রিপোজিটরির</a> একটি ফাইল, তার উপরে টেস্ট আছে।',
+        'সংশোধন আলাদা স্তর, আর সে কেবল শব্দভাণ্ডারের শব্দই প্রস্তাব করে। ইঞ্জিন <span class="latin">0.10</span> থেকে এই স্তরে আছে একটি মডেল, মানুষ ঘরোয়াভাবে বাংলা যে বানানে লেখেন তা থেকে শেখা, যেমন <span lang="bn">ভালো</span>-র জন্য <code>valo</code>, <span lang="bn">প্লিজ</span>-এর জন্য <code>plz</code>। মানুষের রোমান হরফে লেখা একটি উন্মুক্ত বেঞ্চমার্কে প্রথম তিনটি পরামর্শের মধ্যে ঠিক শব্দটি থাকছে উইকিপিডিয়ার বাক্যে <span class="latin">95.1%</span> আর সোশ্যাল মিডিয়ার মন্তব্যে <span class="latin">93.0%</span> ক্ষেত্রে, আগে যা ছিল <span class="latin">67.6%</span> আর <span class="latin">59.4%</span>। নিশ্চিত হলে তবেই স্পেস একটি সংশোধন বসায়, আর ব্যাকস্পেস চাপলে আপনার লেখাটি ফিরে আসে। এক বা দুই অক্ষরের শব্দ, আর বড় হাতের অক্ষর দিয়ে লেখা শব্দ কখনো বদলানো হয় না। গালি আর অশ্লীল শব্দ কখনো পরামর্শে আসে না, ইউনিকোডের যে বানানেই হোক; তবে আপনি যেকোনো শব্দই লিখতে পারেন।',
       ],
     },
 
@@ -127,10 +135,16 @@ export const about: BlockContent = {
 
     {
       kind: 'prose',
+      // Names from SITE.licenses, meanings from src/lib/licenses.ts, as on en.ts.
       id: 'the-license',
       heading: 'লাইসেন্স',
       body: [
-        'পুরোটাই এমআইটি। যেকোনো কাজে অবাধ ব্যবহার করুন, পয়সার কাজেও; সোর্স পড়ুন, বদলান, নিজের সংস্করণ ছাড়ুন; যে কপি হাতবদল করবেন তাতে কপিরাইট নোটিশটি রাখুন, আর কোনো ওয়ারেন্টি আশা করবেন না।',
+        'অবাধের প্রতিটি অংশ ওপেন সোর্স, আর প্রতিটির লাইসেন্স আলাদা। কোনোটির সঙ্গেই ওয়ারেন্টি নেই।',
+        `ইঞ্জিন ${licBn('engine')} লাইসেন্সে: ${meaning('engine', 'bn')}`,
+        `আইফোন ও আইপ্যাডের অ্যাপ ${licBn('ios')} লাইসেন্সে: ${meaning('ios', 'bn')}`,
+        `ম্যাকের অ্যাপ ${licBn('macos')} লাইসেন্সে: ${meaning('macos', 'bn')}`,
+        `অ্যান্ড্রয়েডের অ্যাপ ${licBn('android')} লাইসেন্সে, কারণ সেটি হেলিবোর্ড কিবোর্ডের উপরে বানানো: ${meaning('android', 'bn')}`,
+        `ভয়েস টাইপিংয়ের মডেল ${licBn('speech')} লাইসেন্সে, <a href="${LINKS.github.speech}">যে রিপোজিটরি সেটি বানায়</a> তার মতোই: ${meaning('speech', 'bn')} মডেলটি <span class="latin" lang="en">Alpha Cephei</span>-এর <span class="latin" lang="en">Vosk small streaming</span> বাংলা মডেলের <span class="latin">0.60</span> সংস্করণের <span class="latin" lang="en">int8</span> রূপ।`,
         'দামটাই আসল কথা নয়। এই প্রকল্প কাল থেমে গেলেও একে বাঁচিয়ে রাখার সবকিছু আগে থেকেই আছে যে কারো হাতে, যিনি চান।',
       ],
     },

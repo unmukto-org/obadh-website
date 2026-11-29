@@ -5,7 +5,7 @@
  * output, so what runs on this page is the same code the keyboards link against.
  * Nothing is sent anywhere; the transliteration happens on the reader's machine.
  *
- * About 390 KB of wasm, so it is fetched only once and only when a demo on the
+ * About 502 KB of wasm, so it is fetched only once and only when a demo on the
  * page actually wants it.
  */
 

@@ -1,4 +1,5 @@
 import type { HomeContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 
 /*
   Terminology is settled in src/copy/GLOSSARY.bn.md.
@@ -14,7 +15,7 @@ export const home: HomeContent = {
   meta: {
     title: 'অবাধ: ফ্রি ও দ্রুত বাংলা কিবোর্ড',
     description:
-      'ফ্রি বাংলা কিবোর্ড, দ্রুত, বানান ঠিক রাখে, আর সবকিছু আপনার ডিভাইসেই রাখে। আইফোন, আইপ্যাড ও ম্যাকে, লিনাক্স-অ্যান্ড্রয়েড-উইন্ডোজ আসছে।',
+      'ফ্রি বাংলা কিবোর্ড, দ্রুত, বানান ঠিক রাখে, আর সবকিছু আপনার ডিভাইসেই রাখে। আইফোন, আইপ্যাড, ম্যাক আর অ্যান্ড্রয়েডে; লিনাক্স আর উইন্ডোজ পরিকল্পনায়।',
     ogTitle: 'অবাধ: ফ্রি ও দ্রুত বাংলা কিবোর্ড',
     ogDescription:
       'সব ডিভাইসে দ্রুত আর নির্ভুল বাংলা লেখা। ফ্রি, ওপেন সোর্স, আর আপনার লেখা ফোনের বাইরে যায় না।',
@@ -64,7 +65,7 @@ export const home: HomeContent = {
       icon: 'free',
       label: 'ফ্রি',
       heading: 'ফ্রি, আর উন্মুক্ত',
-      body: 'ব্যবহার করতে খরচ নেই, আর পুরো কোড এমআইটি লাইসেন্সে, যে কেউ পড়তে বা কাজে লাগাতে পারেন।',
+      body: 'ব্যবহার করতে খরচ নেই, আর পুরো কোড ওপেন সোর্স, যে কেউ পড়তে বা কাজে লাগাতে পারেন।',
     },
   ],
 
@@ -137,27 +138,27 @@ export const home: HomeContent = {
         line: 'macOS 15 বা তার পরে',
       },
       {
-        name: 'লিনাক্স',
-        state: 'building',
-        stateLabel: 'আসছে',
-        line: 'X11 ও Wayland',
+        name: 'অ্যান্ড্রয়েড',
+        state: 'shipping',
+        stateLabel: 'পাওয়া যাচ্ছে',
+        line: 'Android 8.0 বা তার পরে',
       },
       {
-        name: 'অ্যান্ড্রয়েড',
+        name: 'লিনাক্স',
         state: 'building',
-        stateLabel: 'আসছে',
-        line: '',
+        stateLabel: 'পরিকল্পনায়',
+        line: 'X11 ও Wayland',
       },
       {
         name: 'উইন্ডোজ',
         state: 'building',
-        stateLabel: 'আসছে',
+        stateLabel: 'পরিকল্পনায়',
         line: '',
       },
       {
         name: 'ক্রোমওএস',
         state: 'building',
-        stateLabel: 'আসছে',
+        stateLabel: 'পরিকল্পনায়',
         line: '',
       },
     ],
@@ -175,7 +176,7 @@ export const home: HomeContent = {
 
   open: {
     heading: 'ওপেন সোর্স',
-    lede: 'এমআইটি লাইসেন্স।',
+    lede: `ইঞ্জিন ${lic('engine')}, আইফোন ও আইপ্যাডের অ্যাপ ${lic('ios')}, ম্যাকের অ্যাপ ${lic('macos')}, অ্যান্ড্রয়েডের অ্যাপ ${lic('android')}।`,
     link: 'অবদান রাখুন',
   },
 };

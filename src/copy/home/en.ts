@@ -1,4 +1,5 @@
 import type { HomeContent } from '../types';
+import { licenseName as lic } from '../../lib/licenses';
 
 /*
   Written for someone who wants to type Bangla, not for someone who wants to
@@ -10,9 +11,9 @@ import type { HomeContent } from '../types';
 */
 export const home: HomeContent = {
   meta: {
-    title: 'Obadh — Free Bangla Keyboard for Mac, iPhone & iPad',
+    title: 'Obadh: Free Bangla Keyboard for Mac, iPhone, iPad & Android',
     description:
-      'Free, open-source Bangla (Bengali) keyboard for Mac, iPhone and iPad. Type phonetically in Roman letters, with offline corrections and no ads.',
+      'Free, open-source Bangla (Bengali) keyboard for Mac, iPhone, iPad and Android. Type phonetically, with offline corrections and no ads.',
     ogTitle: 'Obadh: a modern Bangla keyboard',
     ogDescription:
       'Bangla typing that uses the controls your device already has, corrects as you type, and keeps every word on the device.',
@@ -25,7 +26,7 @@ export const home: HomeContent = {
     headingLead: '{badge} for every device:',
     badgeWord: 'বাংলা',
     headingAccent: 'fast, accurate, modern',
-    lede: 'A free Bangla keyboard for Mac, iPhone and iPad. Type in Roman letters; write in Bangla. Works offline, with no ads.',
+    lede: 'A free Bangla keyboard for Mac, iPhone, iPad and Android. Works offline, with no ads.',
     cta: 'Get Obadh',
     // Read out in place of the animation, so the two scripts have to be marked:
     // an unmarked Bangla run here is spoken by an English voice.
@@ -60,7 +61,7 @@ export const home: HomeContent = {
       icon: 'free',
       label: 'Free',
       heading: 'Free, and open source',
-      body: 'Free to use, and MIT licensed, so anyone can read the code or build on it.',
+      body: 'Free to use, and open source, so anyone can read the code or build on it.',
     },
   ],
 
@@ -134,14 +135,19 @@ export const home: HomeContent = {
         line: 'macOS 15 or later',
       },
       {
+        name: 'Android',
+        state: 'shipping',
+        stateLabel: 'Available',
+        line: 'Android 8.0 or later',
+      },
+      {
         name: 'Linux',
         state: 'building',
-        stateLabel: 'Coming',
+        stateLabel: 'Planned',
         line: 'X11 and Wayland',
       },
-      { name: 'Android', state: 'building', stateLabel: 'Coming', line: '' },
-      { name: 'Windows', state: 'building', stateLabel: 'Coming', line: '' },
-      { name: 'ChromeOS', state: 'building', stateLabel: 'Coming', line: '' },
+      { name: 'Windows', state: 'building', stateLabel: 'Planned', line: '' },
+      { name: 'ChromeOS', state: 'building', stateLabel: 'Planned', line: '' },
     ],
     link: 'How to install it',
   },
@@ -159,7 +165,7 @@ export const home: HomeContent = {
 
   open: {
     heading: 'Open source',
-    lede: 'MIT licensed.',
+    lede: `Engine ${lic('engine')}, iPhone and iPad app ${lic('ios')}, Mac app ${lic('macos')}, Android app ${lic('android')}.`,
     link: 'Contribute',
   },
 };

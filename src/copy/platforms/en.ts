@@ -21,7 +21,7 @@ export const platformPages: PlatformPage[] = [
     slug: 'bangla-keyboard-for-mac',
     platform: 'macos',
     meta: {
-      title: 'Free Bangla Keyboard for Mac — Obadh for macOS',
+      title: 'Free Bangla Keyboard for Mac | Obadh for macOS',
       description: 'Type Bangla on your Mac with Obadh, a free phonetic Bengali keyboard for macOS 15+. Supports Apple silicon and Intel, with offline spelling suggestions.',
     },
     eyebrow: 'Obadh for Mac',
@@ -56,11 +56,18 @@ export const platformPages: PlatformPage[] = [
         ],
       },
       {
+        heading: 'Bangla voice typing on a Mac',
+        body: [
+          'From version 1.2, Obadh can type what you say. Voice typing is on by default: while Obadh is the selected input source, tap <kbd>Control-Option-V</kbd> to start and again to stop, or hold it while you speak. Words appear as they are recognized, and the word still forming stays underlined. Both shortcuts can be changed in Settings, where voice typing can also be turned off.',
+          'Speech is recognized on your Mac, and the audio is never stored or sent. The speech model is part of the signed, notarized installer, so nothing is downloaded. macOS asks for the microphone the first time you use voice typing. It works only while Obadh is the selected input source, and never in a password field. <a href="/privacy/#mac-voice-typing">How voice typing handles your speech on a Mac</a> is on the privacy page.',
+        ],
+      },
+      {
         heading: 'Compatibility and updates',
         body: [
           'Obadh requires macOS 15 or later and supports both Apple silicon and Intel Macs. It installs as a system input source, so you type directly into compatible apps instead of copying text from a separate editor.',
           `From version 1.1, Obadh can check for updates and offer them in its menu and Settings, with a notification if you allow it. Choose Update Now to download one; installation requires macOS administrator authorization, which may ask for your password. Automatic checks can be turned off in Settings, under Updates. You can also download the newer disk image and run Install Obadh again, which is how to update from 1.0. The same installer has an Uninstall option. Version history and checksums are available in <a href="${LINKS.macReleases}">the Mac releases</a>.`,
-          'With the suggestion bar on, a recognized English loanword such as <code>school</code> can be offered in its Bangla spelling first, with the English beside it. Space commits the selected entry; you can choose another spelling instead. Emoticons such as <code>:)</code> also offer an emoji in the bar; it is inserted only if you select it. The next-word prediction model currently ships on iPhone and iPad, not on Mac. Read <a href="/privacy/">how Obadh handles your typing</a> or <a href="/faq/">the common questions</a> for more detail.',
+          'With the suggestion bar on, auto-insert is on by default: space inserts a correction Obadh is confident about, the changed word stays underlined until the next key, and pressing backspace then puts back what you typed. A word of one or two letters, or one typed with a capital, is never changed. A recognized English loanword such as <code>school</code> can be offered in its Bangla spelling first, with the English beside it. Space commits the selected entry; you can choose another spelling instead. Emoticons such as <code>:)</code> also offer an emoji in the bar; it is inserted only if you select it. The next-word prediction model currently ships on iPhone, iPad and Android, not on Mac. Read <a href="/privacy/">how Obadh handles your typing</a> or <a href="/faq/">the common questions</a> for more detail.',
         ],
       },
     ],
@@ -70,7 +77,7 @@ export const platformPages: PlatformPage[] = [
     slug: 'bangla-keyboard-for-iphone-ipad',
     platform: 'ios',
     meta: {
-      title: 'Free Bangla Keyboard for iPhone & iPad — Obadh',
+      title: 'Free Bangla Keyboard for iPhone & iPad | Obadh',
       description: 'Get Obadh, a free Bangla keyboard for iPhone and iPad. Phonetic Bengali typing, offline corrections, word and emoji suggestions, with no ads or account.',
     },
     eyebrow: 'Obadh for iPhone and iPad',
@@ -86,7 +93,7 @@ export const platformPages: PlatformPage[] = [
     steps: [
       'Install Obadh from the App Store and open it. The app walks you through setup.',
       'In <strong>Settings › General › Keyboard › Keyboards › Add New Keyboard</strong>, choose <strong>Obadh</strong>.',
-      'Open Obadh in the keyboard list. <strong>Allow Full Access</strong> is optional for typing; it enables shared settings, learned words, sounds and haptics. See <a href="/faq/#full-access">what the permission changes</a>.',
+      'Open Obadh in the keyboard list. <strong>Allow Full Access</strong> is optional for typing; it enables shared settings, learned words, sounds, haptics and voice typing. See <a href="/faq/#full-access">what the permission changes</a>.',
       'Open an app with a text field, hold the globe key and select <strong>Obadh</strong>. Start typing in Roman letters.',
     ],
     sections: [
@@ -105,10 +112,16 @@ export const platformPages: PlatformPage[] = [
         ],
       },
       {
+        heading: 'Bangla voice typing',
+        body: [
+          `Turn on Voice Typing in the Obadh app, and the microphone at the start of the suggestion strip opens the app to listen. When you finish and go back to the app you were typing in, the keyboard inserts the text. Speech is recognized on the device, and the audio is never stored or sent. The model is 28.6 MB. The app downloads it once from the public <a href="${LINKS.github.speech}">obadh-speech</a> repository on GitHub and checks each file against a SHA-256 hash built into the app. <a href="/privacy/#ios-voice-typing">How voice typing handles your speech</a> is on the privacy page.`,
+        ],
+      },
+      {
         heading: 'Corrections, privacy and Full Access',
         body: [
-          'Suggested corrections sit beside what you typed. Auto-insert is off by default. An exact English loanword match is the exception: pressing Space writes its Bangla spelling, while the literal spelling remains available in the suggestion strip.',
-          'Basic typing, corrections and suggestions work without Full Access. Enable it for shared app settings, learned words, sounds and haptics. Granting the permission does not make Obadh send your typing anywhere; <a href="/privacy/">the privacy page</a> explains what is stored locally.',
+          'Suggested corrections sit beside what you typed. Auto-insert is on by default: space takes a correction only when Obadh is confident, and backspace right after puts back what you typed. An exact English loanword match is written in Bangla on space even with auto-insert off, while the literal spelling remains available in the suggestion strip.',
+          'Basic typing, corrections and suggestions work without Full Access. Enable it for shared app settings, learned words, sounds, haptics and voice typing. Granting the permission does not make Obadh send your typing anywhere; <a href="/privacy/">the privacy page</a> explains what is stored locally.',
           'There are no ads, subscriptions or accounts. If you are deciding which keyboard suits you, start with <a href="/faq/#choosing-a-keyboard">how to choose a Bangla keyboard</a>.',
         ],
       },

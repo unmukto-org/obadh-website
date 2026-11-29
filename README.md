@@ -281,7 +281,7 @@ Nothing is attributed on the page, so nothing is misattributed.
 ### The typing box
 
 `public/wasm/` holds `obadh_engine`'s own `pkg/` output byte for byte, so what composes Bangla on
-the page is the same code the keyboards link against. About 390 KB on disk, 123 KB over the wire
+the page is the same code the keyboards link against. About 502 KB on disk, 165 KB over the wire
 with Brotli, fetched after first paint and only when a box on the page wants it.
 
 The finished pair is server-rendered, so the page is complete before any script runs and stays

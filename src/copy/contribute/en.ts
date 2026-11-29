@@ -74,7 +74,7 @@ export const contribute: BlockContent = {
         {
           name: 'ChromeOS',
           meta: 'IME API extension',
-          body: 'Nothing to link at all: the engine already runs in a browser, and the box on the <a href="/guide/#try">guide page</a> is an optimized WebAssembly build of about 390 KB. The smallest of the three.',
+          body: 'Nothing to link at all: the engine already runs in a browser, and the box on the <a href="/guide/#try">guide page</a> is an optimized WebAssembly build of about 502 KB. The smallest of the three.',
         },
       ],
       after:

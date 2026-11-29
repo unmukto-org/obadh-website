@@ -33,7 +33,7 @@ export const developers: DevelopersContent = {
     facts: [
       { term: 'Crate', value: `obadh_engine ${SITE.versions.engine}` },
       { term: 'License', value: 'MIT' },
-      { term: 'Size', value: 'About 390 KB compiled to WebAssembly' },
+      { term: 'Size', value: 'About 502 KB compiled to WebAssembly' },
       { term: 'Data', value: 'No word list and no data files in the core' },
     ],
     blocks: [

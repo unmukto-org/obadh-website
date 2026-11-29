@@ -1,5 +1,6 @@
 import type { FaqContent } from '../types';
 import { licenseName as lic } from '../../lib/licenses';
+import { LINKS } from '../../config';
 
 /**
  * The rule on this page: `lead` is the answer. Yes, no, completely, three,
@@ -51,7 +52,7 @@ export const faq: FaqContent = {
           question: 'Does anything I type leave my device?',
           lead: 'No.',
           answer: [
-            'Transliteration, corrections, next-word suggestions and emoji search all happen on the device. There is no account, no sync and no telemetry. The few requests an app can make, such as the iPhone and iPad app downloading its voice model, carry nothing you type. <a href="/privacy/">What Obadh does with your typing</a> lists each of them, names the file behind each claim, and shows you how to check them in a clone.',
+            'Transliteration, corrections, next-word suggestions and emoji search all happen on the device. There is no account, no sync and no telemetry. The few requests an app can make, such as the iPhone, iPad or Android app downloading the voice typing model, carry nothing you type. <a href="/privacy/">What Obadh does with your typing</a> lists each of them, names the file behind each claim, and shows you how to check them in a clone.',
           ],
         },
         {
@@ -59,7 +60,7 @@ export const faq: FaqContent = {
           question: 'Does Obadh work without an internet connection?',
           lead: 'Completely.',
           answer: [
-            'Turn off Wi-Fi and mobile data and nothing about typing changes: the rules, the 845,461-word dictionary, the transliteration model and, on iPhone, iPad and Android, the next-word model are all inside the app already. Voice typing on iPhone and iPad needs one download first, and then works offline too.',
+            'Turn off Wi-Fi and mobile data and nothing about typing changes: the rules, the 845,461-word dictionary, the transliteration model and, on iPhone, iPad and Android, the next-word model are all inside the app already. Voice typing on iPhone, iPad and Android needs one download first, and then works offline too. On a Mac the speech model comes with the installer.',
           ],
         },
         {
@@ -163,9 +164,10 @@ export const faq: FaqContent = {
         {
           id: 'voice-typing',
           question: 'Can I type Bangla by voice?',
-          lead: 'On iPhone and iPad, yes: turn on Voice Typing in the Obadh app, and the keyboard’s microphone opens the app to listen.',
+          lead: 'Yes, on iPhone, iPad, Mac and Android. Speech is recognized on the device, by the same model on each, and the audio is never stored or sent.',
           answer: [
-            'Speech is recognized on the device, after a one-time download of about 29 MB, and the audio is never stored or sent. It needs Full Access, because the keyboard opens the app to start it. On Android, the keyboard’s microphone hands over to the phone’s own voice input, such as Google voice typing, when one is installed.',
+            'On iPhone and iPad, turn on Voice Typing in the Obadh app, and the keyboard’s microphone opens the app to listen; that needs Full Access. On a Mac, voice typing is on by default: while Obadh is the selected input source, tap <kbd>Control-Option-V</kbd> to start and again to stop, or hold it while you speak. Both shortcuts can be changed in Settings. On Android, tap the microphone on the keyboard’s toolbar, and the keyboard itself listens.',
+            `The model is 28.6 MB. The iPhone, iPad and Android apps download it once, when you ask, from the public <a href="${LINKS.github.speech}">obadh-speech</a> repository, and check each file against a SHA-256 hash built into the app. The Mac installer already contains it, so nothing is downloaded there. The system asks for the microphone permission the first time you use voice typing, and it is not available in password fields. <a href="/privacy/">The privacy page</a> says what each app records, downloads and keeps.`,
           ],
         },
         {

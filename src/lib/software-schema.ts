@@ -1,7 +1,7 @@
 import { LINKS, SITE, absoluteUrl } from '../config';
 import { licenseUrl } from './licenses';
 
-export type ReleasedPlatform = 'macos' | 'ios' | 'android';
+export type ReleasedPlatform = 'macos' | 'ios';
 
 /**
  * Keep each released app's platform, version and download address together.
@@ -28,18 +28,6 @@ const APPS = {
     softwareVersion: SITE.versions.macos,
     downloadUrl: LINKS.macDmg,
     sameAs: LINKS.github.macos,
-  },
-  /* No platform page yet, so the app's page is the download list. The APK is
-     on GitHub; the Google Play listing replaces it here once it is live. */
-  android: {
-    name: 'Obadh for Android',
-    route: '/download/',
-    description:
-      'A free Bangla keyboard for Android phones and tablets, with phonetic typing, offline corrections and word suggestions.',
-    operatingSystem: `Android ${SITE.minOS.android} or later`,
-    softwareVersion: SITE.versions.android,
-    downloadUrl: LINKS.androidReleases,
-    sameAs: LINKS.github.android,
   },
 } as const;
 

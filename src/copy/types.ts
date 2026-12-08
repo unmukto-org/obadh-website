@@ -50,7 +50,7 @@ export interface Capability {
 /** A value card: a label, a short benefit, and one line under it. */
 export interface Value {
   id: string;
-  icon: 'speed' | 'accurate' | 'native' | 'private' | 'free';
+  icon: 'speed' | 'accurate' | 'native' | 'private' | 'free' | 'voice';
   label: string;
   heading: string;
   /** One sentence. If it needs two, it belongs on another page. */
@@ -156,8 +156,8 @@ export interface FaqContent extends PageContent {
 
 /** One platform you can install today. */
 export interface DownloadRelease {
-  /** Contract anchor. `macos`, `ios` and `android` are linked from other pages. */
-  id: 'ios' | 'macos' | 'android';
+  /** Contract anchor. `macos` and `ios` are linked from other pages. */
+  id: 'ios' | 'macos';
   name: string;
   /** The one requirement worth knowing before you press the button. */
   requirement: string;
@@ -171,7 +171,7 @@ export interface DownloadRelease {
 /** A repository on `/download/#build-from-source`; the command is the point. */
 export interface RepoRow {
   /** Key in `LINKS.github`, so no page hard-codes a URL. */
-  repo: 'engine' | 'ios' | 'macos' | 'android';
+  repo: 'engine' | 'ios' | 'macos';
   name: string;
   body: string;
 }
@@ -193,7 +193,6 @@ export interface DownloadContent extends PageContent {
     lede: string;
     ios: { heading: string; steps: string[] };
     macos: { heading: string; steps: string[] };
-    android: { heading: string; steps: string[] };
     after: string;
   };
   /** Section id `other-platforms`. */

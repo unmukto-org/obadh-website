@@ -18,12 +18,12 @@ export const thanks: ThanksContent = {
   steps: [
     { heading: 'Open Obadh.dmg' },
     { heading: 'Open Install Obadh', body: 'If macOS asks, click Open.' },
-    { heading: 'Click Add Obadh', body: 'Then enter your password.' },
+    { heading: 'Click Get Started, then Add Obadh', body: 'Then enter your password.' },
     { heading: 'Click Allow' },
   ],
 
   check: {
-    heading: 'Switch and type',
+    heading: 'Select Obadh and try typing',
     or: 'or',
     roman: 'ami banglay likhchi',
     bangla: 'আমি বাংলায় লিখছি',

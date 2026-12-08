@@ -28,10 +28,15 @@ export type Platform =
   | 'other';
 
 /** Platforms that have something to download today. */
-export const SHIPPING: ReadonlySet<Platform> = new Set<Platform>(['mac', 'iphone', 'ipad', 'android']);
+export const SHIPPING: ReadonlySet<Platform> = new Set<Platform>(['mac', 'iphone', 'ipad']);
 
 /** Platforms we can name and have not built for. */
-export const SOON: ReadonlySet<Platform> = new Set<Platform>(['windows', 'linux', 'chromeos']);
+export const SOON: ReadonlySet<Platform> = new Set<Platform>([
+  'windows',
+  'linux',
+  'android',
+  'chromeos',
+]);
 
 /** Platforms with a phone in the other pocket, so the QR is worth showing. */
 export const DESKTOP: ReadonlySet<Platform> = new Set<Platform>([

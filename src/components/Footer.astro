@@ -27,7 +27,6 @@ const source = [
   { href: LINKS.github.engine, label: 'obadh_engine' },
   { href: LINKS.github.ios, label: 'obadh-ios' },
   { href: LINKS.github.macos, label: 'obadh-macos' },
-  { href: LINKS.github.android, label: 'obadh-android' },
   { href: LINKS.playground, label: f.playground },
 ];
 
@@ -117,7 +116,7 @@ const c = t.community;
 
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-hair py-5 text-xs text-faint">
       <p>{f.licenseLine}</p>
-      <p>{f.staticNote}</p>
+      {f.staticNote && <p>{f.staticNote}</p>}
     </div>
   </div>
 </footer>

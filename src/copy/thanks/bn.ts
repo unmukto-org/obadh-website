@@ -13,12 +13,12 @@ export const thanks: ThanksContent = {
   steps: [
     { heading: '<span class="latin" lang="en">Obadh.dmg</span> খুলুন' },
     { heading: '<span class="latin" lang="en">Install Obadh</span> খুলুন', body: 'ম্যাকওএস জানতে চাইলে <span class="latin" lang="en">Open</span>-এ ক্লিক করুন।' },
-    { heading: '<span class="latin" lang="en">Add Obadh</span>-এ ক্লিক করুন', body: 'তারপর পাসওয়ার্ড দিন।' },
+    { heading: '<span class="latin" lang="en">Get Started</span>, তারপর <span class="latin" lang="en">Add Obadh</span>-এ ক্লিক করুন', body: 'তারপর পাসওয়ার্ড দিন।' },
     { heading: '<span class="latin" lang="en">Allow</span>-এ ক্লিক করুন' },
   ],
 
   check: {
-    heading: 'অবাধে গিয়ে লিখুন',
+    heading: 'অবাধ বেছে নিয়ে লিখে দেখুন',
     or: 'অথবা',
     roman: 'ami banglay likhchi',
     bangla: 'আমি বাংলায় লিখছি',

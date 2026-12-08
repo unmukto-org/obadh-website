@@ -17,12 +17,14 @@ export interface UIStrings {
    * The download button renames itself to the device in front of the reader.
    * `getObadh` is what anyone we cannot place (or cannot ship to) still sees.
    */
-  getFor: { mac: string; iphone: string; ipad: string; android: string };
+  getFor: { mac: string; iphone: string; ipad: string };
   /**
    * The hero button on a planned platform, in the same word the platform rows
    * use. `{platform}` is filled in.
    */
   plannedFor: string;
+  /** The hero button on Android, which is being built but not released. */
+  androidInDevelopment: string;
   /** Names for that slot, so the button can say which platform it means. */
   platformNames: {
     windows: string;
@@ -61,7 +63,6 @@ export interface UIStrings {
       engine: string;
       ios: string;
       macos: string;
-      android: string;
       autocorrectData: string;
       autosuggestData: string;
       speech: string;
@@ -96,9 +97,9 @@ export const ui: Record<Locale, UIStrings> = {
       mac: 'Download for Mac',
       iphone: 'Download for iPhone',
       ipad: 'Download for iPad',
-      android: 'Download for Android',
     },
     plannedFor: 'Planned for {platform}',
+    androidInDevelopment: 'Android version in development',
     platformNames: {
       windows: 'Windows',
       linux: 'Linux',
@@ -115,8 +116,8 @@ export const ui: Record<Locale, UIStrings> = {
       playground: 'Engine playground',
       discord: 'Discord',
       privacy: 'Privacy',
-      licenseLine: `Engine ${SITE.versions.engine} (${lic('engine')}), iPhone and iPad app ${SITE.versions.ios} (${lic('ios')}), Mac app ${SITE.versions.macos} (${lic('macos')}), Android app ${SITE.versions.android} (${lic('android')}). Built by Unmukto.`,
-      staticNote: 'This site is static. No analytics, no cookies.',
+      licenseLine: `Engine ${SITE.versions.engine} (${lic('engine')}), iPhone and iPad app ${SITE.versions.ios} (${lic('ios')}), Mac app ${SITE.versions.macos} (${lic('macos')}). Built by Unmukto.`,
+      staticNote: '',
     },
     placeholderNote: 'Not live yet',
     community: {
@@ -131,7 +132,6 @@ export const ui: Record<Locale, UIStrings> = {
         engine: 'Transliteration, correction and suggestion, in Rust',
         ios: 'The iPhone and iPad keyboard',
         macos: 'The Mac input method',
-        android: 'The Android keyboard',
         autocorrectData: 'The correction lexicon and how it is built',
         autosuggestData: 'The next-word corpus and model',
         speech: 'The voice typing model and how it is built',
@@ -167,14 +167,14 @@ export const ui: Record<Locale, UIStrings> = {
       contribute: 'অবদান',
     },
     navMenu: 'মেনু',
-    getObadh: 'অবাধ নিন',
+    getObadh: 'অবাধ ডাউনলোড করুন',
     getFor: {
       mac: 'ম্যাকের জন্য ডাউনলোড',
       iphone: 'আইফোনের জন্য ডাউনলোড',
       ipad: 'আইপ্যাডের জন্য ডাউনলোড',
-      android: 'অ্যান্ড্রয়েডের জন্য ডাউনলোড',
     },
     plannedFor: '{platform}-এর জন্য পরিকল্পনায়',
+    androidInDevelopment: 'অ্যান্ড্রয়েড সংস্করণ তৈরি হচ্ছে',
     platformNames: {
       windows: 'উইন্ডোজ',
       linux: 'লিনাক্স',
@@ -197,8 +197,8 @@ export const ui: Record<Locale, UIStrings> = {
       // Latin digits: a version is a string someone compares against a repo tag,
       // and every other page prints these two the same way. This line is rendered
       // as plain text, so the figures cannot take their usual span.
-      licenseLine: `ইঞ্জিন ${SITE.versions.engine} (${lic('engine')}), আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios} (${lic('ios')}), ম্যাক অ্যাপ ${SITE.versions.macos} (${lic('macos')}), অ্যান্ড্রয়েড অ্যাপ ${SITE.versions.android} (${lic('android')})। বানিয়েছে উন্মুক্ত।`,
-      staticNote: 'এই সাইটটি স্ট্যাটিক। কোনো অ্যানালিটিকস নেই, কুকি নেই।',
+      licenseLine: `ইঞ্জিন ${SITE.versions.engine} (${lic('engine')}), আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios} (${lic('ios')}), ম্যাক অ্যাপ ${SITE.versions.macos} (${lic('macos')})। বানিয়েছে উন্মুক্ত।`,
+      staticNote: '',
     },
     placeholderNote: 'এখনো চালু হয়নি',
     community: {
@@ -213,7 +213,6 @@ export const ui: Record<Locale, UIStrings> = {
         engine: 'লিপ্যন্তর, সংশোধন আর পরামর্শ, রাস্টে লেখা',
         ios: 'আইফোন ও আইপ্যাডের কিবোর্ড',
         macos: 'ম্যাকের ইনপুট মেথড',
-        android: 'অ্যান্ড্রয়েডের কিবোর্ড',
         autocorrectData: 'সংশোধনের শব্দভাণ্ডার, আর তা যেভাবে তৈরি হয়',
         autosuggestData: 'পরের শব্দের কর্পাস আর মডেল',
         speech: 'ভয়েস টাইপিংয়ের মডেল, আর তা যেভাবে তৈরি হয়',

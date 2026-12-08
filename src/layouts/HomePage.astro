@@ -26,7 +26,7 @@ const path = (route: string) => localizedPath(route, locale);
    as an input-source badge instead of as type. */
 const [leadBefore, leadAfter] = c.hero.headingLead.split('{badge}');
 
-const schema = [softwareApplication('ios'), softwareApplication('macos'), softwareApplication('android')];
+const schema = [softwareApplication('ios'), softwareApplication('macos')];
 ---
 
 <Base
@@ -185,7 +185,7 @@ const schema = [softwareApplication('ios'), softwareApplication('macos'), softwa
             <p class="bento__body" set:html={c.bento.tiles[3].body} />
           </div>
           <div class="bento__art">
-            <Glyph name="speed" size={132} />
+            <Glyph name="offline" size={132} />
           </div>
         </div>
       </div>

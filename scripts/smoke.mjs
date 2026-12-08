@@ -358,7 +358,7 @@ console.log('\nsource and community');
   const opened = await tab.evaluate(() => document.querySelector('#repo-menu').matches(':popover-open'));
   check('the GitHub icon opens the repository panel', opened);
   const repos = await tab.locator('#repo-menu .repo-menu__row').count();
-  check('the panel names all seven repositories', repos === 7, String(repos));
+  check('the panel names all six repositories', repos === 6, String(repos));
   await tab.keyboard.press('Escape');
   check(
     'and Escape closes it',

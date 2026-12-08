@@ -47,23 +47,23 @@ const SITE = 'obadh.unmukto.org';
   Every Bangla line here came out of the engine. Never add one that has not.
 */
 const PRODUCT = {
-  en: 'A modern Bangla keyboard for every platform',
-  bn: 'সব প্ল্যাটফর্মের জন্য আধুনিক বাংলা কিবোর্ড',
+  en: 'A free Bangla keyboard for iPhone, iPad and Mac',
+  bn: 'আইফোন, আইপ্যাড আর ম্যাকের ফ্রি বাংলা কিবোর্ড',
 };
 
 const CARDS = [
   {
     name: 'default',
-    en: { title: 'Native Bangla typing, everywhere' },
-    bn: { title: 'সব যন্ত্রে চেনা বাংলা লেখা' },
+    en: { title: 'Bangla for iPhone, iPad and Mac' },
+    bn: { title: 'আইফোন, আইপ্যাড আর ম্যাকে বাংলা' },
     roman: 'ami banglay gan gai',
     bangla: 'আমি বাংলায় গান গাই',
     bar: ['গান', 'গাান'],
   },
   {
     name: 'download',
-    en: { title: 'Native on iPhone, iPad, Mac and Android' },
-    bn: { title: 'আইফোন, আইপ্যাড, ম্যাক আর অ্যান্ড্রয়েডে নেটিভ' },
+    en: { title: 'Native on iPhone, iPad and Mac' },
+    bn: { title: 'আইফোন, আইপ্যাড আর ম্যাকে নেটিভ' },
     roman: 'obadhe bangla likhun',
     bangla: 'অবাধে বাংলা লিখুন',
     bar: ['লিখুন', 'লিখুণ'],
@@ -102,16 +102,16 @@ const CARDS = [
     // The most private sentence a person types, on the page that explains it
     // never leaves the phone.
     name: 'privacy',
-    en: { title: 'Nothing you type leaves your device' },
-    bn: { title: 'আপনার লেখা যন্ত্রেই থাকে' },
+    en: { title: 'What Obadh keeps, and what it sends' },
+    bn: { title: 'অবাধ কী রাখে, আর কী পাঠায়' },
     roman: 'ami tOmay bhalObasi',
     bangla: 'আমি তোমায় ভালোবাসি',
     bar: ['ভালোবাসি', 'ভালবাসি'],
   },
   {
     name: 'developers',
-    en: { title: 'The engine is a library first' },
-    bn: { title: 'ইঞ্জিনটি আগে একটি লাইব্রেরি' },
+    en: { title: 'Obadh’s Rust engine' },
+    bn: { title: 'অবাধের রাস্ট ইঞ্জিন' },
     roman: 'sobar upore manuSh',
     bangla: 'সবার উপরে মানুষ',
     bar: ['মানুষ', 'মানুস'],

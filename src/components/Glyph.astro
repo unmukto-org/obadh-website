@@ -11,7 +11,7 @@
  * two tones, so they look like a set rather than four drawings.
  */
 interface Props {
-  name: 'speed' | 'accurate' | 'native' | 'private' | 'free';
+  name: 'speed' | 'accurate' | 'native' | 'private' | 'free' | 'voice' | 'offline';
   size?: number;
   class?: string;
 }
@@ -43,6 +43,44 @@ const { name, size = 96, class: className = '' } = Astro.props;
       </>)
   }
 
+  {
+    name === 'offline' && (<>
+        {/* An aeroplane, the sign for flight mode: what still works with no
+            connection. The face is the plane; the side is its shadow, cast
+            down and right like the other glyphs' light. */}
+        <g transform="rotate(45 48 48)">
+          <path
+            d="M48 4a6 6 0 0 1 6 6v24l34 21v10L54 56v16l14 10v7l-20-5-20 5v-7l14-10V56L8 65V55l34-21V10a6 6 0 0 1 6-6Z"
+            fill="var(--glyph-side)"
+            transform="translate(3 6)"
+          />
+          <path
+            d="M48 4a6 6 0 0 1 6 6v24l34 21v10L54 56v16l14 10v7l-20-5-20 5v-7l14-10V56L8 65V55l34-21V10a6 6 0 0 1 6-6Z"
+            fill="var(--glyph-face)"
+          />
+        </g>
+      </>)
+  }
+
+  {
+    name === 'voice' && (<>
+        {/* A microphone on its stand. The capsule is the face, like the other
+            glyphs' main object; the cradle and the stand are its side. */}
+        <path
+          d="M22 46a26 26 0 0 0 52 0M48 72v14M34 88h28"
+          stroke="var(--glyph-side)"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <rect x="34" y="8" width="28" height="52" rx="14" fill="var(--glyph-face)" />
+        <path
+          d="M42 24h12M42 34h12M42 44h12"
+          stroke="var(--glyph-hole)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </>)
+  }
   {
     name === 'accurate' && (<>
         {/* A tick, seated in a closed ring. The ring used to be broken where

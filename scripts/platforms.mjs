@@ -4,7 +4,7 @@
  *
  *   iPhone, iPad  →  the App Store listing
  *   Mac           →  the disk image, and a click that lands on /thanks/
- *   Android       →  the latest obadh-android release on GitHub
+ *   Android       →  "Android version in development", pointing at /download/
  *   Windows, Linux, ChromeOS  →  "Planned for <name>", pointing at /download/
  *   anything else →  "Not available for your device", pointing at /download/
  *
@@ -82,11 +82,9 @@ const CASES = [
     name: 'Android Chrome',
     ua: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',
     touch: 5,
-    label: { en: 'Download for Android', bn: 'অ্যান্ড্রয়েডের জন্য ডাউনলোড' },
-    /* The APK's file name carries its version, so the stable address is the
-       latest release page rather than a file. */
-    href: /^https:\/\/github\.com\/unmukto-org\/obadh-android\/releases\/latest$/,
-    direct: true,
+    label: { en: 'Android version in development', bn: 'অ্যান্ড্রয়েড সংস্করণ তৈরি হচ্ছে' },
+    href: /\/download\/$/,
+    direct: false,
   },
   {
     name: 'ChromeOS',
@@ -221,7 +219,7 @@ check(
 );
 
 await page.goto(`${origin}/download/`, { waitUntil: 'domcontentloaded' });
-for (const id of ['ios', 'macos', 'android', 'turning-it-on', 'other-platforms', 'build-from-source']) {
+for (const id of ['ios', 'macos', 'turning-it-on', 'other-platforms', 'build-from-source']) {
   check(`/download/ still has #${id}`, (await page.locator(`#${id}`).count()) === 1);
 }
 await bare.close();

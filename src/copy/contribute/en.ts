@@ -20,7 +20,7 @@ export const contribute: BlockContent = {
   meta: {
     title: 'Contribute to Obadh',
     description:
-      'Three platforms have nobody on them yet, and the easiest first contribution is one line in a text file. Where to start on Obadh, in code and out of it.',
+      'Where to start on Obadh: add a missing word, report a word that comes out wrong, test on your own device, or help with a new platform.',
     ogImage: 'contribute.png',
     ogImageAlt: 'The Roman string bhalObasa above the Bangla it composes, ভালোবাসা',
   },
@@ -28,38 +28,38 @@ export const contribute: BlockContent = {
   eyebrow: 'Contribute',
   heading: 'Where to start',
   standfirst:
-    'Most of what would help here is not code. A missing word is one line in a text file, a useful bug report is three lines, and three platforms have nobody on them at all.',
+    'Add a missing word, report a word that comes out wrong, or test on your own device. Most of what would help is not code.',
 
   blocks: [
     {
       kind: 'steps',
       id: 'start-this-afternoon',
-      heading: 'Three things you could do this afternoon',
+      heading: 'First contributions',
       items: [
         {
           heading: 'Add a word the keyboard does not know',
-          body: 'The loanword list is two columns, Bangla then English: <span lang="bn">অ্যাকাউন্ট</span> beside <code>account</code>. English enters Bangla faster than any list keeps up with, and one line in <code>en_bn_loanwords.tsv</code> adds one. This is the easiest first contribution in the project.',
+          body: 'The loanword list is two columns, Bangla then English: <span lang="bn">অ্যাকাউন্ট</span> beside <code>account</code>. English enters Bangla faster than any list keeps up with, and one line in <code>en_bn_loanwords.tsv</code> adds one.',
         },
         {
           heading: 'Report a word that comes out wrong',
-          body: 'Three lines: the Roman you typed, the Bangla you got, the Bangla you wanted. A report in that shape usually becomes a test the same week.',
+          body: 'Include the Roman you typed, the Bangla you got and the Bangla you wanted. A report in that shape can go straight into a test.',
         },
         {
-          heading: 'Type on a phone nobody here has',
-          body: 'Say what device, what iOS or Android version, and what app. The bugs that survive to release are the ones that only happen on somebody else’s phone.',
+          heading: 'Test on your own device',
+          body: 'Say what device, what system version and what app. Many bugs only show up on hardware the developers do not have.',
         },
       ],
       after:
-        `Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is open source: the engine is ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, the Mac app ${lic('macos')} and the Android app ${lic('android')}.`,
+        `Everything is on GitHub under <a href="https://github.com/unmukto-org">github.com/unmukto-org</a>, and all of it is open source: the engine is ${lic('engine')}, the iPhone and iPad app and the Mac app ${lic('ios')}, and the Android app, in development, ${lic('android')}.`,
     },
 
     {
       kind: 'cards',
       layout: 'rows',
       id: 'the-platforms-that-need-someone',
-      heading: 'Take a platform nobody has started',
+      heading: 'Help with a new platform',
       intro:
-        'Linux, Windows and ChromeOS are marked Planned across this site, and planned means nobody has started them. No dates, no repositories, no work in progress. Each one is yours if you want it.',
+        'Linux, Windows and ChromeOS have not been started: no dates, no repositories, no work in progress. Android is in development, in obadh-android.',
       items: [
         {
           name: 'Linux',
@@ -155,7 +155,7 @@ export const contribute: BlockContent = {
         {
           name: 'The loanword list',
           meta: 'lexicons/loanwords/en_bn_loanwords.tsv',
-          body: '1,815 entries resolving to 1,776 distinct English keys, because a few dozen English words have more than one Bangla spelling that people actually write. <span lang="bn">অ্যাডাপ্টার</span> sits beside <code>adapter</code>; if the spelling you use is missing, it is one more line.',
+          body: '1,891 entries resolving to 1,852 distinct English keys, because a few dozen English words have more than one Bangla spelling that people actually write. <span lang="bn">অ্যাডাপ্টার</span> sits beside <code>adapter</code>; if the spelling you use is missing, it is one more line.',
         },
         {
           name: 'Emoji keywords',
@@ -170,7 +170,7 @@ export const contribute: BlockContent = {
         {
           name: 'The apps in Bangla',
           meta: 'obadh-ios, obadh-macos',
-          body: 'Neither app has a Bangla interface yet: the setup screens, the settings rows and the buttons are all English. Every page of this site was written as Bangla instead of translated into it, machine-translated pages are not published, and the apps’ strings need the same hand.',
+          body: 'Neither app has a Bangla interface yet: the setup screens, the settings rows and the buttons are all in English, and the strings need a Bangla writer.',
         },
         {
           name: 'Design',
@@ -195,7 +195,7 @@ export const contribute: BlockContent = {
         {
           name: 'obadh-ios',
           href: LINKS.github.ios,
-          body: 'The iPhone and iPad keyboard, and the app that sets it up. Anything you can see or touch on a phone: the layout, key sizes, the suggestion strip, the emoji panel, haptics, the setup flow.',
+          body: 'The iPhone and iPad keyboard, and the app that sets it up. Anything you can see or touch on a phone: the layout, key sizes, the suggestion bar, the emoji and GIF panels, voice typing, themes, haptics, the setup flow.',
         },
         {
           name: 'obadh-macos',
@@ -205,7 +205,7 @@ export const contribute: BlockContent = {
         {
           name: 'obadh-android',
           href: LINKS.github.android,
-          body: 'The Android keyboard, built on HeliBoard, and the app that sets it up. Anything you can see or touch on an Android phone: the keys and gestures, the toolbar, the emoji and clipboard panels, themes, the setup flow.',
+          body: 'The Android keyboard, in development, built on HeliBoard, and the app that sets it up. Anything you can see or touch on an Android phone: the keys and gestures, the toolbar, the emoji and clipboard panels, themes, the setup flow.',
         },
         {
           name: 'obadh_autocorrect_dataset',
@@ -234,7 +234,7 @@ export const contribute: BlockContent = {
       body: [
         `Some questions are faster asked than filed: whether something is a bug or a typing habit, what a rule was supposed to do, whether anyone has started on Linux. Ask them in the <a href="${LINKS.discord}">Discord</a>. The server is new, so expect a quiet room rather than a crowd.`,
         'GitHub issues are the record, and questions are fine there too. An issue that turns out not to be a bug has still told the project that something was unclear, and unlike a message in a chat it is still findable in a year.',
-        'Reviews can be slow. An issue can sit for a month, usually because the person who read it was deep in something else. What you get back is a project that fits in your head: one engine, three apps so far, a few data and model repositories, and no framework you have to learn before you can read the code. A rule you fix reaches every platform at once, because there is one implementation of it.',
+        'Reviews can be slow; an issue can sit for a month when the person who read it is deep in something else. A rule you fix reaches every platform at once, because there is one implementation of it.',
       ],
     },
   ],

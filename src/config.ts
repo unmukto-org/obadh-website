@@ -65,13 +65,12 @@ export const SITE = {
   },
   /** Keep in step with the repos. */
   versions: {
-    engine: '0.11.0',
+    engine: '0.12.0',
     ios: '1.1',
     macos: '1.2',
-    android: '0.3.0',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
-  privacyUpdated: '2026-12-01',
+  privacyUpdated: '2026-12-08',
   /**
    * Deployment targets: each Apple app's project.yml, and minSdk 26 in
    * obadh-android's app/build.gradle.kts, which is Android 8.0.
@@ -79,7 +78,6 @@ export const SITE = {
   minOS: {
     ios: '18',
     macos: '15',
-    android: '8.0',
   },
 } as const;
 
@@ -90,11 +88,6 @@ export const LINKS = {
      release, so this never needs editing when a version ships. */
   macDmg: 'https://github.com/unmukto-org/obadh-macos/releases/latest/download/Obadh.dmg',
   macReleases: 'https://github.com/unmukto-org/obadh-macos/releases',
-  /* The Android APK is named for its version (obadh-v0.3.0.apk, per the
-     release workflow in obadh-android), so there is no permanent file address
-     the way there is for the Mac. The latest release page is the stable link.
-     Google Play is being prepared and is not linked until it is live. */
-  androidReleases: 'https://github.com/unmukto-org/obadh-android/releases/latest',
   /* Community support. Checked against Discord's invite endpoint on
      2026-09-21: it resolves to the Obadh server and expires_at is null, so it
      does not lapse the way a default seven-day invite would. */

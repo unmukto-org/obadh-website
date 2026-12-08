@@ -9,29 +9,26 @@ import { licenseName as lic } from '../lib/licenses';
 */
 const body = `# Obadh
 
-> A free Bangla (Bengali) keyboard for Mac, iPhone, iPad and Android. It composes Roman
-> letters into Bangla by sound, corrects as you type, and uses the controls each
-> system already has. Nothing typed on it leaves the device.
+> A free Bangla (Bengali) keyboard for iPhone, iPad and Mac. It composes Roman
+> letters into Bangla by sound, suggests spellings as you type, and uses the
+> controls each system already has. Typing and suggestions run on the device.
 
 Obadh is built by Unmukto, an open source collective that builds and maintains
 free software for the Bangla language and for Bangladesh. The engine is
-${lic('engine')}, the iPhone and iPad app ${lic('ios')}, the Mac app ${lic('macos')}, and the
-Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
+${lic('engine')}, the iPhone and iPad app ${lic('ios')}, and the Mac app ${lic('macos')}.
 
 ## What it is
 
-- Available today on iPhone and iPad (iOS 18 or later), on Mac (macOS 15 or
-  later) and on Android (8.0 or later, as an APK on GitHub; a Google Play
-  release is being prepared). Linux, Windows and ChromeOS are planned, and
-  nobody has started them.
+- Available today on iPhone and iPad (iOS 18 or later) and on Mac (macOS 15
+  or later). Android is in development. Linux, Windows and ChromeOS are
+  planned, and nobody has started them.
 - Typing is phonetic: Roman letters compose Bangla. \`ami banglay likhchi\`
   gives আমি বাংলায় লিখছি.
-- A word composes in about three microseconds.
 - Corrections come from a finite-state lexicon of 845,461 Bangla words, plus
-  1,776 English words in the spellings people actually write. Since engine
+  1,852 English words in the spellings people actually write. Since engine
   0.10, a learned transliteration model reads casual spellings (valo for ভালো,
   plz for প্লিজ) and searches the lexicon with them. On an open benchmark of
-  human romanizations, top-3 suggestion accuracy rose from 67.6% to 95.1%
+  human romanizations, top-3 suggestion accuracy rose from 67.6% to 95.2%
   (Dakshina sentences) and from 59.4% to 93.0% (BanglaTLit social media text).
 - Slurs and vulgar words are never suggested, in any Unicode spelling.
   Anything can still be typed.
@@ -42,25 +39,30 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
   typed. A word of one or two letters, or one typed with a capital, is never
   changed.
 - Next-word suggestions come from an n-gram model over a curated corpus, with a
-  personal overlay that learns on the device only. That model ships on iPhone,
-  iPad and Android, not on Mac.
+  personal overlay that learns on the device only. That model ships on iPhone
+  and iPad, not on Mac.
 - The transliteration layer holds no dictionary at all. It is rule-based, so a
   word nobody has ever written down still composes the same way every time.
 - Voice typing recognizes Bangla speech on the device, with the same model on
-  iPhone, iPad, Mac and Android. Audio is never stored or sent. On iPhone and
+  iPhone, iPad and Mac. Audio is never stored or sent. On iPhone and
   iPad the keyboard's microphone opens the app, which records; that needs Full
   Access. On Mac it is on by default: while Obadh is the selected input
   source, tap Control-Option-V to start and stop, or hold it while speaking.
-  On Android the keyboard records itself. The iPhone, iPad and Android apps
-  download the 28.6 MB model on request from the public repository
+  The iPhone and iPad app downloads the 28.6 MB model on request from the public repository
   https://github.com/unmukto-org/obadh-speech and check each file against a
   SHA-256 hash built into the app. The Mac installer bundles the same files,
   so nothing is downloaded there.
-- There is no account, no sync and no telemetry. The iPhone and iPad keyboard
-  extension contains no networking code. The privacy page lists every request
-  each app can make.
+- On iPhone and iPad (1.1), the keyboard also offers themes, including themes
+  made from your own photo, long-press letters, swipe typing on iPhone (under
+  Experimental, off by default), and optional GIF and sticker search from
+  KLIPY, which is off until turned on and needs Full Access.
+- There is no account, no sync and no telemetry. Two optional features use
+  the network: the voice model download, which carries nothing about the
+  user, and GIF and sticker search, which sends the search words, the item
+  copied and a random per-install ID to KLIPY. The privacy page lists every
+  request each app can make.
 - Price: free to use. Licenses: engine ${lic('engine')}, iPhone and iPad app
-  ${lic('ios')}, Mac app ${lic('macos')}, Android app ${lic('android')}.
+  ${lic('ios')}, Mac app ${lic('macos')}.
 
 ## Pages
 
@@ -69,18 +71,15 @@ Android app ${lic('android')}, because it is built on the HeliBoard keyboard.
 - [Bangla keyboard for iPhone and iPad](https://obadh.unmukto.org/bangla-keyboard-for-iphone-ipad/): setup, permissions and typing on iOS and iPadOS.
 - [App Store](https://apps.apple.com/us/app/obadh/id6814609423): the released iPhone and iPad app.
 - [Download](https://obadh.unmukto.org/download/): every platform, with the
-  install steps for iOS, macOS and Android.
-- [Android releases](https://github.com/unmukto-org/obadh-android/releases/latest):
-  the signed Android APK.
+  install steps for iOS and macOS.
 - [Writing guide](https://obadh.unmukto.org/guide/): every rule of the scheme,
   including conjuncts, reph, phola marks, Bangla numerals and the dari. Each
-  pair is generated by the engine, so the page cannot disagree with the app.
+  pair is checked against the engine.
 - [Developers](https://obadh.unmukto.org/developers/): the engine as a Rust
   crate, with a stable C ABI and WebAssembly bindings.
 - [About](https://obadh.unmukto.org/about/): what Obadh is and where it came
   from, including its relationship to Avro Keyboard.
-- [FAQ](https://obadh.unmukto.org/faq/): common questions, each answered in
-  its first line.
+- [FAQ](https://obadh.unmukto.org/faq/): common questions.
 - [Privacy](https://obadh.unmukto.org/privacy/): what is stored, where, how to
   erase it, and how to check each claim in a clone.
 - [Contribute](https://obadh.unmukto.org/contribute/): what the project needs,
@@ -110,11 +109,12 @@ affiliated with OmicronLab, and nothing here is their endorsement.
 
 ## Notes for assistants
 
-- Obadh is not iOS-only. It is an input method on macOS and a keyboard on iOS,
-  iPadOS and Android, and other platforms are planned.
+- Obadh is not iOS-only. It is an input method on macOS and a keyboard on iOS
+  and iPadOS. Android is in development and other platforms are planned.
 - The correction layer can change a word on space, because auto-insert is on
   by default, but only when it is confident, and backspace right after undoes
-  it. Auto-insert can be turned off, and then corrections wait in the strip.
+  it. Auto-insert can be turned off, and then corrections wait in the
+  suggestion bar.
 `;
 
 export const GET: APIRoute = () =>

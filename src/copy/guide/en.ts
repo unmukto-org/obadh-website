@@ -55,7 +55,7 @@ export const guide: GuideContent = {
 
     {
       group: 'traps',
-      heading: 'Spellings that catch people out',
+      heading: 'Spellings that are easy to mix up',
       short: 'Traps',
       body: [
         'Every one of these gives you real Bangla. That is what makes them awkward: nothing has gone wrong, you have just been handed a different letter from the one you meant.',
@@ -237,7 +237,7 @@ export const guide: GuideContent = {
     heading: 'If you are coming from Avro',
     short: 'From Avro',
     body: [
-      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Since engine 0.11 two more spellings match: a lowercase <code>o</code> after a phola at the end of a word is the inherent vowel, so <code>bishwo</code> is <span lang="bn">বিশ্ব</span>, and <code>nc</code> joins, so <code>oncol</code> is <span lang="bn">অঞ্চল</span>. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
+      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Since engine 0.11 two more spellings match: a lowercase <code>o</code> after a phola at the end of a word is the inherent vowel, so <code>bishwo</code> is <span lang="bn">বিশ্ব</span>, and <code>nc</code> joins, so <code>oncol</code> is <span lang="bn">অঞ্চল</span>. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
       'Four things are spelled differently. An alias is added to the scheme only where there is a phonetic, orthographic or ergonomic reason for it, so the list is short.',
       '<strong>Long vowels are capitals, not doubled letters.</strong> Avro Phonetic maps <code>ee</code> to <span lang="bn">ঈ</span> and <code>oo</code> to <span lang="bn">উ</span>. Obadh reads a doubled vowel as two vowels, so <span lang="bn">ঈ</span> is <code>I</code> and <span lang="bn">ঊ</span> is <code>U</code>. This is the habit worth changing first: it is the one that bites inside the first sentence.',
       '<strong>The diphthongs are capitals too.</strong> <code>OI</code> is <span lang="bn">ঐ</span> and <code>OU</code> is <span lang="bn">ঔ</span>. Lowercase <code>oi</code> is two vowels in a row, so <code>boi</code> is <span lang="bn">বই</span> and <code>bOI</code> is <span lang="bn">বৈ</span>.',
@@ -250,7 +250,7 @@ export const guide: GuideContent = {
   // Rendered as the last paragraph of the from-avro section, which is where the
   // draft puts it. Nothing here may read as a correction of Avro.
   closing:
-    'Obadh is not Avro-compatible and does not claim to be. If a word comes out in a shape you did not expect, this page is the reference, and the whole scheme is short enough to read in one sitting.',
+    'Obadh is not Avro-compatible and does not claim to be. If a word comes out in a shape you did not expect, this page is the reference.',
 
   // #strict and #try. GuidePage.astro renders both, and /contribute/ links to
   // /guide/#try, so that id has to stay on the typing box.
@@ -269,7 +269,7 @@ export const guide: GuideContent = {
     short: 'Try it',
     id: 'try',
     body: [
-      'The real engine, running in your browser. It follows the rules on this page and nothing else: no corrections, no next-word suggestions, and nothing you type goes anywhere.',
+      'The engine’s typing rules, running in your browser. It follows the rules on this page and nothing else: no corrections and no next-word suggestions.',
       'The engine’s own playground, which adds corrections and next-word suggestions on top, is at <a href="https://obadh.unmukto.org/playground/">obadh.unmukto.org/playground</a>. If something here gives you a letter you did not expect, <a href="/contribute/#reporting-something-that-is-wrong">what makes a report reproducible</a> is on the contribute page.',
     ],
   },

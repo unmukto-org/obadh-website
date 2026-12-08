@@ -26,7 +26,7 @@ export const platformPages: PlatformPage[] = [
     },
     eyebrow: 'Obadh for Mac',
     heading: 'A Bangla keyboard for your Mac',
-    intro: 'Write Bangla in the apps you already use. Obadh turns Roman letters into Bengali text and offers spelling suggestions, all on your Mac.',
+    intro: 'Obadh is an input source for macOS. Choose it from the Input menu and write Bangla in any app, with spelling suggestions and voice typing.',
     requirement: `macOS ${SITE.minOS.macos} or later · Apple silicon and Intel · Free`,
     action: { label: 'Download Obadh for Mac', href: LINKS.macDmg },
     features: [
@@ -82,18 +82,18 @@ export const platformPages: PlatformPage[] = [
     },
     eyebrow: 'Obadh for iPhone and iPad',
     heading: 'A Bangla keyboard for iPhone and iPad',
-    intro: 'Type Bangla on iPhone and iPad with familiar keys and gestures. Obadh combines phonetic typing with spelling, next-word and emoji suggestions, all on your device.',
+    intro: 'Use Obadh in Messages, Notes and any other app that allows third-party keyboards. It suggests spellings, next words and emoji as you type, with voice typing, themes, and GIFs and stickers.',
     requirement: `iOS and iPadOS ${SITE.minOS.ios} or later · Free · No ads`,
     action: { label: 'Get Obadh on the App Store', href: LINKS.appStore },
     features: [
-      { heading: 'Familiar controls', body: 'The keyboard follows the system’s key placement. On iPad, flick down on a key for numbers and symbols.' },
+      { heading: 'Familiar controls', body: 'The keyboard follows the system’s key placement. Hold a letter for its related Bangla letters, and on iPad, flick down on a key for numbers and symbols.' },
       { heading: 'Suggestions as you type', body: 'See your spelling beside suggested corrections, plus next-word and emoji suggestions. Choose what you want to write.' },
-      { heading: 'Your words stay yours', body: 'Typing and suggestions work offline. There is no account, cloud sync or typing telemetry.' },
+      { heading: 'Voice, themes and GIFs', body: 'Speak Bangla and Obadh writes it. Pick a theme or make one from a photo. Search GIFs and stickers in Bangla or English.' },
     ],
     steps: [
       'Install Obadh from the App Store and open it. The app walks you through setup.',
       'In <strong>Settings › General › Keyboard › Keyboards › Add New Keyboard</strong>, choose <strong>Obadh</strong>.',
-      'Open Obadh in the keyboard list. <strong>Allow Full Access</strong> is optional for typing; it enables shared settings, learned words, sounds, haptics and voice typing. See <a href="/faq/#full-access">what the permission changes</a>.',
+      'Open Obadh in the keyboard list. <strong>Allow Full Access</strong> is optional for typing; it enables shared settings, learned words, sounds, haptics, voice typing, and GIFs and stickers. See <a href="/faq/#full-access">what Full Access enables</a>.',
       'Open an app with a text field, hold the globe key and select <strong>Obadh</strong>. Start typing in Roman letters.',
     ],
     sections: [
@@ -114,14 +114,26 @@ export const platformPages: PlatformPage[] = [
       {
         heading: 'Bangla voice typing',
         body: [
-          `Turn on Voice Typing in the Obadh app, and the microphone at the start of the suggestion strip opens the app to listen. When you finish and go back to the app you were typing in, the keyboard inserts the text. Speech is recognized on the device, and the audio is never stored or sent. The model is 28.6 MB. The app downloads it once from the public <a href="${LINKS.github.speech}">obadh-speech</a> repository on GitHub and checks each file against a SHA-256 hash built into the app. <a href="/privacy/#ios-voice-typing">How voice typing handles your speech</a> is on the privacy page.`,
+          `Turn on Voice Typing in the Obadh app, and the microphone at the left of the suggestion bar opens the app to listen. When you finish and go back to the app you were typing in, the keyboard inserts the text. Speech is recognized on the device, and the audio is never stored or sent. The model is 28.6 MB. The app downloads it once from the public <a href="${LINKS.github.speech}">obadh-speech</a> repository on GitHub and checks each file against a SHA-256 hash built into the app. <a href="/privacy/#ios-voice-typing">How voice typing handles your speech</a> is on the privacy page.`,
         ],
       },
       {
-        heading: 'Corrections, privacy and Full Access',
+        heading: 'Themes, GIFs and stickers',
         body: [
-          'Suggested corrections sit beside what you typed. Auto-insert is on by default: space takes a correction only when Obadh is confident, and backspace right after puts back what you typed. An exact English loanword match is written in Bangla on space even with auto-insert off, while the literal spelling remains available in the suggestion strip.',
-          'Basic typing, corrections and suggestions work without Full Access. Enable it for shared app settings, learned words, sounds, haptics and voice typing. Granting the permission does not make Obadh send your typing anywhere; <a href="/privacy/">the privacy page</a> explains what is stored locally.',
+          'Choose a color, a gradient or an illustrated scene with a day and a night version, or make a theme from a photo of your own; Auto Style picks key colors to suit it.',
+          'GIFs and stickers come from KLIPY and are off until you turn on Online GIFs &amp; Stickers in the Obadh app. Then tap the emoji key and the GIF button, search in Bangla or English, and tap a GIF or sticker to copy it; paste it into any app that accepts GIFs. <a href="/privacy/#ios-gifs-and-stickers">What is sent to KLIPY</a> is on the privacy page. On iPhone, swipe typing is under Experimental in the app.',
+        ],
+      },
+      {
+        heading: 'Spelling corrections',
+        body: [
+          'Suggested corrections sit beside what you typed. Auto-insert is on by default: space takes a correction only when Obadh is confident, and backspace right after puts back what you typed. An exact English loanword match is written in Bangla on space even with auto-insert off, while the literal spelling remains available in the suggestion bar.',
+        ],
+      },
+      {
+        heading: 'Full Access',
+        body: [
+          'Typing, corrections and suggestions work without Full Access. Turn it on for shared app settings, learned words, sounds, haptics, voice typing, and GIFs and stickers. <a href="/privacy/">The privacy policy</a> says what each of these stores and sends.',
           'There are no ads, subscriptions or accounts. If you are deciding which keyboard suits you, start with <a href="/faq/#choosing-a-keyboard">how to choose a Bangla keyboard</a>.',
         ],
       },

@@ -115,7 +115,9 @@ for (const file of pages) {
   if (ogImage && ogImageAlt) cards.push({ where, lang, image: ogImage, alt: ogImageAlt });
 
   // --- links ----------------------------------------------------------
-  for (const [, href] of html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)) {
+  for (const [, link] of html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)) {
+    // A query is for the page it goes to (/thanks/?download starts the file).
+    const href = link.split('?')[0];
     if (href.startsWith('//')) continue;
     if (assets.has(href) || routes.has(href)) continue;
     if (href.endsWith('/') && routes.has(href)) continue;
@@ -171,7 +173,8 @@ for (const file of pages) {
 
   // --- accessibility floor --------------------------------------------
   for (const [, tag] of html.matchAll(/<img\b([^>]*)>/g)) {
-    if (!/\balt=/.test(tag)) fail(where, 'an <img> has no alt');
+    // Astro writes an empty alt as the bare attribute, which is the same thing.
+    if (!/(^|\s)alt(=|\s|$)/.test(tag)) fail(where, 'an <img> has no alt');
   }
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) fail(where, `${h1s.length} h1 elements`);

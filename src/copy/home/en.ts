@@ -23,9 +23,9 @@ export const home: HomeContent = {
   },
 
   hero: {
-    headingLead: 'Write {badge}',
+    headingLead: '{badge} for every device:',
     badgeWord: 'বাংলা',
-    headingAccent: 'on iPhone, iPad and Mac.',
+    headingAccent: 'fast, accurate, modern',
     lede: 'A free, open-source Bangla keyboard with spelling suggestions as you type.',
     cta: 'Get Obadh',
     // Read out in place of the animation, so the two scripts have to be marked:

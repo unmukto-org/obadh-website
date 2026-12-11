@@ -92,9 +92,9 @@ export const LINKS = {
      2026-09-21: it resolves to the Obadh server and expires_at is null, so it
      does not lapse the way a default seven-day invite would. */
   discord: 'https://discord.gg/DHFxV8dzCy',
-  /* Served from this site, at /playground/. The deploy workflow copies the
-     engine's own docs/ folder in, so it tracks the engine rather than a copy. */
-  playground: 'https://obadh.unmukto.org/playground/',
+  /* The engine's playground has its own domain, deployed from the engine
+     repository. This site's /playground/ redirects there (astro.config.mjs). */
+  playground: 'https://obadh.im/',
   github: {
     org: 'https://github.com/unmukto-org',
     engine: 'https://github.com/unmukto-org/obadh_engine',

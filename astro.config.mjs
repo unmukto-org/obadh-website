@@ -19,6 +19,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
 
+  // The engine playground moved to its own domain; old links keep working.
+  redirects: { '/playground/': 'https://obadh.im/' },
+
   i18n: {
     locales: ['en', 'bn'],
     defaultLocale: 'en',

@@ -84,7 +84,7 @@ ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, and the Mac app ${lic('
   erase it, and how to check each claim in a clone.
 - [Contribute](https://obadh.unmukto.org/contribute/): what the project needs,
   most of which is not code.
-- [Playground](https://obadh.unmukto.org/playground/): the engine running in a
+- [Playground](https://obadh.im/): the engine running in a
   browser.
 
 ## For developers

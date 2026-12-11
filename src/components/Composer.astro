@@ -77,7 +77,7 @@ const {
   <noscript>
     <p class="composer__caption small">
       {noscript}{' '}
-      <a class="link" href={LINKS.playground}>{LINKS.playground.replace('https://', '')}</a>
+      <a class="link" href={LINKS.playground}>{LINKS.playground.replace(/^https:\/\/|\/$/g, '')}</a>
     </p>
   </noscript>
 </section>

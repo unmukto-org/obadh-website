@@ -1,15 +1,17 @@
 /**
- * Loads the real obadh_engine, compiled to WebAssembly, in the visitor's browser.
+ * Loads the real Obadh engine, compiled to WebAssembly, in the visitor's browser.
  *
- * The files in /public/wasm/ are copied verbatim from the engine's own `pkg/`
- * output, so what runs on this page is the same code the keyboards link against.
- * Nothing is sent anywhere; the transliteration happens on the reader's machine.
+ * It is the published `obadh-engine` npm package, the same one any website
+ * installs, started with no model files: the typing rules alone, which is what
+ * the writing guide documents. Nothing is downloaded but the wasm, from this
+ * origin, and nothing is sent anywhere.
  *
- * About 502 KB of wasm, so it is fetched only once and only when a demo on the
- * page actually wants it.
+ * About 810 KB of wasm (274 KB with Brotli), so it is fetched only once and
+ * only when a box on the page wants it.
  */
+import wasmUrl from 'obadh-engine/obadh.wasm?url';
 
-type Engine = { transliterate(input: string): string; get_version(): string };
+type Engine = { transliterate(input: string): string };
 
 let pending: Promise<Engine> | null = null;
 
@@ -18,13 +20,11 @@ export function loadEngine(): Promise<Engine> {
   if (pending) return pending;
 
   pending = (async () => {
-    // Built at runtime so the bundler leaves it alone: these files are copied
-    // from the engine's own pkg/ output and are served, not bundled.
-    const url = new URL('/wasm/obadh_engine.js', document.baseURI).href;
-    const module = await import(/* @vite-ignore */ url);
-    // The wasm sits beside the JS, so the default resolution is already correct.
-    await module.default();
-    return new module.ObadhaWasm() as Engine;
+    const { start } = await import('obadh-engine');
+    // `models: false` is the preview alone: no lexicon, no obadh-lm, no
+    // request to another host. Without models there is nothing slow to keep
+    // off the main thread, and nothing to learn, so no worker and no store.
+    return start({ models: false, worker: false, personal: null, wasmUrl });
   })();
 
   return pending;

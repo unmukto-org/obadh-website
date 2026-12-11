@@ -358,7 +358,9 @@ console.log('\nsource and community');
   const opened = await tab.evaluate(() => document.querySelector('#repo-menu').matches(':popover-open'));
   check('the GitHub icon opens the repository panel', opened);
   const repos = await tab.locator('#repo-menu .repo-menu__row').count();
-  check('the panel names all six repositories', repos === 6, String(repos));
+  // The engine, the two released apps, obadh-lm and obadh-speech. The two
+  // dataset repositories were archived with engine 1.0 and are not listed.
+  check('the panel names all five repositories', repos === 5, String(repos));
   await tab.keyboard.press('Escape');
   check(
     'and Escape closes it',

@@ -131,7 +131,7 @@ src/data/pairs.ts      every other Roman/Bangla pair the site prints
 src/layouts/           one layout per page kind
 src/components/        the transformation row, the typing box, the rest
 src/styles/app.css     the Tailwind @theme: colour, type, radii, motion
-public/wasm/           obadh_engine's own pkg output, copied verbatim
+src/scripts/engine.ts  the typing box's engine: the obadh-engine npm package
 ```
 
 Copy lives in typed modules rather than markdown so the two languages cannot drift apart: if the
@@ -280,9 +280,11 @@ Nothing is attributed on the page, so nothing is misattributed.
 
 ### The typing box
 
-`public/wasm/` holds `obadh_engine`'s own `pkg/` output byte for byte, so what composes Bangla on
-the page is the same code the keyboards link against. About 502 KB on disk, 165 KB over the wire
-with Brotli, fetched after first paint and only when a box on the page wants it.
+The box runs the published [`obadh-engine`](https://www.npmjs.com/package/obadh-engine) npm
+package, started with `models: false`: the typing rules alone, with no model files and no request
+to another host (`src/scripts/engine.ts`). The build emits its WebAssembly into `/_astro/`: about
+810 KB on disk, 274 KB over the wire with Brotli, fetched after first paint and only when a box on
+the page wants it.
 
 The finished pair is server-rendered, so the page is complete before any script runs and stays
 complete if none ever does. Nothing is sent anywhere.
@@ -290,9 +292,14 @@ complete if none ever does. Nothing is sent anywhere.
 To update it after an engine release:
 
 ```bash
-cp ../obadh_engine/pkg/obadh_engine.js ../obadh_engine/pkg/obadh_engine_bg.wasm public/wasm/
-npm run verify:pairs   # the engine's output is the site's copy; re-check it
+npm install --save-exact obadh-engine@<version>
+# set SITE.versions.engine in src/config.ts to the same version; the audit fails when they differ
+cd ../obadh_engine && cargo build --release --features cli --bin obadh --bin obadh-autocorrect
+cd ../obadh-website && npm run verify   # the engine's output is the site's copy; re-check it
 ```
+
+`SITE.versions.engine` is the published engine, which the developers page and this box describe.
+The released apps can be on an earlier one; the comment beside it in `src/config.ts` says which.
 
 ## Checks
 
@@ -360,7 +367,7 @@ Static output. Any host works. Two things the host must do:
    body makes a soft 404 and search engines index it.
 2. Serve `.wasm` as `application/wasm`, or the typing box falls back to its static state.
 
-Long-cache `/fonts/`, `/og/`, `/wasm/` and Astro's hashed assets. Do not long-cache the HTML.
+Long-cache `/fonts/`, `/og/` and Astro's hashed assets, the typing box's wasm among them. Do not long-cache the HTML.
 
 ## Fonts
 

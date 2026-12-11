@@ -1,4 +1,5 @@
 import type { GuideContent } from '../types';
+import { SITE } from '../../config';
 
 export const guide: GuideContent = {
   meta: {
@@ -159,7 +160,7 @@ export const guide: GuideContent = {
       heading: '<span lang="bn">জ্ঞ</span>',
       short: '<span lang="bn">জ্ঞ</span>',
       body: [
-        'Written <span lang="bn">জ</span> plus <span lang="bn">ঞ</span> and pronounced like neither, so there are two ways in and both land in the same place. Spell it out as <code>jNG</code>, or type the sound most people actually make, <code>gg</code>. From engine 0.11, <code>jn</code> is no longer a third: it writes the two letters <span lang="bn">জ</span> and <span lang="bn">ন</span>, as Avro Phonetic does.',
+        'Written <span lang="bn">জ</span> plus <span lang="bn">ঞ</span> and pronounced like neither, so there are two ways in and both land in the same place. Spell it out as <code>jNG</code>, or type the sound most people actually make, <code>gg</code>. <code>jn</code> is not a third: it writes the two letters <span lang="bn">জ</span> and <span lang="bn">ন</span>, as Avro Phonetic does.',
       ],
     },
 
@@ -237,7 +238,7 @@ export const guide: GuideContent = {
     heading: 'If you are coming from Avro',
     short: 'From Avro',
     body: [
-      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Since engine 0.11 two more spellings match: a lowercase <code>o</code> after a phola at the end of a word is the inherent vowel, so <code>bishwo</code> is <span lang="bn">বিশ্ব</span>, and <code>nc</code> joins, so <code>oncol</code> is <span lang="bn">অঞ্চল</span>. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
+      'Most people reading this learned to type Bangla on Avro Phonetic, and most of what you know transfers unchanged, including <code>x</code>, <code>q</code>, <code>v</code>, <code>f</code>, <code>S</code>, <code>gg</code>, <code>ng</code> and <code>NG</code>, the <code>$</code> taka sign, the <code>^</code> chandrabindu, the <code>,,</code> hasant, and a full stop at the end of a sentence. Consonants that meet still bind, <code>o</code> still writes the inherent vowel, and a doubled <code>r</code> still writes the reph. Two more spellings match as well: a lowercase <code>o</code> after a phola at the end of a word is the inherent vowel, so <code>bishwo</code> is <span lang="bn">বিশ্ব</span>, and <code>nc</code> joins, so <code>oncol</code> is <span lang="bn">অঞ্চল</span>. Avro settled most of it, and what Avro settled is now simply how Bangla is typed.',
       'Four things are spelled differently. An alias is added to the scheme only where there is a phonetic, orthographic or ergonomic reason for it, so the list is short.',
       '<strong>Long vowels are capitals, not doubled letters.</strong> Avro Phonetic maps <code>ee</code> to <span lang="bn">ঈ</span> and <code>oo</code> to <span lang="bn">উ</span>. Obadh reads a doubled vowel as two vowels, so <span lang="bn">ঈ</span> is <code>I</code> and <span lang="bn">ঊ</span> is <code>U</code>. This is the habit worth changing first: it is the one that bites inside the first sentence.',
       '<strong>The diphthongs are capitals too.</strong> <code>OI</code> is <span lang="bn">ঐ</span> and <code>OU</code> is <span lang="bn">ঔ</span>. Lowercase <code>oi</code> is two vowels in a row, so <code>boi</code> is <span lang="bn">বই</span> and <code>bOI</code> is <span lang="bn">বৈ</span>.',
@@ -260,7 +261,7 @@ export const guide: GuideContent = {
     id: 'strict',
     body: [
       'The box changes a whole line or none of it. One character it does not accept, and the line comes back exactly as you typed it. The usual cause is punctuation a phone or a word processor put in for you: the em dash, the en dash, curly quotation marks, the single-character ellipsis. Plain ASCII punctuation is fine.',
-      'You will not meet this while typing on the keyboard, which commits one word at a time and takes punctuation separately. It shows up in the box above, in the playground, and in anything scripted around the command-line tool.',
+      'You will not meet this while typing on the keyboard, which commits one word at a time and takes punctuation separately. It shows up in the box above, and in anything scripted around the engine’s <code>transliterate</code> call or the command-line tool.',
     ],
   },
 
@@ -269,8 +270,29 @@ export const guide: GuideContent = {
     short: 'Try it',
     id: 'try',
     body: [
-      'The engine’s typing rules, running in your browser. It follows the rules on this page and nothing else: no corrections and no next-word suggestions.',
-      'The engine’s own playground, which adds corrections and next-word suggestions on top, is at <a href="https://obadh.im/">obadh.im</a>. If something here gives you a letter you did not expect, <a href="/contribute/#reporting-something-that-is-wrong">what makes a report reproducible</a> is on the contribute page.',
+      `The engine’s typing rules, running in your browser: the published <code>obadh-engine</code> package, version ${SITE.versions.engine}, with no model files. It follows the rules on this page and nothing else, so it offers no corrections and no next words.`,
+      'If something here gives you a letter you did not expect, <a href="/contribute/#reporting-something-that-is-wrong">what makes a report reproducible</a> is on the contribute page.',
+    ],
+  },
+
+  /*
+    What sits above the rules, for a reader who typed `valo`, got ভাল, and
+    wonders why the keyboard offered ভালো. Both pairs below are engine 1.0.0
+    answers with the pinned model files: `valo` and `korce` are not rule
+    spellings, so the Bangla after them is what the bar offers, not what
+    scripts/verify-copy.mjs would get from the binary.
+
+    The released apps run engine 0.12.0 and 0.11.0, not 1.0, so this says where
+    obadh-lm runs today and claims nothing for the keyboards.
+  */
+  suggestions: {
+    heading: 'Corrections and next words',
+    short: 'Suggestions',
+    id: 'suggestions',
+    body: [
+      'Everything on this page is the rule layer: the same keys always give the same Bangla, and no word list is consulted. Suggestions are a separate layer above it. They offer words beside what you typed, and they never change a rule.',
+      'That layer reads casual spelling. Type <code>valo</code> and the rules write <span lang="bn">ভাল</span>, while the bar offers <span lang="bn">ভালো</span> beside it. For <code>korce</code> it offers <span lang="bn">করছে</span>. The word as the rules write it is always offered too, so a spelling from this page is never out of reach.',
+      'From engine 1.0, a language model, obadh-lm, orders those words by the sentence so far and proposes the next word. It runs today in the editor at <a href="https://obadh.im/">obadh.im</a>, with nothing to install. The iPhone, iPad and Mac keyboards released today still run the earlier engine.',
     ],
   },
 };

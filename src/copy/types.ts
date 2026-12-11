@@ -161,7 +161,7 @@ export interface DownloadRelease {
 /** A repository on `/download/#build-from-source`; the command is the point. */
 export interface RepoRow {
   /** Key in `LINKS.github`, so no page hard-codes a URL. */
-  repo: 'engine' | 'ios' | 'macos';
+  repo: 'engine' | 'lm' | 'ios' | 'macos' | 'android' | 'speech';
   name: string;
   body: string;
 }
@@ -234,29 +234,38 @@ export interface CodeSample {
  * Everything on it must be checkable against the crate: versions, feature
  * names and API names come from obadh_engine itself, never from memory.
  */
+/** One way into the engine, at the top of /developers/: a name, a line, and where to read on. */
+export interface DevWay {
+  name: string;
+  line: string;
+  /** The command, package or address it comes down to, set in the code face. */
+  code: string;
+  /** An anchor on the page. */
+  href: string;
+}
+
+/**
+ * A section of /developers/. Every part but the heading and the lede is
+ * optional, and they are shown in this order: facts, code, table, prose, links.
+ */
+export interface DevSection {
+  id: string;
+  heading: string;
+  /** May carry inline HTML. */
+  lede: string;
+  facts?: { term: string; value: string }[];
+  blocks?: CodeSample[];
+  /** Cells may carry inline HTML. The first column is the row's name. */
+  table?: { caption: string; head: string[]; rows: string[][] };
+  /** Paragraphs, which may carry inline HTML. */
+  body?: string[];
+  actions?: Action[];
+}
+
 export interface DevelopersContent extends PageContent {
-  /** Section id `rust`. */
-  rust: {
-    heading: string;
-    lede: string;
-    facts: { term: string; value: string }[];
-    blocks: CodeSample[];
-    actions: Action[];
-  };
-  /** Section id `other-languages`. */
-  bindings: {
-    heading: string;
-    lede: string;
-    rows: { name: string; feature: string; body: string }[];
-  };
-  /** Section id `javascript`. The one unbuilt thing on the page. */
-  javascript: {
-    heading: string;
-    state: string;
-    lede: string;
-    body: string[];
-    action: Action;
-  };
+  ways: DevWay[];
+  sections: DevSection[];
+  /** Section id `repositories`. */
   repos: {
     heading: string;
     rows: RepoRow[];
@@ -312,6 +321,8 @@ export interface GuideContent extends PageContent {
   closing: string;
   /** Section id `strict`: what the engine refuses to transliterate, and why. */
   strict?: Prose;
+  /** Section id `suggestions`: the layer above the rules, and where it runs. */
+  suggestions?: Prose;
   /** Section id `try`, the box's own section. `/contribute/` links to it. */
   tryIt?: Prose;
   tools?: GuideTools;

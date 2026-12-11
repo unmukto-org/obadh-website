@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE } from '../config';
+import { LINKS, SITE } from '../config';
 import { licenseName as lic } from '../lib/licenses';
 
 /*
@@ -75,8 +75,8 @@ ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, and the Mac app ${lic('
 - [Writing guide](https://obadh.unmukto.org/guide/): every rule of the scheme,
   including conjuncts, reph, phola marks, Bangla numerals and the dari. Each
   pair is checked against the engine.
-- [Developers](https://obadh.unmukto.org/developers/): the engine as a Rust
-  crate, with a stable C ABI and WebAssembly bindings.
+- [Developers](https://obadh.unmukto.org/developers/): the engine as an npm
+  package, a Rust crate and a C library.
 - [About](https://obadh.unmukto.org/about/): what Obadh is and where it came
   from, including its relationship to Avro Keyboard.
 - [FAQ](https://obadh.unmukto.org/faq/): common questions.
@@ -84,21 +84,26 @@ ${lic('engine')}, the iPhone and iPad app ${lic('ios')}, and the Mac app ${lic('
   erase it, and how to check each claim in a clone.
 - [Contribute](https://obadh.unmukto.org/contribute/): what the project needs,
   most of which is not code.
-- [Playground](https://obadh.im/): the engine running in a
-  browser.
+- [Playground](https://obadh.im/): a Bangla editor on engine
+  ${SITE.versions.engine}, running in a browser with nothing to install.
 
 ## For developers
 
-- Crate: \`obadh_engine\` ${SITE.versions.engine} on crates.io, documented at
-  https://docs.rs/obadh_engine
-- The default feature set is empty. \`cabi\` exposes a stable C ABI, \`wasm\`
-  builds wasm-bindgen bindings, \`cli\` builds the \`obadh\` binary.
+- The engine is \`obadh_engine\` ${SITE.versions.engine}, in three forms that
+  give the same answers: the npm package \`obadh-engine\` for the web
+  (${LINKS.npm}), the Rust crate \`obadh_engine\`
+  (https://docs.rs/obadh_engine), and a C library (the crate's \`cabi\`
+  feature, header \`include/obadh.h\`, ABI version 4).
+- Engine 1.0 ranks corrections and next words with obadh-lm, a neural word
+  language model, and a learned ranker. The released apps do not run it yet:
+  iPhone and iPad 1.1 run engine 0.12.0, and Mac 1.2 runs engine 0.11.0.
+- The model files are on Hugging Face, ${lic('engine')} licensed:
+  ${LINKS.models.engine} and ${LINKS.models.lm}.
+  The engine's \`models.lock\` pins each by commit and SHA-256.
 - Repositories: https://github.com/unmukto-org
 - The voice typing model is in https://github.com/unmukto-org/obadh-speech,
   ${lic('speech')}: an int8 build of Alpha Cephei's Vosk small streaming Bangla
   model 0.60.
-- A JavaScript package for the web is planned and unstarted. The WebAssembly
-  bindings exist; the published npm wrapper does not.
 
 ## Relationship to Avro
 

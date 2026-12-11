@@ -2,9 +2,9 @@
 /**
  * Not a mock-up of the product: the product, running.
  *
- * public/wasm/ holds obadh_engine's own pkg output, byte for byte, so what
- * composes Bangla in this box is the same code the keyboards link against. It
- * is fetched after first paint and nothing is sent anywhere.
+ * The box runs the published obadh-engine npm package with no model files
+ * (src/scripts/engine.ts), so what composes Bangla here is the engine's own
+ * typing rules. It is fetched after first paint and nothing is sent anywhere.
  *
  * Server-rendered with the finished pair already in place, so the page is
  * complete before any script runs and stays complete if none ever does.

@@ -2,10 +2,13 @@
 /**
  * /developers/ introduces the engine as something to build on.
  *
- * Every version, feature name and API name on this page comes out of
- * obadh_engine itself. The one section describing something unbuilt says so in
- * its heading and carries a state chip, so nothing here can be mistaken for a
- * thing you can install today.
+ * The page answers one question first: which of the ways in is yours. The
+ * cards under the heading name them and jump to their sections, and every
+ * section is laid out the same way, so a reader who has read one can skim the
+ * rest: what it is, the facts, the code, a small table, the notes, the links.
+ *
+ * Every version, feature name and API name comes out of obadh_engine itself,
+ * and the code samples were run as printed (see src/copy/developers/en.ts).
  */
 import Base from './Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -44,92 +47,96 @@ const marked = (code: string) =>
   <PageHead eyebrow={c.eyebrow} heading={c.heading} standfirst={c.standfirst} />
 
   <div class="shell pb-24">
-    <!-- ------------------------------------------------------------ rust -- -->
-    <section class="pt-10" id="rust">
-      <div class="grid gap-3" data-reveal>
-        <h2 class="text-2xl font-semibold tracking-tight">{c.rust.heading}</h2>
-        <p class="max-w-2xl text-muted">{c.rust.lede}</p>
-      </div>
+    <!-- ------------------------------------------------------------- ways -- -->
+    <ul class="ways" aria-label={c.eyebrow}>
+      {
+        c.ways.map((way, index) => (
+          <li data-reveal style={`--reveal-delay: ${index * 50}ms`}>
+            <a class="way" href={way.href}>
+              <span class="way__name">{way.name}</span>
+              <span class="way__line">{way.line}</span>
+              <code class="way__code">{way.code}</code>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
-      <ul class="grid gap-3 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          c.rust.facts.map((fact, index) => (
-            <li
-              class="card grid content-start gap-1 p-5"
-              data-reveal
-              style={`--reveal-delay: ${index * 50}ms`}
-            >
-              <p class="eyebrow">{fact.term}</p>
-              <p class="text-sm">{fact.value}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <!-- --------------------------------------------------------- sections -- -->
+    {
+      c.sections.map((section) => (
+        <section class="dev" id={section.id}>
+          <div class="grid gap-3" data-reveal>
+            <h2 class="text-2xl font-semibold tracking-tight">{section.heading}</h2>
+            <p class="max-w-2xl text-muted dev__lede" set:html={section.lede} />
+          </div>
 
-      <div class="grid gap-4 pt-8">
-        {
-          c.rust.blocks.map((block) => (
-            <figure class="code" data-reveal>
-              <figcaption class="code__label">
-                <span>{block.label}</span>
-                <span class="code__lang">{block.lang}</span>
-              </figcaption>
-              <pre><code set:html={marked(block.code)} /></pre>
-            </figure>
-          ))
-        }
-      </div>
+          {section.facts && (
+            <ul class="grid gap-3 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+              {section.facts.map((fact, index) => (
+                <li
+                  class="card grid content-start gap-1 p-5"
+                  data-reveal
+                  style={`--reveal-delay: ${index * 50}ms`}
+                >
+                  <p class="eyebrow">{fact.term}</p>
+                  <p class="text-sm">{fact.value}</p>
+                </li>
+              ))}
+            </ul>
+          )}
 
-      <p class="flex flex-wrap gap-x-6 gap-y-2 pt-6" data-reveal>
-        {c.rust.actions.map((action) => <a class="arrow" href={action.href}>{action.label}</a>)}
-      </p>
-    </section>
+          {section.blocks && (
+            <div class="grid gap-4 pt-8">
+              {section.blocks.map((block) => (
+                <figure class="code" data-reveal>
+                  <figcaption class="code__label">
+                    <span>{block.label}</span>
+                    <span class="code__lang">{block.lang}</span>
+                  </figcaption>
+                  <pre tabindex="0"><code set:html={marked(block.code)} /></pre>
+                </figure>
+              ))}
+            </div>
+          )}
 
-    <!-- -------------------------------------------------- other languages -- -->
-    <section class="pt-20" id="other-languages">
-      <div class="grid gap-3" data-reveal>
-        <h2 class="text-2xl font-semibold tracking-tight">{c.bindings.heading}</h2>
-        <p class="max-w-2xl text-muted">{c.bindings.lede}</p>
-      </div>
+          {section.table && (
+            <div class="sheet" data-reveal>
+              <table>
+                <caption>{section.table.caption}</caption>
+                <thead>
+                  <tr>{section.table.head.map((head) => <th scope="col">{head}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) =>
+                        index === 0 ? <th scope="row" set:html={cell} /> : <td set:html={cell} />,
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-      <ul class="grid gap-3 pt-8">
-        {
-          c.bindings.rows.map((row, index) => (
-            <li
-              class="card grid gap-2 p-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6"
-              data-reveal
-              style={`--reveal-delay: ${index * 50}ms`}
-            >
-              <div class="grid content-start gap-1">
-                <p class="font-semibold">{row.name}</p>
-                <p class="font-mono text-xs text-brand-ink">{row.feature}</p>
-              </div>
-              <p class="text-sm text-muted" set:html={row.body} />
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+          {section.body && (
+            <div class="prose max-w-2xl pt-6" data-reveal>
+              {section.body.map((paragraph) => <p set:html={paragraph} />)}
+            </div>
+          )}
 
-    <!-- -------------------------------------------------------- javascript -- -->
-    <section class="pt-20" id="javascript">
-      <div class="grid gap-3" data-reveal>
-        <p class="planned">{c.javascript.state}</p>
-        <h2 class="text-2xl font-semibold tracking-tight">{c.javascript.heading}</h2>
-        <p class="max-w-2xl text-muted">{c.javascript.lede}</p>
-      </div>
-
-      <div class="prose max-w-2xl pt-6" data-reveal>
-        {c.javascript.body.map((paragraph) => <p set:html={paragraph} />)}
-      </div>
-
-      <p class="pt-4" data-reveal>
-        <a class="arrow" href={c.javascript.action.href}>{c.javascript.action.label}</a>
-      </p>
-    </section>
+          {section.actions && (
+            <p class="flex flex-wrap gap-x-6 gap-y-2 pt-6" data-reveal>
+              {section.actions.map((action) => <a class="arrow" href={action.href}>{action.label}</a>)}
+            </p>
+          )}
+        </section>
+      ))
+    }
 
     <!-- ------------------------------------------------------------ repos -- -->
-    <section class="pt-20" id="repositories">
+    <section class="dev" id="repositories">
       <h2 class="text-2xl font-semibold tracking-tight" data-reveal>{c.repos.heading}</h2>
 
       <ul class="grid gap-3 pt-8">
@@ -189,15 +196,132 @@ const marked = (code: string) =>
     white-space: pre;
   }
 
-  /* The one thing on this page that does not exist yet, said before it is
-     described rather than after. */
-  .planned {
+  /* Room above each section, and under the sticky header when a card or a
+     link jumps to one. */
+  .dev {
+    padding-block-start: 5rem;
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .dev__lede :global(a) {
+    color: var(--color-brand-ink);
+  }
+
+  /*
+    The ways in. One row of four on a wide screen, two by two on a tablet, a
+    column on a phone. Each is a link to its section, and says in the code
+    face the one thing it comes down to.
+  */
+  .ways {
+    display: grid;
+    gap: 0.75rem;
+    padding-block-start: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .ways > li {
+    display: grid;
+  }
+
+  .way {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-veil);
+    padding: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 160ms linear;
+  }
+
+  .way:hover {
+    background: var(--color-raise);
+  }
+
+  .way:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .way__name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .way__line {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .way__code {
     justify-self: start;
-    border: 1px solid color-mix(in srgb, var(--color-ember) 45%, transparent);
-    border-radius: 999px;
-    padding: 0.25rem 0.7rem;
+    margin-block-start: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-brand-ink);
+    overflow-wrap: anywhere;
+  }
+
+  /* A small table. It scrolls inside its own box on a narrow screen, never
+     the page, and the first column is the row's name. */
+  .sheet {
+    margin-block-start: 2rem;
+    border: 1px solid var(--color-hair);
+    border-radius: var(--radius-card);
+    overflow-x: auto;
+  }
+
+  .sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .sheet caption {
+    padding: 0.7rem 1.1rem;
+    border-block-end: 1px solid var(--color-hair);
+    text-align: start;
     font-size: var(--text-xs);
     font-weight: 600;
-    color: var(--color-ember-ink);
+    color: var(--color-muted);
+  }
+
+  .sheet th,
+  .sheet td {
+    padding: 0.8rem 1.1rem;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .sheet thead th {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-faint);
+  }
+
+  .sheet tbody tr + tr > * {
+    border-block-start: 1px solid var(--color-hair);
+  }
+
+  .sheet tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .sheet td {
+    color: var(--color-muted);
+    min-width: 12rem;
+  }
+
+  .sheet :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--color-ink);
+  }
+
+  .sheet :global(a) {
+    color: var(--color-brand-ink);
   }
 </style>

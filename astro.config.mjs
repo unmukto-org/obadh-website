@@ -17,6 +17,7 @@ const bangla = existsSync(new URL('./src/pages/bn', import.meta.url));
 export default defineConfig({
   site,
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
   build: { format: 'directory' },
 
   // The engine playground moved to its own domain; old links keep working.
@@ -29,6 +30,25 @@ export default defineConfig({
   },
 
   integrations: [
+    // Review runs on the dev server with hot reload, and Astro's dev image
+    // endpoint tells the browser to keep each picture for a year under a URL
+    // that does not change when the picture does. Dev only: the built site
+    // names every picture by its content hash.
+    {
+      name: 'dev-images-uncached',
+      hooks: {
+        'astro:server:setup': ({ server }) => {
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.startsWith('/_image')) {
+              const setHeader = res.setHeader.bind(res);
+              res.setHeader = (name, value) =>
+                setHeader(name, name.toLowerCase() === 'cache-control' ? 'no-store' : value);
+            }
+            next();
+          });
+        },
+      },
+    },
     // No priority or changefreq: search engines ignore both, and inventing
     // values for fourteen static pages is noise in the file.
     sitemap({

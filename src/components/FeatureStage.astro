@@ -1,0 +1,1096 @@
+---
+/**
+ * What the keyboard does: five stages, each one feature at work, and after
+ * them the keyboard's themes (ThemeFan.astro).
+ *
+ * The hero directly above is the keyboard itself, typing. Each stage here is a
+ * plane a shade off the page's ground, holding a heading and one picture of
+ * the feature, large enough to fill it: a sentence beside the sound that
+ * dictated it; the keyboard's GIF panel; a finger's trail through loose
+ * letters; a word, the keys that wrote it and the candidate window correcting
+ * it; a word and its emoji.
+ *
+ * One of the five is the keyboard itself, not a drawing of it, because nothing
+ * drawn does it justice. The GIF panel is a recording of the real one,
+ * searching KLIPY on the simulator the App Store captures were made on: a
+ * loop of searches, GIFs and stickers (scripts/feature-clip.sh, and
+ * scripts/feature-clip.txt for which). The page's own colours stay what they
+ * were; the colour in this section is the keyboard's.
+ *
+ * All of them are on the page at once and complete as they stand: nobody has to
+ * wait for a turn. While a drawn scene is on screen it plays one short moment,
+ * rests for a few seconds, and plays again with something else. The rests are
+ * long and no two scenes keep the same time, so the page is never busy. Off
+ * screen, and in a hidden tab, nothing runs. With motion turned down, or
+ * without a script, each scene is simply its first frame, and the recording
+ * is its first frame too.
+ *
+ * What the drawn scenes show is not written here. It comes from
+ * src/data/feature-words.json, which scripts/feature-words.mjs builds from the
+ * engine, its autocorrect and its emoji map. The first frame of each is
+ * rendered below; the rest is fetched once the page is up.
+ *
+ * NEVER SPLIT THE BANGLA INTO PER-CHARACTER SPANS (see HeroType.astro). Every
+ * string here is set whole.
+ */
+import { Picture } from 'astro:assets';
+import ThemeFan from './ThemeFan.astro';
+import words from '../data/feature-words.json';
+import gifsStill from '../assets/keyboards/gifs-still.png';
+import { WAVE, WAVE_LAYERS, wavePath } from '../lib/voice-wave';
+import type { Feature, HomeContent } from '../copy/types';
+
+interface Props {
+  lead: HomeContent['lead'];
+  features: Feature[];
+}
+
+const { lead, features } = Astro.props;
+
+/* The letters as they lie on the keyboard, without the keyboard. */
+const LETTERS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+
+/* The first frame of each scene. */
+const first = {
+  said: 'চা খাবি বিকেলে?',
+  spell: words.spell[0],
+  emoji: words.emoji.find((e) => e.emoji.length === 3) ?? words.emoji[0],
+  swipe: words.swipe.find((s) => s.keys === 'lekha') ?? words.swipe[0],
+};
+
+/* The first scene at rest, so it is complete before any script runs. */
+const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
+---
+
+<section class="features" id="features" data-features>
+  <h2 class="visually-hidden">{lead.heading}</h2>
+
+  <div class="shell stages">
+    {
+      features.filter((feature) => feature.shot !== 'photo').map((feature) => (
+        <article class:list={['stage', `stage--${feature.shot}`]} id={feature.id} data-scene={feature.shot}>
+          <h3 class="stage__title">{feature.heading}</h3>
+
+          <div class="scene" aria-hidden="true">
+            {/* ---- voice: the microphone, the sound, and what it wrote ---- */}
+            {feature.shot === 'voice' && (
+              <>
+                <p class="line"><span><span lang="bn" data-line>{first.said}</span><span class="line__caret" /></span></p>
+                <div class="voice">
+                  <span class="mic">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                      <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+                      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <svg class="wave" viewBox={`0 0 ${WAVE.w} ${WAVE.h}`} preserveAspectRatio="none">
+                    {stillWave.map((d) => <path d={d} data-wave />)}
+                  </svg>
+                </div>
+              </>
+            )}
+
+            {/* ---- GIFs and stickers: the keyboard's own panel, recorded ---- */}
+            {feature.shot === 'gifs' && (
+              <div class="panel">
+                <Picture
+                  src={gifsStill}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  widths={[480, 720, 960]}
+                  sizes="(min-width: 68rem) 26rem, (min-width: 44rem) 42vw, 86vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <video
+                  class="panel__clip"
+                  src="/media/gifs.mp4"
+                  width="720"
+                  height="694"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  disablepictureinpicture
+                  data-clip
+                />
+              </div>
+            )}
+
+            {/* ---- swipe: a finger's trail through loose letters ---- */}
+            {feature.shot === 'swipe' && (
+              <div class="typed" data-first={JSON.stringify(first.swipe)}>
+                <p class="line"><span lang="bn" data-line>{first.swipe.word}</span><span class="line__caret" /></p>
+                <div class="letters" data-letters>
+                  <svg class="trail" data-trail>
+                    <path class="trail__still" data-trail-path />
+                  </svg>
+                  {LETTERS.map((row) => (
+                    <div class="letters__row">
+                      {[...row].map((letter) => (
+                        <span data-key={letter} data-lit={first.swipe.keys.includes(letter) ? '' : undefined}>
+                          {letter}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ---- spelling: the word as typed, and the better one taken ---- */}
+            {feature.shot === 'spell' && (
+              <div class="typed" data-first={JSON.stringify(first.spell)}>
+                <p class="keys" data-keys>{first.spell.keys}</p>
+                <p class="line"><span lang="bn" data-line>{first.spell.word}</span><span class="line__caret" /></p>
+                <div class="cand" lang="bn" data-cand data-open>
+                  <span class="cand__item" data-slot-a>{first.spell.typed}</span>
+                  <span class="cand__item" data-slot-b data-taken>{first.spell.word}</span>
+                  <span class="cand__item" data-slot-c>{first.spell.other}</span>
+                </div>
+              </div>
+            )}
+
+            {/* ---- emoji: a word, and what the window has for it ---- */}
+            {feature.shot === 'emoji' && (
+              <div class="typed" data-first={JSON.stringify(first.emoji)}>
+                <p class="keys" data-keys>{first.emoji.keys}</p>
+                <p class="line">
+                  <span lang="bn" data-line>{`${first.emoji.word} ${first.emoji.emoji[0]}`}</span><span class="line__caret" />
+                </p>
+                <div class="cand" lang="bn" data-cand data-open>
+                  <span class="cand__item" data-slot-a>{first.emoji.word}</span>
+                  <span class="cand__item" data-slot-b>{first.emoji.other}</span>
+                  {[0, 1, 2].map((i) => (
+                    <span class="cand__item cand__item--emoji" data-emoji data-taken={i === 0 ? '' : undefined}>
+                      {first.emoji.emoji[i] ?? ''}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  {/* ---- themes: the keyboard, fanned out in them, across the whole page ---- */}
+  {features.filter((feature) => feature.shot === 'photo').map((feature) => <ThemeFan id={feature.id} heading={feature.heading} />)}
+</section>
+
+<style>
+  .features {
+    --dim: #7da2ab;
+    /* The plane a stage is: one step out of the ground, and flat. */
+    --stage: #0b2933;
+    --gap: clamp(0.875rem, 0.6rem + 1vw, 1.25rem);
+    --pad: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+
+    /* The fan of themes runs off the screen's edges, by design. */
+    overflow-x: clip;
+
+    /* The hero above ends under its keyboard, on the same ground. The gap is
+       kept short enough that on a tall window the first stage is already in
+       view, so the page plainly carries on. */
+    padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  }
+
+  /*
+    The stages, laid as a bento. One column on a phone. Two from a tablet:
+    voice across, the panel beside the swipe, then the two candidate windows
+    across. Twelve on a desktop: voice wide beside the panel, then the swipe
+    tall beside the two windows, so no two neighbours are the same shape.
+  */
+  .stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  @media (min-width: 44rem) {
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stage--voice,
+    .stage--spell,
+    .stage--emoji {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 68rem) {
+    .stages {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .stage--voice {
+      grid-area: 1 / 1 / auto / 8;
+    }
+    .stage--gifs {
+      grid-area: 1 / 8 / auto / 13;
+    }
+    .stage--swipe {
+      grid-area: 2 / 1 / span 2 / 6;
+    }
+    .stage--spell {
+      grid-area: 2 / 6 / auto / 13;
+    }
+    .stage--emoji {
+      grid-area: 3 / 6 / auto / 13;
+    }
+  }
+
+  .stage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+    min-width: 0;
+    padding: var(--pad);
+    border-radius: var(--radius-hero);
+    background: var(--stage);
+    overflow: clip;
+  }
+
+  /*
+    The type, which is two voices and no more.
+
+    The page speaks in the heading, in ink. The keyboard speaks in the scene
+    under it: Bangla in one face (Anek, the face of the hero's keyboard), and
+    tinted, so a sample is never mistaken for a second title, though it is
+    the larger of the two. The sample is what the stage is for.
+  */
+  .stage__title {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  :global(html[lang='bn']) :is(.stage__title, .themes__title) {
+    letter-spacing: 0;
+    line-height: 1.34;
+  }
+
+  /* Everything in a scene is sized from the scene's own width. */
+  .scene {
+    --sample: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+    --small: var(--text-lg);
+
+    container-type: inline-size;
+    display: grid;
+    /* One column and no wider than the stage: the wave is a picture with a
+       shape of its own, and an automatic column grows to fit it. */
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.4rem);
+    min-width: 0;
+  }
+
+  /* The sample: what was said, written or found. */
+  .line {
+    min-height: 1.4em;
+    font-family: var(--font-bangla);
+    font-size: var(--sample);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--color-brand-ink);
+    white-space: nowrap;
+  }
+  .line [lang='bn'] {
+    font-family: inherit;
+  }
+  /* Marked text, as in the hero: underlined until it is committed. */
+  .line [data-marked] {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-brand) 75%, transparent);
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.3em;
+    text-decoration-skip-ink: none;
+  }
+  /* The caret is there while something is being written, and gone once it
+     has been. */
+  .stage:not([data-state='start'], [data-state='play']) .line__caret {
+    visibility: hidden;
+  }
+  .line__caret {
+    display: inline-block;
+    width: 0.055em;
+    height: 1.05em;
+    margin-inline-start: 0.06em;
+    vertical-align: -0.16em;
+    background: var(--color-brand);
+    animation: line-caret 1.06s steps(1) infinite;
+  }
+  @keyframes line-caret {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* --- voice ------------------------------------------------------------- */
+
+  /*
+    The widest stage and the largest sample: a sentence takes the room it is
+    given, on two lines when it needs them. The room for two is always kept
+    and the sentence stands on its floor, so a short one is still next to the
+    sound it came from and nothing moves when a long one follows.
+  */
+  .stage--voice .line {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.6em;
+    font-size: clamp(2.25rem, 8.6cqw, 3.75rem);
+    line-height: 1.3;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .voice {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 3cqw, 1.5rem);
+    /* The sound runs out to the stage's edge. */
+    margin-inline-end: calc(var(--pad) * -1);
+  }
+  /* The microphone the sound comes out of. */
+  .mic {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 10cqw, 4rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+  .mic svg {
+    width: 46%;
+    height: auto;
+  }
+  /* It is listening for as long as somebody is speaking, and not after. */
+  .mic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-brand);
+    opacity: 0;
+  }
+  .stage[data-state='play'] .mic::after {
+    animation: mic-ring 1.7s var(--ease-out) infinite;
+  }
+  @keyframes mic-ring {
+    from {
+      opacity: 0.7;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1.55;
+    }
+  }
+  .wave {
+    flex: 1;
+    min-width: 0;
+    height: clamp(6rem, 30cqw, 11rem);
+    overflow: visible;
+  }
+  /*
+    The colours of the light on the app's own voice screen, which are not the
+    site's: five of the seven its shader mixes (VoiceSiriLens.metal in
+    obadh-ios), laid over one another so that where they cross they add up
+    towards white, as they do there.
+  */
+  .wave path {
+    mix-blend-mode: screen;
+  }
+  .wave path:nth-child(1) {
+    fill: rgb(10 132 255 / 0.9);
+  }
+  .wave path:nth-child(2) {
+    fill: rgb(255 46 140 / 0.85);
+  }
+  .wave path:nth-child(3) {
+    fill: rgb(51 214 74 / 0.8);
+  }
+  .wave path:nth-child(4) {
+    fill: rgb(255 158 10 / 0.85);
+  }
+  .wave path:nth-child(5) {
+    fill: rgb(191 84 247 / 0.85);
+  }
+
+  /* --- GIFs and stickers --------------------------------------------------- */
+
+  /*
+    The keyboard's GIF panel as an object on the stage: its first frame as a
+    picture, cut to the outline iOS draws a keyboard in, and the recording
+    laid over it through the same outline once it is playing.
+  */
+  .stage--gifs .scene {
+    justify-items: center;
+  }
+  .panel {
+    position: relative;
+    width: 100%;
+    max-width: 27rem;
+    aspect-ratio: 1320 / 1274;
+    filter: drop-shadow(0 22px 30px rgb(0 0 0 / 0.5));
+  }
+  .panel :global(img),
+  .panel__clip {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .panel__clip {
+    position: absolute;
+    inset: 0;
+    object-fit: fill;
+    -webkit-mask: url('/media/gifs-outline.png') center / 100% 100% no-repeat;
+    mask: url('/media/gifs-outline.png') center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: opacity 240ms linear;
+  }
+  .panel__clip[data-playing] {
+    opacity: 1;
+  }
+
+  /* --- the candidate window ----------------------------------------------- */
+
+  .typed {
+    display: contents;
+  }
+  /*
+    The keys pressed, over the word they made. This is the half of the feature
+    the Bangla alone cannot show: the spelling was a guess in Latin letters.
+    Set as the swipe stage sets its letters, so the two read as one keyboard.
+  */
+  .keys {
+    min-height: 1.5em;
+    font-family: var(--font-sans);
+    font-size: clamp(1.1875rem, 6.2cqw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--color-ink) 66%, var(--stage));
+    white-space: nowrap;
+    /* It belongs to the word under it, more than the bar belongs to either. */
+    margin-block-end: calc(clamp(0.9rem, 0.7rem + 0.8vw, 1.4rem) * -0.6);
+    transition: opacity 300ms linear;
+  }
+  .stage[data-state='out'] .keys {
+    opacity: 0;
+  }
+  .stage[data-state='start'] .keys {
+    transition: none;
+  }
+  /*
+    The window that hangs under the word being written, as it does on the Mac
+    and in the playground: as wide as what it offers, the pick filled in.
+  */
+  .cand {
+    justify-self: start;
+    display: flex;
+    gap: 3px;
+    max-width: 100%;
+    min-height: 3.25rem;
+    padding: 5px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    border-radius: 0.95rem;
+    background: color-mix(in srgb, var(--color-ink) 7%, var(--stage));
+    box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.8);
+    font-family: var(--font-bangla);
+    /* Never wider than the scene: five offers have to fit a phone's stage. */
+    font-size: min(var(--small), 5.9cqw);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition:
+      opacity 180ms var(--ease-out),
+      translate 260ms var(--ease-soft);
+  }
+  .cand:not([data-open]) {
+    opacity: 0;
+    translate: 0 -0.3rem;
+  }
+  .cand__item {
+    display: grid;
+    place-items: center;
+    padding-inline: 0.8em;
+    border-radius: 0.62rem;
+    color: var(--color-ink);
+    transition:
+      background-color 140ms linear,
+      color 140ms linear;
+  }
+  .cand__item:empty {
+    display: none;
+  }
+  .cand__item--emoji {
+    padding-inline: 0.45em;
+    font-family: var(--font-sans);
+    font-size: 1.3em;
+  }
+  .cand__item[data-taken] {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  /* Where these two stages are wide and short, the heading stands beside the
+     scene instead of over it. */
+  @media (min-width: 44rem) {
+    :is(.stage--spell, .stage--emoji) {
+      grid-template: auto / minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      min-height: 13.5rem;
+    }
+    :is(.stage--spell, .stage--emoji) .stage__title {
+      align-self: start;
+    }
+    :is(.stage--spell, .stage--emoji) .scene {
+      align-content: center;
+    }
+  }
+
+  /* --- swipe ------------------------------------------------------------- */
+
+  .letters {
+    position: relative;
+    display: grid;
+    gap: clamp(0.2rem, 1.6cqw, 0.6rem);
+  }
+  .letters__row {
+    position: relative;
+    display: flex;
+  }
+  .letters__row:nth-child(2) {
+    padding-inline: 5%;
+  }
+  .letters__row:nth-child(3) {
+    padding-inline: 15%;
+  }
+  .letters__row span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: clamp(2.4rem, 14.5cqw, 4rem);
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 5.4cqw, 1.5rem);
+    line-height: 1;
+    color: color-mix(in srgb, var(--dim) 74%, transparent);
+    transition:
+      color 260ms var(--ease-out),
+      scale 420ms var(--ease-soft);
+  }
+  .letters__row span[data-lit] {
+    color: var(--color-ink);
+    scale: 1.25;
+  }
+  /*
+    The swipe, as the keyboard draws it (SwipeTrailView in the iOS app): only
+    where the finger has just been, widest and brightest at the finger and
+    thinning and fading behind it. The script lays it down in short lengths,
+    each in a flat colour part-way to the stage's own, so where the trail
+    crosses itself nothing doubles up as translucent strokes would.
+  */
+  .trail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* With motion turned down there is no finger: the whole way is simply
+     there, as a fine line. */
+  .trail__still {
+    display: none;
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-brand) 62%, var(--stage));
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trail[data-still] .trail__still {
+    display: inline;
+  }
+
+  /*
+    Between one moment and the next, what was written goes out quietly rather
+    than being wiped.
+  */
+  .line [data-line] {
+    transition: opacity 300ms linear;
+  }
+  .stage[data-state='out'] .line [data-line],
+  .stage[data-state='out'] .cand {
+    opacity: 0;
+  }
+  .stage[data-state='start'] .line [data-line] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line__caret {
+      animation: none;
+      opacity: 0;
+    }
+    .mic::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { WAVE_LAYERS, wavePath } from '../lib/voice-wave';
+
+  type Shot = 'voice' | 'spell' | 'emoji' | 'swipe';
+  type Wait = (ms: number) => Promise<void>;
+  type Words = typeof import('../data/feature-words.json');
+
+  /*
+    Each scene is rendered in a finished frame, which is the whole of it for
+    anyone without a script or with motion turned down. With motion, a scene
+    is wound back to its beginning before it can be seen and plays when it is
+    scrolled to. Then, for as long as it stays on screen, it rests, lets what
+    it wrote go, and plays again with the next thing from the library.
+
+    Every Bangla string comes from the library, where each is the engine's own
+    output for its keys.
+  */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pace = (i: number) => 150 + ((i * 53) % 70);
+
+  /** Deals from `items` in a shuffled order, and never the same one twice running. */
+  function dealer<T>(items: T[], last?: T): () => T {
+    let hand: T[] = [];
+    return () => {
+      if (!hand.length) {
+        hand = [...items];
+        for (let i = hand.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [hand[i], hand[j]] = [hand[j], hand[i]];
+        }
+        if (hand.length > 1 && hand[hand.length - 1] === last) hand.unshift(hand.pop()!);
+      }
+      last = hand.pop()!;
+      return last;
+    };
+  }
+
+  interface Scene {
+    /** How long it rests between one moment and the next. */
+    rest: number;
+    /** Whether what it shows is let go before the next moment. */
+    clears: boolean;
+    /** The library has arrived. */
+    stock: (words: Words) => void;
+    /** Takes up the next thing to show. */
+    next: () => void | Promise<void>;
+    /** Back to the beginning, with nothing moving. */
+    wind: () => void;
+    /** From the beginning to the finished frame. */
+    play: (wait: Wait) => Promise<void>;
+  }
+
+  function build(root: HTMLElement, shot: Shot): Scene | undefined {
+    const line = root.querySelector<HTMLElement>('[data-line]');
+    const write = (text: string, marked = false) => {
+      if (!line) return;
+      line.textContent = text;
+      line.toggleAttribute('data-marked', marked && text.length > 0);
+    };
+    const keys = root.querySelector<HTMLElement>('[data-keys]');
+    /** The Latin letters pressed so far. */
+    const press = (text: string) => {
+      if (keys) keys.textContent = text;
+    };
+    const opening = <T,>() => JSON.parse(root.querySelector<HTMLElement>('[data-first]')!.dataset.first!) as T;
+
+    const cand = root.querySelector<HTMLElement>('[data-cand]');
+    const slotA = root.querySelector<HTMLElement>('[data-slot-a]');
+    const slotB = root.querySelector<HTMLElement>('[data-slot-b]');
+    const slotC = root.querySelector<HTMLElement>('[data-slot-c]');
+    const emoji = [...root.querySelectorAll<HTMLElement>('[data-emoji]')];
+    /** Fills the candidate window; with nothing to offer it is not there. */
+    const offer = (a = '', b = '', c = '', icons: string[] = []) => {
+      if (slotA) slotA.textContent = a;
+      if (slotB) slotB.textContent = b;
+      if (slotC) slotC.textContent = c;
+      for (const [i, el] of emoji.entries()) el.textContent = icons[i] ?? '';
+      cand?.toggleAttribute('data-open', a.length > 0);
+    };
+    const take = (el?: HTMLElement | null) => {
+      for (const item of root.querySelectorAll('[data-taken]')) item.removeAttribute('data-taken');
+      el?.setAttribute('data-taken', '');
+    };
+    /** Key by key, the window following along with the word so far. */
+    const type = async (wait: Wait, steps: string[], pressed = '') => {
+      for (const [i, step] of steps.entries()) {
+        press(pressed.slice(0, i + 1));
+        write(step, true);
+        offer(step);
+        take(slotA);
+        await wait(pace(i));
+      }
+    };
+
+    switch (shot) {
+      case 'voice': {
+        const waves = [...root.querySelectorAll<SVGPathElement>('[data-wave]')];
+        let said = line?.textContent ?? '';
+        let deal: (() => string) | undefined;
+        let level = 0.55;
+        let levelTo = 0.55;
+        let frame: number | undefined;
+        const draw = (now: number) => {
+          level += (levelTo - level) * 0.07;
+          for (const [i, path] of waves.entries()) path.setAttribute('d', wavePath(WAVE_LAYERS[i], now / 1000, level));
+          frame = requestAnimationFrame(draw);
+        };
+        const stop = () => {
+          if (frame !== undefined) cancelAnimationFrame(frame);
+          frame = undefined;
+        };
+        return {
+          rest: 4200,
+          clears: true,
+          stock(words) {
+            deal = dealer(words.voice);
+          },
+          next() {
+            if (deal) said = deal();
+          },
+          wind() {
+            stop();
+            write('');
+            level = levelTo = 0.08;
+            for (const [i, path] of waves.entries()) path.setAttribute('d', wavePath(WAVE_LAYERS[i], 0.6, level));
+          },
+          async play(wait) {
+            try {
+              frame = requestAnimationFrame(draw);
+              levelTo = 1;
+              // It is written as it is heard: a word at a time.
+              const heard = said.split(' ');
+              for (const [i] of heard.entries()) {
+                await wait(i === 0 ? 520 : 380);
+                write(heard.slice(0, i + 1).join(' '));
+              }
+              await wait(450);
+              // Nobody is speaking now, so the sound dies down, nearly to a line.
+              levelTo = 0.16;
+              await wait(1100);
+            } finally {
+              stop();
+            }
+          },
+        };
+      }
+
+      case 'spell': {
+        type Slip = Words['spell'][number];
+        let item = opening<Slip>();
+        let deal: (() => Slip) | undefined;
+        return {
+          rest: 3600,
+          clears: true,
+          stock(words) {
+            deal = dealer(words.spell);
+          },
+          next() {
+            if (deal) item = deal();
+          },
+          wind() {
+            take();
+            press('');
+            write('');
+            offer();
+          },
+          async play(wait) {
+            await wait(250);
+            await type(wait, item.steps, item.keys);
+            offer(item.typed, item.word, item.other);
+            await wait(950);
+            take(slotB);
+            await wait(320);
+            write(item.word);
+          },
+        };
+      }
+
+      case 'emoji': {
+        type Entry = Words['emoji'][number];
+        let item = opening<Entry>();
+        let deal: (() => Entry) | undefined;
+        return {
+          rest: 4400,
+          clears: true,
+          stock(words) {
+            deal = dealer(words.emoji);
+          },
+          next() {
+            if (deal) item = deal();
+          },
+          wind() {
+            take();
+            press('');
+            write('');
+            offer();
+          },
+          async play(wait) {
+            await wait(250);
+            await type(wait, item.steps, item.keys);
+            offer(item.word, item.other, '', item.emoji);
+            await wait(950);
+            take(emoji[0]);
+            await wait(320);
+            write(`${item.word} ${item.emoji[0]}`);
+          },
+        };
+      }
+
+      case 'swipe': {
+        type Swipe = Words['swipe'][number];
+        const letters = root.querySelector<HTMLElement>('[data-letters]');
+        const trail = root.querySelector<SVGSVGElement>('[data-trail]');
+        const path = root.querySelector<SVGPathElement>('[data-trail-path]');
+        if (!letters || !trail || !path) return undefined;
+        const keys = new Map<string, HTMLElement>();
+        for (const el of letters.querySelectorAll<HTMLElement>('[data-key]')) keys.set(el.dataset.key!, el);
+        let item = opening<Swipe>();
+        let deal: (() => Swipe) | undefined;
+        /* How long a point of the trail lasts, and the lengths it is drawn in. */
+        const LIFE = 640;
+        const BITS = 40;
+        const SVG = 'http://www.w3.org/2000/svg';
+        const bits: SVGPathElement[] = [];
+        // Oldest first, so that newer lengths lie over older ones.
+        for (let i = BITS - 1; i >= 0; i--) {
+          const age = i / (BITS - 1);
+          const bit = document.createElementNS(SVG, 'path');
+          bit.setAttribute('fill', 'none');
+          bit.setAttribute('stroke-linecap', 'round');
+          bit.style.stroke = `color-mix(in srgb, var(--color-brand) ${Math.round(100 * (1 - age) ** 0.95)}%, var(--stage))`;
+          bit.dataset.age = String(age);
+          trail.append(bit);
+          bits[i] = bit;
+        }
+        let way: { x: number; y: number; at: number }[] = [];
+        let frame = 0;
+
+        /**
+         * Lays the finger's way through the word's letters, in the letter
+         * area's own pixels, and returns how far along it each letter is
+         * (0 to 1). A finger does not corner: the way is a curve through the
+         * letters, not straight lines between them.
+         */
+        const trace = () => {
+          const box = letters.getBoundingClientRect();
+          const points = [...item.keys].map((letter) => {
+            const key = keys.get(letter)!.getBoundingClientRect();
+            return [key.left + key.width / 2 - box.left, key.top + key.height / 2 - box.top];
+          });
+          trail.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+          // The finger's width on this keyboard: about a third of a key.
+          const width = Math.min(11, Math.max(6, box.width * 0.027));
+          for (const bit of bits) bit.setAttribute('stroke-width', String(width * (1 - 0.72 * Number(bit.dataset.age))));
+
+          const TURN = 0.17;
+          const STEPS = 24;
+          way = [{ x: points[0][0], y: points[0][1], at: 0 }];
+          const reach = [0];
+          let d = `M${points[0][0]} ${points[0][1]}`;
+          for (let i = 0; i < points.length - 1; i++) {
+            const [ax, ay] = points[i];
+            const [bx, by] = points[i + 1];
+            const [px, py] = points[Math.max(i - 1, 0)];
+            const [nx, ny] = points[Math.min(i + 2, points.length - 1)];
+            const c1 = [ax + (bx - px) * TURN, ay + (by - py) * TURN];
+            const c2 = [bx - (nx - ax) * TURN, by - (ny - ay) * TURN];
+            d += `C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${bx} ${by}`;
+            for (let step = 1; step <= STEPS; step++) {
+              const t = step / STEPS;
+              const u = 1 - t;
+              const x = u * u * u * ax + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * bx;
+              const y = u * u * u * ay + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * by;
+              const last = way[way.length - 1];
+              way.push({ x, y, at: last.at + Math.hypot(x - last.x, y - last.y) });
+            }
+            reach.push(way[way.length - 1].at);
+          }
+          path.setAttribute('d', d);
+          const length = way[way.length - 1].at || 1;
+          return reach.map((r) => r / length);
+        };
+
+        /** The point a given distance along the way. */
+        const along = (at: number) => {
+          let low = 0;
+          let high = way.length - 1;
+          while (high - low > 1) {
+            const mid = (low + high) >> 1;
+            if (way[mid].at <= at) low = mid;
+            else high = mid;
+          }
+          const [a, b] = [way[low], way[high]];
+          const t = b.at > a.at ? Math.min(1, Math.max(0, (at - a.at) / (b.at - a.at))) : 0;
+          return `${(a.x + (b.x - a.x) * t).toFixed(1)} ${(a.y + (b.y - a.y) * t).toFixed(1)}`;
+        };
+
+        const lift = () => {
+          window.cancelAnimationFrame(frame);
+          for (const bit of bits) bit.removeAttribute('d');
+        };
+
+        /** The finger crosses the way in `took` ms; the trail lives LIFE behind it. */
+        const swipe = (took: number) => {
+          lift();
+          const length = way[way.length - 1].at;
+          const began = performance.now();
+          const draw = (now: number) => {
+            const head = Math.min(1, (now - began) / took) * length;
+            const tail = Math.min(1, Math.max(0, (now - began - LIFE) / took)) * length;
+            if (tail >= length) return lift();
+            const each = (head - tail) / BITS;
+            for (const [i, bit] of bits.entries()) {
+              // A length a little longer than its share, so no gap shows on a curve.
+              bit.setAttribute('d', `M${along(head - each * i)}L${along(head - each * (i + 1))}`);
+            }
+            frame = window.requestAnimationFrame(draw);
+          };
+          frame = window.requestAnimationFrame(draw);
+        };
+
+        // The way needs the letters' positions, so even the still frame is
+        // laid out here, and again whenever the positions change.
+        trace();
+        new ResizeObserver(() => trace()).observe(letters);
+        trail.toggleAttribute('data-still', reduced.matches);
+
+        return {
+          rest: 3800,
+          clears: true,
+          stock(words) {
+            deal = dealer(words.swipe);
+          },
+          next() {
+            if (deal) item = deal();
+          },
+          wind() {
+            lift();
+            for (const el of keys.values()) el.removeAttribute('data-lit');
+            write('');
+          },
+          async play(wait) {
+            await wait(250);
+            const reach = trace();
+            // The finger's pace: a little for setting off, and so much a letter.
+            const took = 500 + item.keys.length * 230;
+            swipe(took);
+            // Each letter lights as the finger reaches it.
+            for (const [i, letter] of [...item.keys].entries()) {
+              await wait(i === 0 ? 0 : (reach[i] - reach[i - 1]) * took);
+              keys.get(letter)?.setAttribute('data-lit', '');
+            }
+            await wait(160);
+            write(item.word);
+            await wait(LIFE);
+          },
+        };
+      }
+    }
+  }
+
+  const scenes: Scene[] = [];
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+    const scene = root.dataset.scene === 'gifs' ? undefined : build(root, root.dataset.scene as Shot);
+    if (!scene || reduced.matches) continue;
+    scenes.push(scene);
+
+    const wait: Wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    let seen = false;
+    let running = false;
+    let played = false;
+
+    /* One moment after another, for as long as there is someone to see them. */
+    async function run() {
+      if (running) return;
+      running = true;
+      while (seen && !document.hidden) {
+        if (played) {
+          if (scene!.clears) {
+            root.dataset.state = 'out';
+            await wait(340);
+          }
+          await scene!.next();
+        }
+        if (scene!.clears) {
+          scene!.wind();
+          root.dataset.state = 'start';
+          // One frame at the beginning, so what follows is a change from it.
+          await wait(40);
+        }
+        root.dataset.state = 'play';
+        await scene!.play(wait);
+        root.dataset.state = 'rest';
+        played = true;
+        await wait(scene!.rest);
+      }
+      running = false;
+    }
+
+    // Wound back while it is still below the screen, played on arrival.
+    if (scene.clears) {
+      scene.wind();
+      root.dataset.state = 'start';
+    }
+    new IntersectionObserver(
+      (entries) => {
+        seen = entries.some((entry) => entry.isIntersecting);
+        if (seen) void run();
+      },
+      { threshold: 0.5 },
+    ).observe(root.querySelector('.scene') ?? root);
+    document.addEventListener('visibilitychange', () => void run());
+  }
+
+  /*
+    The recording of the GIF panel plays while it is on screen and is not
+    fetched before it is near. It covers its still only once it is moving, so
+    there is never an empty frame; with motion turned down it never starts.
+  */
+  for (const clip of document.querySelectorAll<HTMLVideoElement>('[data-clip]')) {
+    if (reduced.matches) continue;
+    clip.addEventListener('playing', () => clip.setAttribute('data-playing', ''), { once: true });
+    new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) void clip.play().catch(() => {});
+        else clip.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(clip);
+  }
+
+  // The library is not needed for the first moment of anything, so it is
+  // fetched after the page is up.
+  if (scenes.length) {
+    const fetchWords = () =>
+      void import('../data/feature-words.json').then((words) => {
+        for (const scene of scenes) scene.stock(words.default);
+      });
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fetchWords, { timeout: 2500 });
+    else globalThis.setTimeout(fetchWords, 1200);
+  }
+</script>

@@ -1,0 +1,26 @@
+The searches in public/media/gifs.mp4, in the order they play, and where each
+stretch was cut from its recording (scripts/feature-clip.sh). Every recording
+is the iOS keyboard on the iPhone 17 Pro Max simulator, dark appearance,
+searching KLIPY live on 2026-12-11. <dir> is wherever the recordings are kept.
+
+  search                  keys typed            shows              stretch
+  মেয়েটা রেগে গেল কেন     meyeTa rege gel ken   GIFs               m1.mov@85.9+2.1
+  ঢেলে দেই                 Dhele dei             GIFs               m2.mov@75.2+2.1
+  ভালোবাসা                 bhalObasa             stickers           q2.mov@82.2+2.0
+  বলেন কি                  bolen ki              GIFs               m3.mov@76.0+2.1
+  চাচা                     caca                  GIFs               m4.mov@69.0+2.1
+  চা                       ca                    stickers           q4.mov@73.2+2.0
+  winter is coming        (English search)      GIFs, the tap on   m5.mov@89.3+4.3
+                                                Stickers, stickers
+  বৃষ্টি                    brriShTi              GIFs               q8.mov@76.9+2.1
+  আমি কি পাগল              ami ki pagol          GIFs               m7.mov@79.7+2.1
+  জন্মদিন                   jonmodin              stickers           q3.mov@79.5+2.0
+  শিহরিত                   shihorito             GIFs               m8.mov@74.9+2.1
+
+The English search was recorded with SHOT_LANG_DX=300, which keeps the test
+from switching the search field to Bangla. All of them with SHOT_MEDIA_WAIT=5.
+
+  scripts/feature-clip.sh <dir>/m1.mov@85.9+2.1 <dir>/m2.mov@75.2+2.1 \
+    <dir>/q2.mov@82.2+2.0 <dir>/m3.mov@76.0+2.1 <dir>/m4.mov@69.0+2.1 \
+    <dir>/q4.mov@73.2+2.0 <dir>/m5.mov@89.3+4.3 <dir>/q8.mov@76.9+2.1 \
+    <dir>/m7.mov@79.7+2.1 <dir>/q3.mov@79.5+2.0 <dir>/m8.mov@74.9+2.1

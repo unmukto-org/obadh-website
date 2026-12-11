@@ -64,6 +64,19 @@ export interface BentoTile {
   body: string;
 }
 
+/** Which of the home page's stages a feature is shown on (FeatureStage.astro). */
+export type FeatureShot = 'voice' | 'spell' | 'emoji' | 'photo' | 'gifs' | 'swipe';
+
+export interface Feature {
+  id: string;
+  shot: FeatureShot;
+  heading: string;
+  /** Only when it says something the picture cannot. */
+  body?: string;
+  /** What the picture shows, read in its place. */
+  alt: string;
+}
+
 export interface HomeContent {
   meta: Meta;
   hero: {
@@ -76,48 +89,25 @@ export interface HomeContent {
     /** The script's name, on the badge and in the heading's accessible text. */
     badgeWord: string;
     headingAccent: string;
-    lede: string;
     /** One button, and it always goes to /download/, which routes by platform. */
     cta: string;
-    /** Read out in place of the transliteration animation. */
+    /** Read out in place of the typing animation. */
     animationLabel: string;
   };
-  values: Value[];
-  /** The visual block: four tiles, and almost no prose. */
-  bento: {
-    label: string;
-    heading: string;
-    tiles: BentoTile[];
-    /** The drawn keyboard. Every Bangla string is verified in pairs.ts. */
-    phone: { line: string; typed: string; fixed: string; label: string };
-    /** The suggestion strip, showing an emoji offered for the word typed. */
-    emoji: { roman: string; bangla: string; symbol: string; label: string };
-  };
-  demo: {
-    label: string;
-    heading: string;
-    boxLabel: string;
-    noscript: string;
-  };
-  platforms: {
-    label: string;
-    heading: string;
-    rows: PlatformRow[];
-    link: string;
-  };
-  /** Where the scheme came from. The one place Avro is named on this page. */
+  /** The wide first frame: the keyboard among its themes. */
+  lead: { heading: string; alt: string };
+  features: Feature[];
+  /** Avro's line with one word written into it. */
   avro: {
-    label: string;
-    heading: string;
-    body: string[];
     link: string;
     /** Read out in place of the insertion mark, which has no reading order. */
     markLabel: string;
   };
-  open: {
+  get: {
     heading: string;
-    lede: string;
-    link: string;
+    ios: { name: string; line: string };
+    mac: { name: string; line: string; cta: string };
+    later: string;
   };
 }
 

@@ -1,0 +1,454 @@
+---
+/**
+ * The keyboard's themes: real keyboards, fanned out across the whole page, one
+ * fan for each platform and a switch between them underneath.
+ *
+ * Every picture is a capture of the keyboard itself. The iOS ones are cut from
+ * the App Store captures and from simulator captures of the same kind
+ * (scripts/feature-shots.py); the Android ones are screenshots of the keyboard
+ * on the emulator (scripts/feature-shots-android.py). None is drawn.
+ *
+ * The fan turns by itself, a place at a time, while it is on screen. It is
+ * also the visitor's to turn: dragged or swiped sideways, scrolled sideways on
+ * a trackpad, stepped with the arrow keys, or by picking a keyboard at the
+ * side. There is no scrollbar and nothing scrolls; the fan is a ring, and
+ * where each keyboard stands is worked out from how far the ring has turned
+ * (src/lib/theme-fan.ts). Vertical movement is left to the page.
+ *
+ * Without script the first fan stands as it is built and the switch, which
+ * could do nothing, is not shown.
+ */
+import { Picture } from 'astro:assets';
+import { placesFrom, standingStyle } from '../lib/theme-fan';
+
+interface Props {
+  id: string;
+  heading: string;
+}
+
+const { id, heading } = Astro.props;
+
+const ios = import.meta.glob<{ default: ImageMetadata }>('../assets/keyboards/*.png', { eager: true });
+const android = import.meta.glob<{ default: ImageMetadata }>('../assets/keyboards/android/*.png', { eager: true });
+
+/*
+  The order they come round in, the first in the middle. Ordered so that
+  neighbours differ: light beside dark, warm beside cold, a scene beside a
+  plain colour. The end of each list stands to the left of its beginning.
+*/
+const IOS = [
+  'theme-sunfall',
+  'theme-blue',
+  'theme-red',
+  'theme-tea',
+  'theme-boreal',
+  'theme-pink',
+  'photo',
+  'theme-dunes',
+  'theme-saffron-night',
+  'native-light',
+  'theme-magenta',
+  'theme-mangrove',
+  'theme-monsoon',
+  'theme-lookout',
+  'theme-reeds',
+  'theme-navy',
+  'theme-saffron',
+  'theme-purple',
+];
+const ANDROID = [
+  'dark_gradient_1',
+  'light_gradient_7',
+  'dark_gradient_22',
+  'light_gradient_1',
+  'teal',
+  'light_gradient_11',
+  'dark_gradient_28',
+  'light_gradient_14',
+  'black',
+  'light_gradient_9',
+  'dark_gradient_14',
+  'default',
+  'dark_gradient_17',
+  'light_gradient_24',
+  'dark_gradient_25',
+  'sand',
+  'dark_gradient_10',
+  'light_gradient_8',
+  'dark_gradient_21',
+];
+
+const pictures = (names: string[], from: Record<string, { default: ImageMetadata }>, folder: string) =>
+  names.flatMap((name) => {
+    const picture = from[`${folder}${name}.png`];
+    // A build without one of its pictures is a mistake; while a capture is
+    // still being made, the dev server simply goes without it.
+    if (!picture && !import.meta.env.DEV) throw new Error(`ThemeFan: no keyboard picture ${folder}${name}.png`);
+    return picture ? [picture.default] : [];
+  });
+
+const fans = [
+  { key: 'ios', label: 'iOS', keyboards: pictures(IOS, ios, '../assets/keyboards/') },
+  { key: 'android', label: 'Android', keyboards: pictures(ANDROID, android, '../assets/keyboards/android/') },
+];
+---
+
+<article class="themes" id={id} data-themes>
+  <h3 class="themes__title" id={`${id}-title`}>{heading}</h3>
+
+  <div class="fans">
+    {
+      fans.map((fan, f) => (
+        <div
+          class="deck"
+          data-deck={fan.key}
+          hidden={f > 0}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={`${heading}: ${fan.label}`}
+          tabindex="0"
+        >
+          {fan.keyboards.map((keyboard, i) => (
+            <span class="kb" data-kb style={standingStyle(placesFrom(i, 0, fan.keyboards.length))}>
+              <Picture
+                src={keyboard}
+                alt=""
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[360, 540, 760]}
+                sizes="(min-width: 44rem) min(30rem, 30vw), 66vw"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="pick" data-pick data-on={fans[0].key} hidden>
+    {
+      fans.map((fan, f) => (
+        <button class="pick__one" type="button" data-pick-one={fan.key} aria-pressed={f === 0 ? 'true' : 'false'}>
+          {fan.label}
+        </button>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  /*
+    Not a stage: the keyboards are the picture, and they need the whole width
+    of the page.
+  */
+  .themes {
+    display: grid;
+    justify-items: center;
+    gap: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+    padding-block-start: clamp(4rem, 2.5rem + 6vw, 8rem);
+  }
+  .themes__title {
+    padding-inline: 1.25rem;
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .fans {
+    width: 100%;
+  }
+  .deck {
+    /* The middle keyboard's width. An iOS keyboard is 1320 by 1040 and an
+       Android one 1080 by 842: near enough the same shape to share a height. */
+    --w: 66vw;
+    position: relative;
+    width: 100%;
+    height: calc(var(--w) * 0.788);
+    /* Sideways is the fan's; up and down stays the page's. */
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 200ms linear;
+  }
+  .deck[data-held] {
+    cursor: grabbing;
+  }
+  .deck[data-away] {
+    opacity: 0;
+  }
+  .deck:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 0.75rem;
+    border-radius: 1rem;
+  }
+  @media (min-width: 44rem) {
+    .deck {
+      --w: min(30rem, 30vw);
+    }
+  }
+  /* Where it stands (translate, scale, depth, dimming) is its inline style,
+     from src/lib/theme-fan.ts. */
+  .kb {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    width: var(--w);
+  }
+  .kb :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 26px rgb(0 0 0 / 0.5));
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  /*
+    The switch: two names on one plane, and a light slab that slides under the
+    one that is on. The slab is the control's only colour, the page's own ink.
+  */
+  .pick {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: #0b2933;
+  }
+  .pick[hidden] {
+    display: none;
+  }
+  .pick::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0.3rem;
+    width: calc(50% - 0.3rem);
+    border-radius: 999px;
+    background: var(--color-ink);
+    transition: translate 320ms var(--ease-soft);
+  }
+  .pick[data-on='android']::before {
+    translate: 100% 0;
+  }
+  .pick__one {
+    position: relative;
+    min-width: 6.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #7da2ab;
+    cursor: pointer;
+    transition: color 200ms linear;
+  }
+  .pick__one:hover {
+    color: var(--color-ink);
+  }
+  .pick__one[aria-pressed='true'] {
+    color: var(--color-ground);
+  }
+  .pick__one:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deck,
+    .pick::before {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { placesFrom, standingStyle, STEP } from '../lib/theme-fan';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* A place every so often, and not for a while after the visitor has turned it. */
+  const REST = 2600;
+  const LEFT_ALONE = 6000;
+  const soft = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const settle = (t: number) => 1 - (1 - t) ** 3;
+
+  interface Fan {
+    deck: HTMLElement;
+    keyboards: HTMLElement[];
+    /** How far the ring has turned, in places; whole numbers are at rest. */
+    turn: number;
+    frame: number;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-themes]')) {
+    const fans = new Map<string, Fan>();
+    for (const deck of root.querySelectorAll<HTMLElement>('[data-deck]')) {
+      fans.set(deck.dataset.deck!, { deck, keyboards: [...deck.querySelectorAll<HTMLElement>('[data-kb]')], turn: 0, frame: 0 });
+    }
+    let on = fans.get('ios') ?? [...fans.values()][0];
+    let touched = -LEFT_ALONE;
+    let seen = false;
+
+    const draw = (fan: Fan) => {
+      for (const [i, keyboard] of fan.keyboards.entries()) {
+        keyboard.style.cssText = standingStyle(placesFrom(i, fan.turn, fan.keyboards.length));
+      }
+    };
+
+    /** Turns the fan to `to`, over `ms`. */
+    const glide = (fan: Fan, to: number, ms: number, ease = soft) => {
+      window.cancelAnimationFrame(fan.frame);
+      const from = fan.turn;
+      if (reduced.matches || ms <= 0 || from === to) {
+        fan.turn = to;
+        return draw(fan);
+      }
+      const began = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - began) / ms);
+        fan.turn = from + (to - from) * ease(t);
+        draw(fan);
+        if (t < 1) fan.frame = window.requestAnimationFrame(step);
+      };
+      fan.frame = window.requestAnimationFrame(step);
+    };
+
+    /* ---- by itself ---- */
+    window.setInterval(() => {
+      if (!seen || document.hidden || reduced.matches) return;
+      if (on.deck.hasAttribute('data-held') || performance.now() - touched < LEFT_ALONE) return;
+      glide(on, Math.round(on.turn) + 1, 1100);
+    }, REST + 1100);
+    new IntersectionObserver((entries) => (seen = entries.some((entry) => entry.isIntersecting)), { threshold: 0.4 }).observe(
+      root.querySelector('.fans')!,
+    );
+
+    /* ---- by hand ---- */
+    for (const fan of fans.values()) {
+      const { deck } = fan;
+      /** A place, in pixels: how far the first neighbour stands from the middle. */
+      const place = () => (fan.keyboards.find((k) => k.offsetWidth)?.offsetWidth ?? 320) * STEP;
+
+      let down: { x: number; y: number; turn: number; id: number } | undefined;
+      let dragging = false;
+      let last = { x: 0, at: 0 };
+      let speed = 0; // places a millisecond
+
+      deck.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        down = { x: event.clientX, y: event.clientY, turn: fan.turn, id: event.pointerId };
+        dragging = false;
+        last = { x: event.clientX, at: event.timeStamp };
+        speed = 0;
+      });
+      deck.addEventListener('pointermove', (event) => {
+        if (!down || event.pointerId !== down.id) return;
+        const dx = event.clientX - down.x;
+        if (!dragging) {
+          // Sideways and meant: anything else is the page being scrolled.
+          if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - down.y)) return;
+          dragging = true;
+          // So the drag carries on outside the fan. Refused for a pointer that
+          // has already gone, which is no reason to stop.
+          try {
+            deck.setPointerCapture(down.id);
+          } catch {}
+          deck.setAttribute('data-held', '');
+          window.cancelAnimationFrame(fan.frame);
+        }
+        const elapsed = event.timeStamp - last.at;
+        if (elapsed > 0) speed = 0.7 * speed + 0.3 * (-(event.clientX - last.x) / place() / elapsed);
+        last = { x: event.clientX, at: event.timeStamp };
+        fan.turn = down.turn - dx / place();
+        draw(fan);
+      });
+      const release = (event: PointerEvent) => {
+        if (!down || event.pointerId !== down.id) return;
+        const start = down;
+        down = undefined;
+        deck.removeAttribute('data-held');
+        touched = performance.now();
+        if (dragging) {
+          dragging = false;
+          // It carries on a little the way it was going, then settles on a keyboard.
+          const carry = event.timeStamp - last.at < 80 ? Math.max(-2.4, Math.min(2.4, speed * 220)) : 0;
+          return glide(fan, Math.round(fan.turn + carry), 520, settle);
+        }
+        if (event.type !== 'pointerup') return;
+        // Not dragged: a keyboard at the side, picked, comes to the middle.
+        const box = deck.getBoundingClientRect();
+        const away = (start.x - (box.left + box.width / 2)) / place();
+        if (Math.abs(away) > 0.5) glide(fan, Math.round(fan.turn) + Math.sign(away) * Math.min(3, Math.round(Math.abs(away) * 0.9)), 620);
+      };
+      deck.addEventListener('pointerup', release);
+      deck.addEventListener('pointercancel', release);
+
+      // A trackpad's sideways scroll turns it. Up-and-down is never taken.
+      let wheeling = 0;
+      deck.addEventListener(
+        'wheel',
+        (event) => {
+          if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+          event.preventDefault();
+          window.cancelAnimationFrame(fan.frame);
+          fan.turn += event.deltaX / place();
+          draw(fan);
+          touched = performance.now();
+          window.clearTimeout(wheeling);
+          wheeling = window.setTimeout(() => glide(fan, Math.round(fan.turn), 360, settle), 110);
+        },
+        { passive: false },
+      );
+
+      deck.addEventListener('keydown', (event) => {
+        const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!by) return;
+        event.preventDefault();
+        touched = performance.now();
+        glide(fan, Math.round(fan.turn) + by, 420, settle);
+      });
+    }
+
+    /* ---- the switch ---- */
+    const pick = root.querySelector<HTMLElement>('[data-pick]');
+    const ones = [...root.querySelectorAll<HTMLButtonElement>('[data-pick-one]')];
+    const show = (key: string, at_once = false) => {
+      const next = fans.get(key);
+      if (!next || next === on) return;
+      const leaving = on;
+      on = next;
+      touched = performance.now() - LEFT_ALONE + 1800;
+      if (pick) pick.dataset.on = key;
+      for (const one of ones) one.setAttribute('aria-pressed', String(one.dataset.pickOne === key));
+      const swap = () => {
+        leaving.deck.hidden = true;
+        leaving.deck.removeAttribute('data-away');
+        next.deck.setAttribute('data-away', '');
+        next.deck.hidden = false;
+        draw(next);
+        // One frame hidden, so that it comes in and is not simply there.
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => next.deck.removeAttribute('data-away')));
+      };
+      if (at_once || reduced.matches) {
+        leaving.deck.hidden = true;
+        next.deck.hidden = false;
+        return draw(next);
+      }
+      leaving.deck.setAttribute('data-away', '');
+      window.setTimeout(swap, 200);
+    };
+    if (pick && fans.size > 1) {
+      pick.hidden = false;
+      for (const one of ones) one.addEventListener('click', () => show(one.dataset.pickOne!));
+      // Someone on an Android phone is shown their own keyboard first.
+      if (/Android/i.test(navigator.userAgent)) show('android', true);
+    }
+  }
+</script>

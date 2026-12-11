@@ -15,20 +15,17 @@ const f = t.footer;
 
 const pages = [
   { route: '/download/', label: t.nav.download },
+  { route: '/bangla-keyboard-for-iphone-ipad/', label: 'iPhone & iPad', enOnly: true },
+  { route: '/bangla-keyboard-for-mac/', label: 'Mac', enOnly: true },
   { route: '/guide/', label: t.nav.guide },
+  { route: '/faq/', label: t.nav.faq },
   { route: '/developers/', label: t.nav.developers },
   { route: '/about/', label: t.nav.about },
-  { route: '/faq/', label: t.nav.faq },
   { route: '/contribute/', label: t.nav.contribute },
   { route: '/privacy/', label: f.privacy },
-].filter((page) => (ROUTES as readonly string[]).includes(page.route));
-
-const source = [
-  { href: LINKS.github.engine, label: 'obadh_engine' },
-  { href: LINKS.github.ios, label: 'obadh-ios' },
-  { href: LINKS.github.macos, label: 'obadh-macos' },
-  { href: LINKS.playground, label: f.playground },
-];
+].filter((page) =>
+  page.enOnly ? locale === 'en' : (ROUTES as readonly string[]).includes(page.route),
+);
 
 const c = t.community;
 ---
@@ -44,7 +41,7 @@ const c = t.community;
 */}
 <footer class="site-footer mt-auto bg-raise">
   <div class="shell">
-    <div class="grid gap-10 py-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:gap-12">
+    <div class="grid gap-10 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12">
       <div class="grid content-start gap-5">
         <a class="flex w-fit items-center gap-2.5 no-underline" href={localizedPath('/', locale)}>
           <Mark size={30} decorative />
@@ -78,7 +75,7 @@ const c = t.community;
         {/* Fills down, then across, so each column reads in order: a
             row-first grid put Download, Developers, FAQ and Privacy in one
             column. Four rows fit the seven pages as four and three. */}
-        <ul class="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-6 gap-y-2.5">
+        <ul class="grid grid-flow-col grid-cols-3 grid-rows-3 gap-x-6 gap-y-2.5">
           {
             pages.map((page) => (
               <li>
@@ -89,31 +86,8 @@ const c = t.community;
             ))
           }
         </ul>
-        {locale === 'en' && <div class="flex flex-wrap gap-x-6 gap-y-2.5 border-t border-hair pt-4">
-          <a class="footer-link" href="/bangla-keyboard-for-mac/">Bangla keyboard for Mac</a>
-          <a class="footer-link" href="/bangla-keyboard-for-iphone-ipad/">Bangla keyboard for iPhone &amp; iPad</a>
-        </div>}
       </nav>
-
-      <div class="grid content-start gap-4">
-        <h2 class="footer-heading">{f.source}</h2>
-        {/* Two columns on a phone, where it sits under Pages rather than
-            beside it, in equal halves so its second column lines up with
-            Pages' second column; one down the side on a wide screen. */}
-        <ul class="grid grid-flow-col grid-cols-2 grid-rows-2 gap-x-6 gap-y-2.5 md:grid-flow-row md:grid-cols-1 md:grid-rows-none">
-          {
-            source.map((item) => (
-              <li>
-                <a class="footer-link" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
     </div>
-
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-hair py-5 text-xs text-faint">
       <p>{f.licenseLine}</p>
       {f.staticNote && <p>{f.staticNote}</p>}

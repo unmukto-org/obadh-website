@@ -12,8 +12,15 @@
  * word added to it rather than a replacement for it. Nothing goes under it and
  * there is no caption. If a caption feels necessary, the caption is wrong.
  *
- * The Bangla is split only at a space. A space is a word boundary and nothing
- * shapes across it, so the two runs render exactly as the whole sentence would.
+ * It is written, not revealed. Each word is laid down in turn by a soft-edged
+ * mask that leans the way the hand does, bright while the ink is wet and
+ * settling to the page's ink as it dries, with the pen lifted between words.
+ * Then the line parts, the caret is drawn in one stroke, and the added word is
+ * written above it the same way. The face is a brush hand, so the only honest
+ * way to bring it on is as writing.
+ *
+ * The Bangla is split only at spaces. A space is a word boundary and nothing
+ * shapes across it, so the words render exactly as the whole sentence would.
  * Never split Bangla anywhere else.
  *
  * omicronlab.com sets the slogan with an exclamation mark. It is set without
@@ -32,11 +39,14 @@ const { label } = Astro.props;
   <p class="visually-hidden" set:html={label} />
 
   <p class="avro__line" lang="bn" aria-hidden="true">
-    <span>ভাষা হোক </span><span class="avro__insert" data-insert
-      ><span class="avro__word">আরও</span><span class="avro__caret"
+    <span class="avro__w" data-w style="--took: 460ms">ভাষা</span>{' '}<span class="avro__w" data-w style="--took: 420ms"
+      >হোক</span
+    >{' '}<span class="avro__insert" data-insert
+      ><span class="avro__word" data-word>আরও</span><span class="avro__caret"
         ><svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true"
           ><path
             d="M2 12 14 3l12 9"
+            pathLength="1"
             fill="none"
             stroke="currentColor"
             stroke-width="2.4"
@@ -44,28 +54,23 @@ const { label } = Astro.props;
             stroke-linejoin="round"></path></svg
         ></span
       ></span
-    ><span>উন্মুক্ত</span>
+    ><span class="avro__w" data-w style="--took: 700ms">উন্মুক্ত</span>
   </p>
 </div>
 
 <style>
   /*
-    How far the line has been written. A registered property so it can be
+    How far a word has been written. A registered property so it can be
     animated: an unregistered custom property would jump rather than sweep.
+    The resting value is past the end, not at it, because the ink's edge is
+    soft: a word at 100% would still be fading out over its last strokes for
+    anyone who never saw the animation (reduced motion, scripts off, a
+    crawler's render).
   */
-  @property --drawn {
+  @property --ink {
     syntax: '<percentage>';
     inherits: false;
-    /* Past the end, not at it. The mask fades over its last 4%, so a resting
-       value of 100% left the tail of উন্মুক্ত washed out for anyone who never
-       saw the animation: reduced motion, scripts off, a crawler's render. */
-    initial-value: 110%;
-  }
-
-  @property --written {
-    syntax: '<percentage>';
-    inherits: true;
-    initial-value: 0%;
+    initial-value: 130%;
   }
 
   .avro {
@@ -95,21 +100,6 @@ const { label } = Astro.props;
     padding-block: 1.66em 0.06em;
     color: var(--color-ink);
     text-align: center;
-
-    /*
-      The ink, laid down left to right. A soft edge rather than a hard one, so
-      it reads as a nib leaving the page wet rather than as a wipe passing over
-      finished text.
-
-      Not a stroke-path draw-on: that needs single-stroke skeletons of each
-      letterform, and Bengali shapes conjuncts (ন্ম, ক্ত) across characters at
-      render time. Only the browser's own shaper gets those right, so the text
-      stays live text and the ink is a mask over it.
-    */
-    -webkit-mask-image: linear-gradient(90deg,
-      #000 calc(var(--drawn) - 4%),
-      transparent var(--drawn));
-    mask-image: linear-gradient(90deg, #000 calc(var(--drawn) - 4%), transparent var(--drawn));
   }
 
   /*
@@ -124,37 +114,43 @@ const { label } = Astro.props;
     font-family: inherit;
   }
 
-  [data-avro][data-armed] .avro__line {
-    --drawn: 0%;
-  }
-
-  [data-avro][data-armed][data-drawing] .avro__line {
-    animation: avro-write 1700ms var(--ease-out) forwards;
-  }
-
   /*
-    The rhythm is a hand's, not a machine's: each word runs, then the pen
-    lifts for the space before the next one starts.
+    A word, and the ink it is written in.
+
+    Not a stroke-path draw-on: that needs single-stroke skeletons of each
+    letterform, and Bengali shapes conjuncts (ন্ম, ক্ত) across characters at
+    render time. Only the browser's own shaper gets those right, so the text
+    stays live text and the ink is a mask over it: an edge that crosses the
+    word left to right, leaning with the hand and soft, as a brush leaves the
+    paper wet behind it. Each word has its own, so the time the pen takes is
+    the word's and not the width of the page.
+
+    The box is padded and pulled back by the same amount: the mask stops at
+    the box, and this hand swings above and below its line and past its ends.
   */
-  @keyframes avro-write {
-    0% {
-      --drawn: 0%;
-    }
-    24% {
-      --drawn: 30%;
-    }
-    32% {
-      --drawn: 33%;
-    }
-    54% {
-      --drawn: 57%;
-    }
-    62% {
-      --drawn: 60%;
-    }
-    100% {
-      --drawn: 114%;
-    }
+  .avro__w,
+  .avro__word {
+    -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--ink) - 26%), transparent var(--ink));
+    mask-image: linear-gradient(100deg, #000 calc(var(--ink) - 26%), transparent var(--ink));
+  }
+  .avro__w {
+    display: inline-block;
+    padding: 0.6em 0.22em 0.4em;
+    margin: -0.6em -0.22em -0.4em;
+  }
+
+  /* Before it is written: nothing, and the ink that will come is wet. */
+  [data-avro][data-armed] .avro__w {
+    --ink: 0%;
+    color: var(--color-brand-ink);
+  }
+  /* Written: the edge crosses, and behind it the ink dries to the page's. */
+  [data-avro][data-armed] .avro__w[data-written] {
+    --ink: 130%;
+    color: var(--color-ink);
+    transition:
+      --ink var(--took) cubic-bezier(0.5, 0.05, 0.3, 1),
+      color 1100ms linear calc(var(--took) * 0.6);
   }
 
   /*
@@ -213,11 +209,9 @@ const { label } = Astro.props;
     line-height: 1.1;
     white-space: nowrap;
     color: var(--color-brand);
-    /* Laid down left to right by a mask, the way a pen lays down ink. */
-    -webkit-mask-image: linear-gradient(90deg,
-      #000 var(--written),
-      transparent var(--written));
-    mask-image: linear-gradient(90deg, #000 var(--written), transparent var(--written));
+    /* Room for the mask, as on the line's words. */
+    padding: 0.5em 0.3em 0.35em;
+    margin-block-end: -0.35em;
   }
 
   /*
@@ -225,21 +219,22 @@ const { label } = Astro.props;
     JavaScript gets and what is on the page before the script runs. `armed`
     hands it over to the script, which then plays it.
   */
-  .avro__word {
-    --written: 100%;
-  }
-
   [data-insert][data-armed] {
     width: 0;
   }
 
+  /* The caret is one stroke: up to the point and down again. */
+  [data-insert][data-armed] .avro__caret path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
   [data-insert][data-armed] .avro__caret {
     opacity: 0;
-    transition: opacity 260ms var(--ease-out);
   }
 
   [data-insert][data-armed] .avro__word {
-    --written: 0%;
+    --ink: 0%;
+    color: var(--color-brand-ink);
   }
 
   [data-insert][data-armed][data-open] {
@@ -248,17 +243,26 @@ const { label } = Astro.props;
 
   [data-insert][data-armed][data-open] .avro__caret {
     opacity: 1;
+    transition: opacity 60ms linear 140ms;
+  }
+  [data-insert][data-armed][data-open] .avro__caret path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 420ms cubic-bezier(0.5, 0.05, 0.3, 1) 140ms;
   }
 
   [data-insert][data-armed][data-written] .avro__word {
-    --written: 100%;
-    transition: --written 620ms var(--ease-out);
+    --ink: 130%;
+    color: var(--color-brand);
+    transition:
+      --ink 640ms cubic-bezier(0.5, 0.05, 0.3, 1),
+      color 1100ms linear 400ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .avro__line,
+    .avro__w,
     .avro__insert,
     .avro__caret,
+    .avro__caret path,
     .avro__word {
       transition: none;
     }
@@ -268,8 +272,8 @@ const { label } = Astro.props;
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-avro]')) {
     const insert = root.querySelector<HTMLElement>('[data-insert]');
-    const word = root.querySelector<HTMLElement>('.avro__word');
-    if (!insert || !word) continue;
+    const words = [...root.querySelectorAll<HTMLElement>('[data-w]')];
+    if (!insert || !words.length) continue;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
 
@@ -278,16 +282,26 @@ const { label } = Astro.props;
     insert.dataset.armed = '';
     root.dataset.armed = '';
 
+    const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    const took = (word: HTMLElement) => parseFloat(word.style.getPropertyValue('--took')) || 500;
+
     let done = false;
-    const watcher = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || done) continue;
-          done = true;
-          // Write the line, then part it for the caret, then write above it.
-          root.dataset.drawing = '';
-          window.setTimeout(() => (insert.dataset.open = ''), 1500);
-          window.setTimeout(() => (insert.dataset.written = ''), 2050);
+    const watcher = new IntersectionObserver(
+      async (entries) => {
+        if (done || !entries.some((entry) => entry.isIntersecting)) return;
+        done = true;
+        watcher.disconnect();
+        // The line as Avro wrote it, a word at a time, the pen lifting between.
+        for (const word of words) {
+          word.dataset.written = '';
+          await wait(took(word) + 130);
         }
+        // It stands for a moment as it was. Then it parts, the caret is drawn,
+        // and the word is written in above.
+        await wait(360);
+        insert.dataset.open = '';
+        await wait(600);
+        insert.dataset.written = '';
       },
       { threshold: 0.55 },
     );

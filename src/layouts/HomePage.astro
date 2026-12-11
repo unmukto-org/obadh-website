@@ -1,15 +1,12 @@
 ---
 import Base from './Base.astro';
 import { softwareApplication } from '../lib/software-schema';
-import Glyph from '../components/Glyph.astro';
 import HeroType from '../components/HeroType.astro';
 import InputBadge from '../components/InputBadge.astro';
-import Mark from '../components/Mark.astro';
-import PhoneMock from '../components/PhoneMock.astro';
 import PlatformCta from '../components/PlatformCta.astro';
-import PlatformList from '../components/PlatformList.astro';
 import Alpona from '../components/Alpona.astro';
 import AvroLines from '../components/AvroLines.astro';
+import FeatureStage from '../components/FeatureStage.astro';
 import { LINKS, localizedPath, type Locale } from '../config';
 import type { HomeContent } from '../copy/types';
 
@@ -42,7 +39,7 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
   preloadSerif
 >
   <!-- ----------------------------------------------------------------- hero -- -->
-  <section class="relative isolate overflow-x-clip pt-14 pb-16 sm:pt-20 lg:pt-24">
+  <section class="hero relative isolate overflow-x-clip">
     {/*
       An alpona, the Bengali courtyard drawing, made freehand with rice paste
       for a festival, by anyone, belonging to no institution. Set far enough
@@ -66,7 +63,7 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
       <span class="hero-sunrise__art"><Alpona /></span>
     </div>
 
-    <div class="relative shell grid justify-items-center gap-6 text-center">
+    <div class="relative shell hero-stack text-center">
       <!--
         The two halves sit on their own lines so the break falls at the colon,
         where the sentence turns, rather than wherever the measure runs out.
@@ -81,182 +78,63 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
         <span class="block text-brand-ink">{c.hero.headingAccent}</span>
       </h1>
 
-      {
-        /* Optional. The heading and the keyboard under it already say what this
-           is, so the hero carries no paragraph restating it. */
-        c.hero.lede && (
-          <p class="lede max-w-xl" data-reveal style="--reveal-delay: 70ms">
-            {c.hero.lede}
-          </p>
-        )
-      }
-
-      <div data-reveal style="--reveal-delay: 130ms">
+      <div data-reveal style="--reveal-delay: 70ms">
         <PlatformCta locale={locale} class="px-9 text-base" />
       </div>
 
-      <div class="relative mt-12 w-full sm:mt-16" data-reveal style="--reveal-delay: 190ms">
+      <div class="hero-slot" data-reveal style="--reveal-delay: 130ms">
         <HeroType label={c.hero.animationLabel} />
       </div>
     </div>
   </section>
 
-  <!-- --------------------------------------------------------------- values -- -->
-  <!--
-    Four cards, and the object on each one is the largest thing in it. The text
-    under it is one line: whatever needs a second line belongs on another page.
-  -->
-  <section class="section-tight">
-    <div class="shell">
-      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          c.values.map((value, index) => (<li
-              class="card value-card grid content-start justify-items-center gap-3 px-6 py-9 text-center sm:[grid-row:span_4] sm:grid-rows-subgrid"
-              id={value.id}
-              data-reveal
-              style={`--reveal-delay: ${index * 70}ms`}
-            >
-              <p class="eyebrow">{value.label}</p>
-              <h2 class="text-lg font-semibold tracking-tight text-balance">{value.heading}</h2>
-              <Glyph name={value.icon} size={104} class="value-card__glyph my-2" />
-              <p class="text-sm text-muted">{value.body}</p>
-            </li>))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------------------- bento -- -->
-  <section class="section-tight">
-    <div class="shell">
-      <div class="mx-auto grid max-w-2xl justify-items-center gap-3 pb-12 text-center" data-reveal>
-        <p class="eyebrow">{c.bento.label}</p>
-        <h2 class="max-w-[20ch] text-2xl font-semibold tracking-tight">{c.bento.heading}</h2>
-      </div>
-
-      <div class="bento">
-        {/* The keyboard, drawn, beside the two things the strip is for. */}
-        <div class="card bento__tile bento__tile--phone" data-reveal>
-          <div class="bento__copy">
-            <h3 class="bento__heading">{c.bento.tiles[0].heading}</h3>
-            <p class="bento__body" set:html={c.bento.tiles[0].body} />
-          </div>
-          <div class="bento__art bento__art--phone">
-            <PhoneMock
-              line={c.bento.phone.line}
-              typed={c.bento.phone.typed}
-              fixed={c.bento.phone.fixed}
-              label={c.bento.phone.label}
-            />
-          </div>
-        </div>
-
-        <div class="card bento__tile" data-reveal style="--reveal-delay: 70ms">
-          <div class="bento__copy">
-            <h3 class="bento__heading">{c.bento.tiles[1].heading}</h3>
-            <p class="bento__body" set:html={c.bento.tiles[1].body} />
-          </div>
-          <div class="bento__art">
-            <Glyph name="private" size={124} />
-          </div>
-        </div>
-
-        <div class="card bento__tile bento__tile--keys" data-reveal style="--reveal-delay: 140ms">
-          <div class="bento__copy">
-            <h3 class="bento__heading">{c.bento.tiles[2].heading}</h3>
-            <p class="bento__body" set:html={c.bento.tiles[2].body} />
-          </div>
-          <div class="bento__art">
-            {/* The strip, as it looks a moment after you type the word: the
-                Bangla it composed, and the emoji offered in its place. */}
-            <div class="strip" role="img" aria-label={c.bento.emoji.label}>
-              <span class="strip__roman">{c.bento.emoji.roman}</span>
-              <span class="strip__row">
-                <span class="strip__chip" lang="bn">{c.bento.emoji.bangla}</span>
-                <span class="strip__chip strip__chip--on">{c.bento.emoji.symbol}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bento__tile bento__tile--wide" data-reveal style="--reveal-delay: 210ms">
-          <div class="bento__copy">
-            <h3 class="bento__heading">{c.bento.tiles[3].heading}</h3>
-            <p class="bento__body" set:html={c.bento.tiles[3].body} />
-          </div>
-          <div class="bento__art">
-            <Glyph name="offline" size={132} />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ------------------------------------------------------------- features -- -->
+  <FeatureStage lead={c.lead} features={c.features} />
 
   <!-- ----------------------------------------------------------------- avro -- -->
-  <!--
-    The one lit section on the site, and the place where keeping Avro's scheme
-    alive is the actual subject. The two lines are the whole point of it, so
-    they get a screen to themselves.
-  -->
-  <section class="section relative isolate overflow-clip bg-veil" id="avro">
-    <div class="relative shell shell-narrow grid justify-items-center gap-6 text-center">
-      <p class="eyebrow" data-reveal>{c.avro.label}</p>
-      <h2 class="text-2xl font-semibold tracking-tight" data-reveal>{c.avro.heading}</h2>
-
-      <div class="my-4" data-reveal style="--reveal-delay: 80ms">
+  <section class="avro-band relative isolate overflow-clip" id="avro">
+    <div class="avro-band__alpona" aria-hidden="true">
+      <span class="avro-band__light"></span>
+      <span class="avro-band__art"><Alpona /></span>
+    </div>
+    <div class="relative shell shell-narrow grid justify-items-center gap-8 text-center">
+      <div data-reveal>
         <AvroLines label={c.avro.markLabel} />
       </div>
-
-      <div class="grid max-w-2xl gap-5 text-muted" data-reveal style="--reveal-delay: 140ms">
-        {c.avro.body.map((paragraph) => <p set:html={paragraph} />)}
-        <p><a class="arrow" href={path('/about/')}>{c.avro.link}</a></p>
-      </div>
+      <p data-reveal style="--reveal-delay: 120ms"><a class="arrow" href={path('/about/')}>{c.avro.link}</a></p>
     </div>
   </section>
 
-  <!-- ------------------------------------------------------------ platforms -- -->
-  <section class="section-tight" id="platforms">
+  <!-- ------------------------------------------------------------------ get -- -->
+  {/*
+    The page ends on its one bright plane. Everywhere else the teal is a
+    button; here it is the ground, and what was the ground is the button. Two
+    rows and no boxes inside it: each row is the whole link.
+  */}
+  <section class="get" id="get">
     <div class="shell">
-      <div class="mx-auto grid max-w-2xl justify-items-center gap-3 text-center" data-reveal>
-        <p class="eyebrow">{c.platforms.label}</p>
-        <h2 class="max-w-[20ch] text-2xl font-semibold tracking-tight">{c.platforms.heading}</h2>
+      <div class="get-block" data-reveal>
+        <div class="get-block__lead">
+          <h2 class="get-block__title">{c.get.heading}</h2>
+          <p class="get-block__later">{c.get.later}</p>
+        </div>
+        <div class="get-block__rows">
+          <a class="get-row" href={LINKS.appStore}>
+            <span class="get-row__text">
+              <span class="get-row__name">{c.get.ios.name}</span>
+              <span class="get-row__line">{c.get.ios.line}</span>
+            </span>
+            <span class="get-row__action">App Store</span>
+          </a>
+          <a class="get-row" href={`${path('/thanks/')}?download`}>
+            <span class="get-row__text">
+              <span class="get-row__name">{c.get.mac.name}</span>
+              <span class="get-row__line">{c.get.mac.line}</span>
+            </span>
+            <span class="get-row__action">{c.get.mac.cta}</span>
+          </a>
+        </div>
       </div>
-
-      <div class="mx-auto mt-12 max-w-4xl" data-reveal>
-        <PlatformList rows={c.platforms.rows} />
-      </div>
-
-      <p class="mt-10 text-center" data-reveal>
-        <a class="arrow" href={path('/download/')}>{c.platforms.link}</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ------------------------------------------------------------ open band -- -->
-  <section class="section-tight">
-    <div class="shell shell-narrow grid justify-items-center gap-5 text-center" data-reveal>
-      <Mark size={46} />
-      <h2 class="max-w-[22ch] text-2xl font-semibold tracking-tight">{c.open.heading}</h2>
-      <p class="lede max-w-xl">{c.open.lede}</p>
-
-      <ul class="mt-2 flex flex-wrap justify-center gap-2 font-mono text-xs">
-        {
-          [
-            { href: LINKS.github.engine, label: 'obadh_engine' },
-            { href: LINKS.github.ios, label: 'obadh-ios' },
-            { href: LINKS.github.macos, label: 'obadh-macos' },
-          ].map((repo) => (<li>
-              <a
-                class="inline-flex min-h-11 items-center rounded-full border border-hair px-4 text-muted no-underline transition-colors hover:border-brand hover:text-brand-ink"
-                href={repo.href}
-              >
-                {repo.label}
-              </a>
-            </li>))
-        }
-      </ul>
-
-      <p class="mt-2"><a class="arrow" href={path('/contribute/')}>{c.open.link}</a></p>
     </div>
   </section>
 </Base>
@@ -346,158 +224,180 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
   /* Sized so "Bangla for every device:" holds one line on a laptop. Bigger
      than this and the colon stops being the break. */
   .hero-title {
-    font-size: clamp(2.5rem, 1.62rem + 3.7vw, 4.25rem);
-  }
-
-  /* The object is the card's picture, so it gets the light rather than the
-     hairline around it. */
-  .value-card {
-    transition:
-      border-color 220ms var(--ease-out),
-      transform 220ms var(--ease-soft);
-  }
-
-  .value-card:hover {
-    border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-hair));
-    transform: translateY(-3px);
-  }
-
-  .value-card__glyph {
-    transition: transform 320ms var(--ease-soft);
-  }
-
-  .value-card:hover .value-card__glyph {
-    transform: scale(1.06) rotate(-2deg);
+    /* Bounded by the screen's height too, so a short laptop screen keeps the
+       whole hero, keyboard included, in the first view. */
+    font-size: clamp(2.25rem, min(1.62rem + 3.7vw, 7.4svh), 4.25rem);
+    /* Room between the heading and the button, on top of the stack's gap. */
+    margin-block-end: clamp(0.5rem, 3.2svh, 1.75rem);
   }
 
   /*
-    The bento. One wide tile carrying the phone and three that each hold one
-    object, on a grid that collapses to a single column rather than to four
-    squashed ones.
+    The hero is the first view, whole: heading, button and the keyboard under
+    them, with nothing cut off at the bottom of the window. The spacing gives
+    way on a short screen, and the keyboard gives up height when there is not
+    enough of it (HeroType sizes itself to its slot). The header above is 5rem.
+
+    It is never taller than what is in it. It used to be stretched to the
+    window whatever its contents, and the keyboard stops growing at 44rem, so
+    a tall window or a phone ended on a band of empty ground. Now the hero
+    ends under the keyboard and the page carries on from there.
   */
-  .bento {
-    display: grid;
-    gap: 1rem;
+  .hero {
+    --hero-pad-top: clamp(1rem, 9svh - 2.5rem, 6rem);
+    --hero-pad-bottom: clamp(1rem, 3svh, 2.5rem);
+    padding-block: var(--hero-pad-top) var(--hero-pad-bottom);
+  }
+  .hero-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: clamp(0.75rem, 2.6svh, 1.5rem);
+    max-height: calc(100svh - 5rem - var(--hero-pad-top) - var(--hero-pad-bottom));
+  }
+  .hero-stack > * {
+    flex: none;
+  }
+  .hero-slot {
+    width: 100%;
+    margin-block-start: clamp(0.25rem, 5svh - 1.75rem, 2.5rem);
+  }
+  /* On a phone the keyboard is as wide as the screen and its natural height
+     fits under the heading; from here up it is the height that limits it. The
+     slot asks for the keyboard's full height (about 0.55 of its 44rem) and is
+     the one thing in the stack that shrinks when the window is short. */
+  @media (min-width: 40rem) {
+    .hero-stack > .hero-slot {
+      container-type: size;
+      flex: 0 1 min(24.6rem, (100vw - 2.5rem) * 0.56);
+      min-height: 14rem;
+    }
   }
 
-  .bento__tile {
-    display: grid;
-    gap: 1.5rem;
-    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-    overflow: hidden;
-    min-width: 0;
+  /* --- avro ------------------------------------------------------------- */
+  /* The hero's alpona comes back here, from the other corner: the page opens
+     and closes on the same drawing. */
+  .avro-band {
+    padding-block: clamp(5rem, 3.5rem + 6vw, 9rem) clamp(6rem, 4rem + 8vw, 11rem);
+    /* The band clips its light, which left a straight edge of lighter ground
+       under the section above. It fades in over its own empty top instead. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 3rem + 6vw, 9rem));
+    mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 3rem + 6vw, 9rem));
+  }
+  .avro-band__alpona {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    --alpona-size: min(900px, 110vw);
+    width: var(--alpona-size);
+    height: var(--alpona-size);
+    translate: 50% 50%;
+    z-index: -1;
+    pointer-events: none;
+    line-height: 0;
+  }
+  .avro-band__light {
+    position: absolute;
+    inset: -120%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,
+      color-mix(in srgb, var(--color-deep) 40%, transparent) 0%,
+      color-mix(in srgb, var(--color-deep) 18%, transparent) 36%,
+      transparent 70%);
+  }
+  .avro-band__art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0.8;
+    -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, transparent 5%, #000 16%);
+    mask-image: radial-gradient(60% 60% at 50% 50%, transparent 5%, #000 16%);
   }
 
-  .bento__copy {
-    display: grid;
-    gap: 0.6rem;
-    align-content: start;
-    min-width: 0;
+  /* --- get -------------------------------------------------------------- */
+  .get {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
   }
-
-  .bento__heading {
-    font-size: var(--text-lg);
+  .get-block {
+    --on: var(--color-on-brand);
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+    padding: clamp(1.75rem, 1rem + 3.4vw, 4.25rem);
+    border-radius: var(--radius-hero);
+    background: var(--color-brand);
+    color: var(--on);
+  }
+  @media (min-width: 60rem) {
+    .get-block {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+    }
+  }
+  .get-block__lead {
+    display: grid;
+    gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+  }
+  .get-block__title {
+    max-width: 13ch;
+    font-size: var(--text-3xl);
     font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  :global(html[lang='bn']) .get-block__title {
+    max-width: 16ch;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .get-block__later {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: color-mix(in srgb, var(--on) 78%, var(--color-brand));
+  }
+  .get-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-block: clamp(1.1rem, 0.9rem + 1vw, 1.75rem);
+    color: inherit;
+    text-decoration: none;
+  }
+  .get-row + .get-row {
+    border-block-start: 1px solid color-mix(in srgb, var(--on) 20%, transparent);
+  }
+  .get-row:focus-visible {
+    outline: 2px solid var(--on);
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+  }
+  .get-row__text {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .get-row__name {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.15;
     letter-spacing: -0.02em;
   }
-
-  .bento__body {
+  .get-row__line {
     font-size: var(--text-sm);
-    color: var(--color-muted);
-    max-width: 34ch;
+    color: color-mix(in srgb, var(--on) 78%, var(--color-brand));
   }
-
-  .bento__art {
-    display: grid;
-    place-items: center;
-    min-width: 0;
-  }
-
-  /* The phone is the picture, so it gets the room. It sits at the bottom of
-     its tile and runs off the edge, the way a thing photographed on a table
-     does. */
-  .bento__art--phone {
-    align-self: end;
-    width: 100%;
-    margin-block-end: clamp(-5rem, -3rem - 4vw, -2.5rem);
-  }
-
-  /* The suggestion strip, at a size you can read. */
-  .strip {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: center;
-    width: min(100%, 17rem);
-  }
-
-  .strip__roman {
-    font-family: var(--font-mono);
+  .get-row__action {
+    flex: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: var(--on);
+    color: var(--color-ink);
     font-size: var(--text-sm);
-    color: var(--color-faint);
-  }
-
-  .strip__row {
-    display: flex;
-    align-items: stretch;
-    gap: 0.4rem;
-    width: 100%;
-    padding: 0.4rem;
-    border: 1px solid var(--color-hair);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, #000 28%, transparent);
-  }
-
-  .strip__chip {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    min-height: 2.6rem;
-    border-radius: 0.6rem;
-    font-family: var(--font-bangla);
-    font-size: var(--text-base);
-    letter-spacing: 0;
-    color: var(--color-muted);
-  }
-
-  .strip__chip--on {
-    background: var(--color-brand);
-    color: var(--color-on-brand);
     font-weight: 600;
-    /* The emoji is not Bangla and must not be scaled by the Bangla rules. */
-    font-family: var(--font-sans);
-    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+    transition: background-color 160ms var(--ease-out);
   }
-
-  @media (min-width: 48rem) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* The words at the top, and the phone taking whatever height is left,
-       which is what makes it hang off the bottom edge rather than float in the
-       middle of an over-tall box. */
-    .bento__tile--phone {
-      grid-column: 1;
-      grid-row: 1 / 3;
-      grid-template-rows: auto 1fr;
-    }
-
-    .bento__tile--keys {
-      grid-column: 2;
-    }
-
-    .bento__tile--wide {
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-      align-items: center;
-      gap: 2.5rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .value-card:hover,
-    .value-card:hover .value-card__glyph {
-      transform: none;
-    }
+  .get-row:hover .get-row__action {
+    background: var(--color-raise);
   }
 </style>

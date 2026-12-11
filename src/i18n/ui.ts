@@ -113,10 +113,10 @@ export const ui: Record<Locale, UIStrings> = {
     footer: {
       source: 'Source',
       pages: 'Pages',
-      playground: 'Engine playground',
+      playground: 'Playground',
       discord: 'Discord',
       privacy: 'Privacy',
-      licenseLine: `Engine ${SITE.versions.engine} (${lic('engine')}), iPhone and iPad app ${SITE.versions.ios} (${lic('ios')}), Mac app ${SITE.versions.macos} (${lic('macos')}). Built by Unmukto.`,
+      licenseLine: 'Free and open source. Made by Unmukto.',
       staticNote: '',
     },
     placeholderNote: 'Not live yet',
@@ -191,13 +191,13 @@ export const ui: Record<Locale, UIStrings> = {
     footer: {
       source: 'সোর্স কোড',
       pages: 'পাতা',
-      playground: 'ইঞ্জিন খেলাঘর',
+      playground: 'খেলাঘর',
       discord: 'ডিসকর্ড',
       privacy: 'গোপনীয়তা',
       // Latin digits: a version is a string someone compares against a repo tag,
       // and every other page prints these two the same way. This line is rendered
       // as plain text, so the figures cannot take their usual span.
-      licenseLine: `ইঞ্জিন ${SITE.versions.engine} (${lic('engine')}), আইফোন ও আইপ্যাডের অ্যাপ ${SITE.versions.ios} (${lic('ios')}), ম্যাক অ্যাপ ${SITE.versions.macos} (${lic('macos')})। বানিয়েছে উন্মুক্ত।`,
+      licenseLine: 'ফ্রি ও ওপেন সোর্স। বানিয়েছে উন্মুক্ত।',
       staticNote: '',
     },
     placeholderNote: 'এখনো চালু হয়নি',

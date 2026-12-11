@@ -63,9 +63,15 @@ export const SITE = {
        build of Alpha Cephei's Vosk small streaming bn 0.60. Both Apache-2.0. */
     speech: 'Apache-2.0',
   },
-  /** Keep in step with the repos. */
+  /**
+   * Keep in step with the repos. `engine` is the published engine: the crate,
+   * the npm package (the one in package.json, which runs the typing box; the
+   * audit fails when the two differ) and the playground. It is not what the
+   * released apps run: iPhone and iPad 1.1 are on engine 0.12.0 and Mac 1.2 on
+   * 0.11.0, in each app's rust/ObadhBridge/Cargo.toml at its release tag.
+   */
   versions: {
-    engine: '0.12.0',
+    engine: '1.0.0',
     ios: '1.1',
     macos: '1.2',
   },
@@ -105,11 +111,20 @@ export const LINKS = {
        repository's release bn-streaming-int8-1, and the Mac installer bundles
        the same files. */
     speech: 'https://github.com/unmukto-org/obadh-speech',
-    autocorrectData: 'https://github.com/unmukto-org/obadh_autocorrect_dataset',
-    autosuggestData: 'https://github.com/unmukto-org/obadh_autosuggest_dataset',
+    /* obadh-lm, the word language model: the code that trains and exports it. */
+    lm: 'https://github.com/unmukto-org/obadh-lm',
     website: 'https://github.com/unmukto-org/obadh-website',
   },
   crate: 'https://crates.io/crates/obadh_engine',
+  docsRs: 'https://docs.rs/obadh_engine',
+  npm: 'https://www.npmjs.com/package/obadh-engine',
+  /* The model files, pinned by commit and SHA-256 in the engine's models.lock.
+     The two dataset repositories on GitHub that held them before engine 1.0
+     were archived on 2026-12-10 and are not linked from the site. */
+  models: {
+    engine: 'https://huggingface.co/unmukto/obadh_engine',
+    lm: 'https://huggingface.co/unmukto/obadh-lm',
+  },
 } as const;
 
 /** Marks a link whose target does not exist yet, so the UI can say so honestly. */

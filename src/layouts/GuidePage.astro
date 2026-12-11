@@ -64,11 +64,15 @@ const startingCount = tools.count
 
 const tryId = c.tryIt?.id ?? 'try';
 const strictId = c.strict?.id ?? 'strict';
+const suggestionsId = c.suggestions?.id ?? 'suggestions';
 
 /* Page order, so the index reads the way the page runs. */
 const indexItems = [
   ...sections.map((section) => ({ id: section.group, label: section.short ?? section.heading })),
   ...(c.tryIt ? [{ id: tryId, label: c.tryIt.short ?? c.tryIt.heading ?? tryId }] : []),
+  ...(c.suggestions
+    ? [{ id: suggestionsId, label: c.suggestions.short ?? c.suggestions.heading ?? suggestionsId }]
+    : []),
   ...(c.strict ? [{ id: strictId, label: c.strict.short ?? c.strict.heading ?? strictId }] : []),
   { id: 'from-avro', label: c.fromAvro.short ?? c.fromAvro.heading },
 ];
@@ -187,6 +191,17 @@ const schema = [
                   noscript={demo.noscript}
                   seed={{ roman: 'jyOt``sna', bangla: 'জ্যোৎস্না' }}
                 />
+              </div>
+            </section>)
+        }
+
+        {
+          c.suggestions && (<section class="guide__section" id={suggestionsId} data-aside data-spy>
+              {c.suggestions.heading && (<h2 class="guide__h2">
+                  <a href={`#${suggestionsId}`} set:html={c.suggestions.heading} />
+                </h2>)}
+              <div class="prose guide__note">
+                {c.suggestions.body.map((paragraph) => (<p set:html={paragraph} />))}
               </div>
             </section>)
         }

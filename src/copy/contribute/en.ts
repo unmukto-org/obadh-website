@@ -74,7 +74,7 @@ export const contribute: BlockContent = {
         {
           name: 'ChromeOS',
           meta: 'IME API extension',
-          body: 'Nothing to link at all: the engine already runs in a browser, and the box on the <a href="/guide/#try">guide page</a> is an optimized WebAssembly build of about 502 KB. The smallest of the three.',
+          body: 'Nothing to link at all: the engine already runs in a browser, as the <code>obadh-engine</code> npm package. The box on the <a href="/guide/#try">guide page</a> is that package, and <a href="https://obadh.im/">obadh.im</a> is an editor built on it. The smallest of the three.',
         },
       ],
       after:
@@ -86,8 +86,8 @@ export const contribute: BlockContent = {
       id: 'reporting-something-that-is-wrong',
       heading: 'Find out which part is wrong',
       body: [
-        'Type the same thing somewhere else and the answer falls out. If a letter is wrong, use the box on the <a href="/guide/#try">guide page</a>: it runs the deterministic core compiled to WebAssembly, the same rules the keyboard runs, so a wrong letter there is the engine.',
-        'The box stops at the letters. If the letters are right and a correction or a next-word suggestion is wrong, the <a href="https://obadh.im/">engine playground</a> runs that layer too. If both are right and the app still gets it wrong, it is the app.',
+        'Type the same thing somewhere else and the answer falls out. If a letter is wrong, use the box on the <a href="/guide/#try">guide page</a>: it runs the engine’s typing rules compiled to WebAssembly, the same rules the keyboard runs, so a wrong letter there is the engine.',
+        'The box stops at the letters. If the letters are right and a correction or a next-word suggestion is wrong, the editor at <a href="https://obadh.im/">obadh.im</a> runs that layer too, on engine 1.0. The released apps run an earlier engine, so a suggestion can differ between the two. If both are right and the app still gets it wrong, it is the app.',
       ],
       after:
         'Then file it in the repository that owns it. <a href="#the-repositories">The list is at the foot of this page</a>, and if you are not sure, file it against the app you were using. Moving an issue is easier than writing it twice.',
@@ -125,8 +125,8 @@ export const contribute: BlockContent = {
       lines: [
         'git clone https://github.com/unmukto-org/obadh_engine',
         'cd obadh_engine',
-        './init.sh',
-        'cargo test',
+        'make models',
+        'make test',
         "cargo run --features cli --bin obadh -- 'aji e probhate robir kor'",
       ],
     },
@@ -134,7 +134,7 @@ export const contribute: BlockContent = {
     {
       kind: 'prose',
       body: [
-        '<code>init.sh</code> pulls the data submodules and the Git LFS objects, which is where the lexicon and the model artifacts live. The Apple apps need more of a toolchain: Xcode, XcodeGen, and a Rust toolchain that can build the static library the Swift side links. The Android app needs a JDK, the Android SDK and NDK, and <code>cargo-ndk</code>. <code>./scripts/bootstrap.sh</code> in each app repo does the setup, and <a href="/about/#how-it-is-built">how the pieces fit together</a> is worth ten minutes before the first pull request.',
+        '<code>make models</code> fetches the model files that <code>models.lock</code> pins, from Hugging Face, and checks each one against its SHA-256. <code>make</code> on its own lists every build, test and check by name. The Apple apps need more of a toolchain: Xcode, XcodeGen, and a Rust toolchain that can build the static library the Swift side links. The Android app needs a JDK, the Android SDK and NDK, and <code>cargo-ndk</code>. <code>./scripts/bootstrap.sh</code> in each app repo does the setup, and <a href="/about/#how-it-is-built">how the pieces fit together</a> is worth ten minutes before the first pull request.',
         'Two things in the tree will cost you an afternoon if nobody warns you. The Xcode projects are generated from <code>project.yml</code>, so edits to the <code>.xcodeproj</code> are thrown away the next time anyone runs XcodeGen. And on macOS, do not delete and recopy the installed input-method bundle, and do not launch it with <code>open</code>: either one eventually swallows every keystroke until you repair it. Both are hazards of doing by hand what the installer does properly.',
         'What gets a change merged is a test, and the habits are already in the tree to copy. A change to the deterministic core will get more questions than any other kind, because the rule you are changing is a rule somebody’s fingers already know, on every platform at once. Bring the reason: what a native speaker expects, what the orthography says, what it costs at the keyboard.',
       ],
@@ -147,16 +147,6 @@ export const contribute: BlockContent = {
       intro:
         'A person who knows how Bangla is spelled can fix in an afternoon what a programmer cannot fix at all. Most of it is a text file and a pull request.',
       items: [
-        {
-          name: 'The lexicon',
-          meta: 'obadh_autocorrect_dataset',
-          body: '845,461 Bangla entries with frequencies, built from curated EPUBs, Bangla Wikipedia and Bangla newspapers and then filtered. Corpora carry their own misspellings, their own OCR damage and their own gaps: names, dialect words, anything that entered the language recently. Autocorrect is only as good as this file.',
-        },
-        {
-          name: 'The loanword list',
-          meta: 'lexicons/loanwords/en_bn_loanwords.tsv',
-          body: '1,891 entries resolving to 1,852 distinct English keys, because a few dozen English words have more than one Bangla spelling that people actually write. <span lang="bn">অ্যাডাপ্টার</span> sits beside <code>adapter</code>; if the spelling you use is missing, it is one more line.',
-        },
         {
           name: 'Emoji keywords',
           meta: 'obadh-ios',
@@ -185,12 +175,12 @@ export const contribute: BlockContent = {
       layout: 'rows',
       id: 'the-repositories',
       heading: 'Where everything lives',
-      intro: 'Seven repositories, and the line under each one says what belongs in it.',
+      intro: 'Six repositories, and the line under each one says what belongs in it.',
       items: [
         {
           name: 'obadh_engine',
           href: LINKS.github.engine,
-          body: 'The Rust engine, and the part every platform shares. Transliteration, the writing scheme and autocorrect ranking are bugs here, along with the rule sources, the C ABI, the command-line tools and the WebAssembly playground.',
+          body: 'The Rust engine, and the part every platform shares. Transliteration, the writing scheme and autocorrect ranking are bugs here, along with the rule sources, the C ABI, the command-line tools, the npm package and the playground.',
         },
         {
           name: 'obadh-ios',
@@ -208,14 +198,9 @@ export const contribute: BlockContent = {
           body: 'The Android keyboard, in development, built on HeliBoard, and the app that sets it up. Anything you can see or touch on an Android phone: the keys and gestures, the toolbar, the emoji and clipboard panels, themes, the setup flow.',
         },
         {
-          name: 'obadh_autocorrect_dataset',
-          href: 'https://github.com/unmukto-org/obadh_autocorrect_dataset',
-          body: 'The lexicons, the loanword list, and the FST artifacts built from them. A wrong or missing word belongs here. Data only, no code.',
-        },
-        {
-          name: 'obadh_autosuggest_dataset',
-          href: 'https://github.com/unmukto-org/obadh_autosuggest_dataset',
-          body: 'The sentence corpus, the vocabulary, and the next-word models.',
+          name: 'obadh-lm',
+          href: LINKS.github.lm,
+          body: 'The language model behind corrections and next words in engine 1.0: the code that prepares its data, trains it, evaluates it and exports the file the engine reads.',
         },
         {
           name: 'obadh-speech',
@@ -224,7 +209,7 @@ export const contribute: BlockContent = {
         },
       ],
       after:
-        'The <a href="https://obadh.im/">engine playground</a> runs the autocorrect and suggestion layers as well as the deterministic core, which the box on the guide page does not.',
+        `The model files themselves are on Hugging Face, in <a href="${LINKS.models.engine}">unmukto/obadh_engine</a> and <a href="${LINKS.models.lm}">unmukto/obadh-lm</a>. The editor at <a href="https://obadh.im/">obadh.im</a> runs the correction and suggestion layers as well as the typing rules, which the box on the guide page does not.`,
     },
 
     {

@@ -222,8 +222,20 @@ for (const required of ['/robots.txt', '/llms.txt', '/site.webmanifest', '/sitem
   if (!assets.has(required)) fail('site', `missing ${required}`);
 }
 
-for (const required of ['/wasm/obadh_engine.js', '/wasm/obadh_engine_bg.wasm']) {
-  if (!assets.has(required)) fail('site', `missing ${required}, so the typing box cannot run`);
+// The typing box runs the obadh-engine npm package, and the build emits its
+// wasm as a hashed asset. The version the pages print is the one installed.
+if (![...assets].some((asset) => asset.startsWith('/_astro/') && asset.endsWith('.wasm'))) {
+  fail('site', 'no wasm in /_astro/, so the typing box cannot run');
+}
+{
+  const installed = JSON.parse(
+    await readFile(new URL('../node_modules/obadh-engine/package.json', import.meta.url), 'utf8'),
+  ).version;
+  const config = await readFile(new URL('../src/config.ts', import.meta.url), 'utf8');
+  const printed = config.match(/versions:\s*\{\s*engine:\s*'([^']+)'/)?.[1];
+  if (printed !== installed) {
+    fail('site', `src/config.ts says engine ${printed}, and the typing box runs obadh-engine ${installed}`);
+  }
 }
 
 // --- the card and the alt beside it ------------------------------------

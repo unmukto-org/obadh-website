@@ -123,7 +123,7 @@ export const faq: FaqContent = {
           question: 'I write Bangla in West Bengal, not Bangladesh. Is this scheme for me?',
           lead: 'Yes. Obadh composes whatever you spell, and the part that turns your letters into Bangla holds no dictionary at all.',
           answer: [
-            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. When space inserts a correction you did not want, backspace puts your spelling back, and that, or picking your own spelling in the suggestion bar once, protects it from correction. English loanwords are the exception, and the next two answers say how. A word that is missing, or ranked wrongly, is one line in <a href="https://github.com/unmukto-org/obadh_autocorrect_dataset">obadh_autocorrect_dataset</a>.',
+            'Corrections are the part that leans: they are built from Bangla Wikipedia, curated books and the archive of a Bangladeshi newspaper. When space inserts a correction you did not want, backspace puts your spelling back, and that, or picking your own spelling in the suggestion bar once, protects it from correction. English loanwords are the exception, and the next two answers say how.',
           ],
         },
       ],

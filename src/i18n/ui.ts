@@ -63,8 +63,7 @@ export interface UIStrings {
       engine: string;
       ios: string;
       macos: string;
-      autocorrectData: string;
-      autosuggestData: string;
+      lm: string;
       speech: string;
     };
   };
@@ -127,13 +126,12 @@ export const ui: Record<Locale, UIStrings> = {
       github: 'GitHub',
       githubLabel: 'Obadh source code on GitHub',
       reposTitle: 'Source code',
-      groups: { engine: 'Engine', apps: 'Apps', data: 'Data and models' },
+      groups: { engine: 'Engine', apps: 'Apps', data: 'Models' },
       repos: {
-        engine: 'Transliteration, correction and suggestion, in Rust',
+        engine: 'The typing rules, corrections and next words, in Rust',
         ios: 'The iPhone and iPad keyboard',
         macos: 'The Mac input method',
-        autocorrectData: 'The correction lexicon and how it is built',
-        autosuggestData: 'The next-word corpus and model',
+        lm: 'obadh-lm, the language model, and how it is trained',
         speech: 'The voice typing model and how it is built',
       },
     },
@@ -208,13 +206,12 @@ export const ui: Record<Locale, UIStrings> = {
       github: 'গিটহাব',
       githubLabel: 'গিটহাবে অবাধের সোর্স কোড',
       reposTitle: 'সোর্স কোড',
-      groups: { engine: 'ইঞ্জিন', apps: 'অ্যাপ', data: 'ডেটা ও মডেল' },
+      groups: { engine: 'ইঞ্জিন', apps: 'অ্যাপ', data: 'মডেল' },
       repos: {
         engine: 'লিপ্যন্তর, সংশোধন আর পরামর্শ, রাস্টে লেখা',
         ios: 'আইফোন ও আইপ্যাডের কিবোর্ড',
         macos: 'ম্যাকের ইনপুট মেথড',
-        autocorrectData: 'সংশোধনের শব্দভাণ্ডার, আর তা যেভাবে তৈরি হয়',
-        autosuggestData: 'পরের শব্দের কর্পাস আর মডেল',
+        lm: 'obadh-lm ভাষা-মডেল, আর তা যেভাবে শেখানো হয়',
         speech: 'ভয়েস টাইপিংয়ের মডেল, আর তা যেভাবে তৈরি হয়',
       },
     },

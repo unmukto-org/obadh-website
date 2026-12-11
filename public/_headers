@@ -6,18 +6,15 @@
   X-Frame-Options: DENY
   Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
   # Everything on this page comes from this origin. The typing box is a wasm
-  # module served from /wasm/, which is why wasm-unsafe-eval is here and why
-  # nothing else needs to be.
+  # module, the obadh-engine npm package built into /_astro/, which is why
+  # wasm-unsafe-eval is here and why nothing else needs to be.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
-/wasm/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/wasm/obadh_engine_bg.wasm
+/_astro/*.wasm
   Content-Type: application/wasm
 
 /_astro/*

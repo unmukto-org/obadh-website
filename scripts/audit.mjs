@@ -12,6 +12,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkPlaygroundRedirect, playgroundRoute } from './playground-redirect.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -53,6 +54,7 @@ const routes = new Set(
     return path === '/' ? '/' : path;
   }),
 );
+if (!routes.has(playgroundRoute)) fail(playgroundRoute, 'redirect is missing');
 
 const BENGALI = /[ঀ-৿]/;
 
@@ -66,6 +68,10 @@ const cards = [];
 for (const file of pages) {
   const where = `/${relative(DIST, file)}`;
   const html = await readFile(file, 'utf8');
+  if (where === `${playgroundRoute}index.html`) {
+    checkPlaygroundRedirect(html, fail);
+    continue;
+  }
 
   // --- head -----------------------------------------------------------
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];

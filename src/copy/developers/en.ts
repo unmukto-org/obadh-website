@@ -4,8 +4,8 @@ import { LINKS, SITE } from '../../config';
 /*
   The engine, for people who want to build on it rather than type with it.
 
-  Every fact here is checkable against obadh_engine 1.0.0: the README, the
-  CHANGELOG, models.lock and web/packages/obadh/README.md. The code samples were
+  References: README.md, CHANGELOG.md, models.lock and web/packages/obadh/README.md
+  for the engine release named in SITE.versions. The code samples were
   run as printed, the Rust against the published crate and the JavaScript
   against the published npm package with the pinned model files, and the Bangla
   in their comments is what came back.
@@ -20,7 +20,7 @@ export const developers: DevelopersContent = {
   meta: {
     title: 'Obadh for developers: the Bangla typing engine as a library',
     description:
-      'obadh_engine 1.0 types Bangla from Roman keys and ranks corrections and next words. An npm package, a Rust crate and a C library, MIT licensed.',
+      'obadh_engine types Bangla from Roman keys and ranks corrections and next words. An npm package, a Rust crate and a C library, MIT licensed.',
     ogTitle: 'Build on Obadh',
     ogDescription:
       'The Obadh engine as an npm package, a Rust crate and a C library. Typing rules, corrections and next words, MIT licensed.',
@@ -32,7 +32,7 @@ export const developers: DevelopersContent = {
   eyebrow: 'Developers',
   heading: 'Obadh’s engine, as a library',
   standfirst:
-    'Version 1.0 types Bangla from Roman keys by rule, then ranks corrections and next words with a language model, obadh-lm. It is an npm package, a Rust crate and a C library, and all three give the same answers.',
+    'The engine types Bangla from Roman keys by rule and uses obadh-lm to rank corrections and suggest next words. The npm package, Rust crate and C library give the same answers.',
 
   ways: [
     {
@@ -280,7 +280,7 @@ assert_eq!(bangla, "আজি এ প্রভাতে রবির কর");`,
       heading: 'The model files',
       lede: 'Six files, opened as one set. Only the lexicon is required: when another file is missing, the features that need it are off and the rest work.',
       table: {
-        caption: 'The set that engine 1.0.0 pins',
+        caption: `Model files for engine ${SITE.versions.engine}`,
         head: ['File', 'Size', 'What it is'],
         rows: [
           ['<code>bn.fst</code>', '8.8 MB', 'The Bangla lexicon, with word frequencies'],

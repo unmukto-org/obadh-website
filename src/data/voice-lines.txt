@@ -1,0 +1,59 @@
+# What the home page's voice scene says, in Obadh's Roman keys, one line each.
+# These are things people say into a phone to friends and family, not prose.
+# scripts/feature-words.mjs composes each with the engine and keeps the ones
+# that fit the scene (24 characters). Check the Bangla it prints before
+# committing: a missing o between two consonants joins them into a conjunct.
+ca khabi bikele?
+kI korochis?
+koi tui?
+kheyechis?
+ekoTu pore phOn dicchi
+basay pOU^che janas
+ajoke asote parobO na re
+kaloke dekha hobe
+accha, Thik ache
+jyame aTke achi
+doS miniTe asochi
+ekoTu da^Ra, asochi
+kokhon asobi?
+rate kI khabi?
+ghum asoche na
+phOnoTa dhor na
+tOr kothai bhabochilam
+SorIrTa bhalO lagoche na
+OShudh kheyechO?
+sabodhane zeO
+kI khobor, kemon achis?
+asar somoy Dim niye asis
+miTiMye achi, pore bolochi
+chobiTa paTha tO
+onek dhonyobad, bhai
+hYa^, ami rastay.
+khub khide peyeche
+ajoke khub klanto lagoche
+tumi kemon achO?
+basay kokhon phirobe?
+ami ber hocchi
+tOmar jonyo opekkha korochi
+kI ze gorom poReche!
+brriShTi thamole berObO
+amma, ami pOU^che gechi
+ar pa^c miniT
+dorojaTa khOl
+kal sokale kotha hobe
+mone ache tO?
+thak, bad de
+bhalO thekO
+ekhonO ghumaoni?
+colo, ca kheye asi
+ar ekoTu ghumai
+TakaTa paThiye diyechi
+tOr jonmodin kobe re?
+klas SeSh, basay zacchi
+bajar theke kI anobO?
+aponi kOthay achen?
+ekoTu deri hobe
+porIkkha kemon holO?
+ajoke khub moja hoyeche
+karenT cole geche
+neT khub slO

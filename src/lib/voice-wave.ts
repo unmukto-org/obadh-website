@@ -3,9 +3,36 @@
  * closed path that swells in the middle and tapers to nothing at both ends.
  *
  * Shared by the server, which draws one still frame into the markup, and the
- * page, which redraws it every frame while someone is "speaking".
+ * page, which redraws it every frame while someone is "speaking". How tall
+ * each shape stands at each moment is not made up: it is how loud one part of
+ * the voice is at that moment in a recording of the sentence being written
+ * (src/data/voice-sound.json, which scripts/voice-sound.mjs builds).
  */
 export const WAVE = { w: 400, h: 100 };
+
+/** A sentence spoken: how long it takes, when each word ends, and its five parts. */
+export interface Sound {
+  /** Seconds. */
+  d: number;
+  /** The second each word has been said by, in order. */
+  at: number[];
+  /** One string for each shape, low to high: its loudness, evenly spaced over `d`. */
+  bands: string[];
+}
+
+const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+/** One part of the voice over the sentence, each moment from 0 (silence) to 1. */
+export function loudness(band: string): number[] {
+  return Array.from(band, (digit) => Math.max(0, DIGITS.indexOf(digit)) / (DIGITS.length - 1));
+}
+
+/** How loud it is `at` of the way through (0 to 1), between the two nearest moments. */
+export function loudnessAt(levels: number[], at: number): number {
+  const p = Math.min(1, Math.max(0, at)) * (levels.length - 1);
+  const i = Math.floor(p);
+  return levels[i] + ((levels[i + 1] ?? levels[i]) - levels[i]) * (p - i);
+}
 
 /** Wavelength, drift speed and phase for each of the shapes. */
 export const WAVE_LAYERS = [

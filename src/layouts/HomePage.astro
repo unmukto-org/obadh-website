@@ -85,6 +85,17 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
       <div class="hero-slot" data-reveal style="--reveal-delay: 130ms">
         <HeroType label={c.hero.animationLabel} />
       </div>
+
+      {/* The keyboard above is a picture of typing. This is where to type:
+          the editor at obadh.im, with nothing to install.
+
+          Not `data-reveal`: that waits until an element is clear of the
+          bottom eighth of the window, and on a laptop this line is the last
+          thing in the first view, so it would stay hidden until a scroll. It
+          comes in by itself, after the keyboard. */}
+      <p class="hero-try">
+        <a class="arrow" href={LINKS.playground}>{c.hero.tryIt}</a>
+      </p>
     </div>
   </section>
 
@@ -92,7 +103,7 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
   <FeatureStage lead={c.lead} features={c.features} />
 
   <!-- ----------------------------------------------------------------- avro -- -->
-  <section class="avro-band relative isolate overflow-clip" id="avro">
+  <section class="avro-band relative overflow-x-clip" id="avro">
     <div class="avro-band__alpona" aria-hidden="true">
       <span class="avro-band__light"></span>
       <span class="avro-band__art"><Alpona /></span>
@@ -273,15 +284,47 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
     }
   }
 
+  /* One thin line, a size under the body's: it is an aside to the button
+     above the keyboard, not a second button. The link is as tall as a thumb
+     without the line looking it. */
+  .hero-try {
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    animation: hero-try-in 520ms var(--ease-out) 420ms both;
+  }
+  @keyframes hero-try-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-try {
+      animation: none;
+    }
+  }
+  .hero-try .arrow {
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+  }
+
   /* --- avro ------------------------------------------------------------- */
-  /* The hero's alpona comes back here, from the other corner: the page opens
-     and closes on the same drawing. */
+  /*
+    The hero's alpona comes back here, from the other side: the page opens and
+    closes on the same drawing.
+
+    The section clips nothing from top to bottom. It used to, which cut the
+    drawing's light off straight along the section's top and bottom edges and
+    made a lit strip of it. The light is the same light; it now runs on past
+    those edges and ends where it fades out. It is clipped sideways only, so
+    nothing can be scrolled to past the right edge.
+
+    The drawing and its light are behind the whole page (z-index -1 with no
+    stacking context on the section), so cards and panels in the sections
+    around it stay in front and only the ground between them is lit.
+  */
   .avro-band {
     padding-block: clamp(5rem, 3.5rem + 6vw, 9rem) clamp(6rem, 4rem + 8vw, 11rem);
-    /* The band clips its light, which left a straight edge of lighter ground
-       under the section above. It fades in over its own empty top instead. */
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 3rem + 6vw, 9rem));
-    mask-image: linear-gradient(to bottom, transparent, #000 clamp(4rem, 3rem + 6vw, 9rem));
   }
   .avro-band__alpona {
     position: absolute;
@@ -294,6 +337,28 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
     z-index: -1;
     pointer-events: none;
     line-height: 0;
+  }
+  /*
+    On a wide screen the section is a long strip, and a corner of the drawing
+    in it reads as something cut off. There it is a half circle on the right
+    edge, level with the slogan.
+
+    The slogan and the drawing are sized together so that the one never runs
+    under the other: the line is 9.4em across, centred, and the drawing gets
+    what is left on its side, less 3.5rem of clear ground, up to 38rem. On a
+    laptop the slogan gives up a little size for it; from about 1500px both
+    are at full size. Narrower than this there is no room beside the words, so
+    the drawing stays in the corner below them.
+  */
+  @media (min-width: 72rem) {
+    .avro-band {
+      --slogan-size: min(var(--text-display), 5.6vw);
+    }
+    .avro-band__alpona {
+      inset-block: 50% auto;
+      --alpona-size: min(38rem, 100vw - 9.4 * var(--slogan-size) - 7rem);
+      translate: 50% -50%;
+    }
   }
   .avro-band__light {
     position: absolute;
@@ -309,8 +374,19 @@ const schema = [softwareApplication('ios'), softwareApplication('macos')];
     inset: 0;
     display: block;
     opacity: 0.8;
+    /* In the corner, the drawing's lower half is under the section below. The
+       light may run on down there; the drawing stops at this section's edge,
+       or it shows again in the margins beside the block that follows. */
+    clip-path: inset(0 0 50% 0);
     -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, transparent 5%, #000 16%);
     mask-image: radial-gradient(60% 60% at 50% 50%, transparent 5%, #000 16%);
+  }
+  /* After the rule above, or that one wins and the half circle loses its
+     lower half. */
+  @media (min-width: 72rem) {
+    .avro-band__art {
+      clip-path: none;
+    }
   }
 
   /* --- get -------------------------------------------------------------- */

@@ -93,6 +93,8 @@ export interface HomeContent {
     cta: string;
     /** Read out in place of the typing animation. */
     animationLabel: string;
+    /** One thin line under the keyboard, linking to the playground at obadh.im. */
+    tryIt: string;
   };
   /** The wide first frame: the keyboard among its themes. */
   lead: { heading: string; alt: string };

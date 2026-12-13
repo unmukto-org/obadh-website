@@ -1,269 +1,170 @@
 ---
 /**
- * Avro's line, with one word written into it.
+ * Avro's line, with one word typed into it.
  *
  * Avro's slogan is ভাষা হোক উন্মুক্ত. Obadh's is the same sentence with আরও
- * added. Printing both, one under the other, made the relationship a caption
- * you had to work out. This is a proofreader's insertion instead: the original
- * line stands, a caret opens between হোক and উন্মুক্ত, and the added word is
- * written in above it by hand.
+ * added. This is a keyboard, so the word is added the way a keyboard adds one:
+ * the original line stands, a text caret lands between হোক and উন্মুক্ত, the
+ * line parts and আরও is typed there, a key at a time, underlined while it is
+ * being composed as marked text is in every app.
  *
- * That mark is the whole tribute, the line was already right, and this is one
- * word added to it rather than a replacement for it. Nothing goes under it and
- * there is no caption. If a caption feels necessary, the caption is wrong.
+ * At rest it is one line on one baseline, evenly spaced, with the added word
+ * in the brand's colour and nothing else to look at. It used to be a
+ * proofreader's insertion: a caret wedged into the line and the word floating
+ * above it, off the caret's centre and off the baseline. However it was
+ * nudged, that left three things that nearly lined up. A sentence does not
+ * have that problem.
  *
- * It is written, not revealed. Each word is laid down in turn by a soft-edged
- * mask that leans the way the hand does, bright while the ink is wet and
- * settling to the page's ink as it dries, with the pen lifted between words.
- * Then the line parts, the caret is drawn in one stroke, and the added word is
- * written above it the same way. The face is a brush hand, so the only honest
- * way to bring it on is as writing.
+ * Nothing goes under it and there is no caption. If a caption feels necessary,
+ * the caption is wrong.
  *
- * The Bangla is split only at spaces. A space is a word boundary and nothing
- * shapes across it, so the words render exactly as the whole sentence would.
- * Never split Bangla anywhere else.
+ * The Bangla is never split inside a word. The steps of the word going in are
+ * whole strings, the ones the engine composes for the keys a, r, o, O, set as
+ * text and shaped by the browser.
  *
  * omicronlab.com sets the slogan with an exclamation mark. It is set without
  * one here: silently editing someone's punctuation would be worse than either
- * choice, and the two halves have to stay typographically parallel.
+ * choice.
  */
 interface Props {
-  /** Read out in place of the mark, since the visual order is not the read order. */
+  /** Read out in place of the line, which changes while it is being typed. */
   label: string;
 }
 
 const { label } = Astro.props;
+
+/* What is on the line after each key of `aroO`, from the engine. The third
+   key changes nothing yet: o after a consonant is its inherent vowel. */
+const steps = ['আ', 'আর', 'আর', 'আরও'];
 ---
 
-<div class="avro" data-avro>
+<div class="avro" data-avro data-steps={JSON.stringify(steps)}>
   <p class="visually-hidden" set:html={label} />
 
+  {/* No whitespace inside the slot but its one trailing space, which is the
+      space between the added word and the next. */}
   <p class="avro__line" lang="bn" aria-hidden="true">
-    <span class="avro__w" data-w style="--took: 460ms">ভাষা</span>{' '}<span class="avro__w" data-w style="--took: 420ms"
-      >হোক</span
-    >{' '}<span class="avro__insert" data-insert
-      ><span class="avro__word" data-word>আরও</span><span class="avro__caret"
-        ><svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true"
-          ><path
-            d="M2 12 14 3l12 9"
-            pathLength="1"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path></svg
-        ></span
-      ></span
-    ><span class="avro__w" data-w style="--took: 700ms">উন্মুক্ত</span>
+    <span>ভাষা হোক</span>{' '}<span class="avro__break"></span><span class="avro__slot" data-slot
+      ><span class="avro__word" data-word>আরও</span><span class="avro__caret" data-caret></span>{' '}</span
+    ><span>উন্মুক্ত</span>
   </p>
 </div>
 
 <style>
-  /*
-    How far a word has been written. A registered property so it can be
-    animated: an unregistered custom property would jump rather than sweep.
-    The resting value is past the end, not at it, because the ink's edge is
-    soft: a word at 100% would still be fading out over its last strokes for
-    anyone who never saw the animation (reduced motion, scripts off, a
-    crawler's render).
-  */
-  @property --ink {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 130%;
-  }
-
   .avro {
     display: grid;
     justify-items: center;
   }
 
   .avro__line {
-    /* One hand for the whole sentence, the word written in included. A brush
-       face on the line and another on the word read as two people; this is
-       one line, marked up by the person who wrote it. */
-    font-family: var(--font-hand);
+    /* The face the line is set in inside the apps and in the footer. */
+    font-family: var(--font-serif-bn);
+    font-weight: 400;
     /*
-      One line at every width. The sentence is the whole point of the mark, and
-      broken across two lines on a phone the caret no longer sits between the
-      two words it separates. In Galada the words measure 6.26em and the caret
-      opens 0.62em between them, so the size is capped at a seventh of the
-      viewport less the page gutters, which leaves a little air either side:
-      40px on a 320px phone, the full display size from about 630px up.
+      One line where there is room for it. In Tiro the whole sentence measures
+      9.4em, so the size is the display size or a tenth of the viewport less
+      the gutters, whichever is smaller. On a phone that would be small type,
+      so there it is two lines, broken before the added word, and sized to the
+      longer of them (4.9em).
       Measured with the font loaded. Change the face and re-measure.
+
+      A page can set --slogan-size instead, when something beside the line has
+      to be sized with it: the home page does, for the drawing on its right.
     */
-    font-size: min(var(--text-display), calc((100vw - 2.5rem) / 7));
-    white-space: nowrap;
-    line-height: 1.26;
+    font-size: var(--slogan-size, min(var(--text-display), calc((100vw - 2.5rem) / 10)));
+    line-height: 1.3;
     letter-spacing: 0;
-    /* Room above the line for the word written into it. */
-    padding-block: 1.66em 0.06em;
+    white-space: nowrap;
     color: var(--color-ink);
     text-align: center;
+    padding-block: 0.08em;
+  }
+  .avro__break {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .avro__line {
+      font-size: min(4.5rem, calc((100vw - 2.5rem) / 5.4));
+    }
+    .avro__break {
+      display: block;
+    }
   }
 
   /*
     The words take the line's face. They would not by themselves: the global
     :lang(bn) rule in app.css sets the Bangla face on every Bangla element
-    directly, which beats anything inherited, so the sentence rendered in Anek
-    whatever .avro__line asked for. For a long time this line was believed to
-    be in Tiro and never was. This makes the line's font-family the one that
-    counts.
+    directly, which beats anything inherited.
   */
-  .avro__line > span {
+  .avro__line span {
     font-family: inherit;
   }
 
   /*
-    A word, and the ink it is written in.
-
-    Not a stroke-path draw-on: that needs single-stroke skeletons of each
-    letterform, and Bengali shapes conjuncts (ন্ম, ক্ত) across characters at
-    render time. Only the browser's own shaper gets those right, so the text
-    stays live text and the ink is a mask over it: an edge that crosses the
-    word left to right, leaning with the hand and soft, as a brush leaves the
-    paper wet behind it. Each word has its own, so the time the pen takes is
-    the word's and not the width of the page.
-
-    The box is padded and pulled back by the same amount: the mask stops at
-    the box, and this hand swings above and below its line and past its ends.
+    Where the word goes in. At rest it is as wide as what is in it, the word
+    and the space after it. While the word is typed the script gives it a
+    width for each key and it grows to it, so the line parts smoothly and the
+    new letters come out from under the edge. Clipped sideways only: Bangla
+    rises above its line and hangs below it.
   */
-  .avro__w,
-  .avro__word {
-    -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--ink) - 26%), transparent var(--ink));
-    mask-image: linear-gradient(100deg, #000 calc(var(--ink) - 26%), transparent var(--ink));
-  }
-  .avro__w {
-    display: inline-block;
-    padding: 0.6em 0.22em 0.4em;
-    margin: -0.6em -0.22em -0.4em;
-  }
-
-  /* Before it is written: nothing, and the ink that will come is wet. */
-  [data-avro][data-armed] .avro__w {
-    --ink: 0%;
-    color: var(--color-brand-ink);
-  }
-  /* Written: the edge crosses, and behind it the ink dries to the page's. */
-  [data-avro][data-armed] .avro__w[data-written] {
-    --ink: 130%;
-    color: var(--color-ink);
-    transition:
-      --ink var(--took) cubic-bezier(0.5, 0.05, 0.3, 1),
-      color 1100ms linear calc(var(--took) * 0.6);
-  }
-
-  /*
-    The gap the caret opens in the line: room for the caret and no more.
-
-    It used to widen to the full width of the word going in, which pushed হোক
-    and উন্মুক্ত apart and left the caret alone in a hole, pointing at nothing.
-    A proofreader's insertion does the opposite. The line stays as it was
-    written, the caret squeezes in at the baseline, and the word is written
-    above, overhanging the words either side. The caret is the mark; the words
-    do not step aside for it.
-  */
-  .avro__insert {
-    --gap: 0.62em;
+  .avro__slot {
     position: relative;
     display: inline-block;
-    width: var(--gap);
     vertical-align: baseline;
-    color: var(--color-brand);
-    transition: width 520ms var(--ease-soft);
+    white-space: pre;
+    text-align: start;
+    overflow-x: clip;
+    overflow-y: visible;
+    transition: width 240ms var(--ease-soft);
   }
 
+  .avro__word {
+    color: var(--color-brand-ink);
+    /* Marked text: underlined while it is composed, as in the hero. The
+       underline is always there and only its colour changes, so committing
+       the word moves nothing. */
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.035em;
+    text-underline-offset: 0.26em;
+    text-decoration-skip-ink: none;
+    transition: text-decoration-color 320ms var(--ease-out);
+  }
+  .avro__word[data-marked] {
+    text-decoration-color: color-mix(in srgb, var(--color-brand) 80%, transparent);
+    transition: none;
+  }
+
+  /* The text caret. It is only ever on the page while the script is typing. */
   .avro__caret {
     position: absolute;
-    inset-inline-start: 50%;
-    /* On the baseline, pointing up into the gap. */
-    inset-block-end: 0.08em;
-    translate: -50% 0;
-    display: block;
-  }
-
-  .avro__caret svg {
-    display: block;
-    width: 0.5em;
-    height: auto;
-  }
-
-  /*
-    The same hand as the line, smaller and in the brand colour, so it reads as
-    a word added to the sentence rather than a second voice. It used to be
-    Tiro's italic under a Tiro line: the same family, but thin and sloped
-    beside an upright line, so it read as a stranger to it.
-  */
-  .avro__word {
-    position: absolute;
-    inset-inline-start: 50%;
-    /* High enough to clear উ, whose head rises above the headline: with the
-       words no longer parted, the word overhangs উন্মুক্ত. Galada's উ curls up
-       higher than Anek's did, and at 1.35em its ও touched that curl; 1.6em
-       leaves clear air and still reads as written just above the line, which
-       is where a proofreader writes an insertion. */
-    inset-block-end: 1.6em;
-    translate: -50% 0;
-    font-family: var(--font-hand);
-    font-size: 0.6em;
-    line-height: 1.1;
-    white-space: nowrap;
-    color: var(--color-brand);
-    /* Room for the mask, as on the line's words. */
-    padding: 0.5em 0.3em 0.35em;
-    margin-block-end: -0.35em;
-  }
-
-  /*
-    The finished mark is the default, so it is what a reader without
-    JavaScript gets and what is on the page before the script runs. `armed`
-    hands it over to the script, which then plays it.
-  */
-  [data-insert][data-armed] {
-    width: 0;
-  }
-
-  /* The caret is one stroke: up to the point and down again. */
-  [data-insert][data-armed] .avro__caret path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  [data-insert][data-armed] .avro__caret {
+    inset-block: 0.2em 0.14em;
+    inset-inline-start: var(--at, 0px);
+    width: 0.045em;
+    min-width: 2px;
+    border-radius: 1px;
+    background: var(--color-brand);
     opacity: 0;
-  }
-
-  [data-insert][data-armed] .avro__word {
-    --ink: 0%;
-    color: var(--color-brand-ink);
-  }
-
-  [data-insert][data-armed][data-open] {
-    width: var(--gap);
-  }
-
-  [data-insert][data-armed][data-open] .avro__caret {
-    opacity: 1;
-    transition: opacity 60ms linear 140ms;
-  }
-  [data-insert][data-armed][data-open] .avro__caret path {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 420ms cubic-bezier(0.5, 0.05, 0.3, 1) 140ms;
-  }
-
-  [data-insert][data-armed][data-written] .avro__word {
-    --ink: 130%;
-    color: var(--color-brand);
     transition:
-      --ink 640ms cubic-bezier(0.5, 0.05, 0.3, 1),
-      color 1100ms linear 400ms;
+      inset-inline-start 240ms var(--ease-soft),
+      opacity 200ms linear;
+  }
+  .avro__caret[data-on] {
+    opacity: 1;
+  }
+  .avro__caret[data-blink] {
+    animation: avro-blink 1.06s steps(1, end) infinite;
+  }
+  @keyframes avro-blink {
+    50% {
+      opacity: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .avro__w,
-    .avro__insert,
-    .avro__caret,
-    .avro__caret path,
-    .avro__word {
+    .avro__slot,
+    .avro__word,
+    .avro__caret {
       transition: none;
     }
   }
@@ -271,19 +172,44 @@ const { label } = Astro.props;
 
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-avro]')) {
-    const insert = root.querySelector<HTMLElement>('[data-insert]');
-    const words = [...root.querySelectorAll<HTMLElement>('[data-w]')];
-    if (!insert || !words.length) continue;
+    const slot = root.querySelector<HTMLElement>('[data-slot]');
+    const word = root.querySelector<HTMLElement>('[data-word]');
+    const caret = root.querySelector<HTMLElement>('[data-caret]');
+    if (!slot || !word || !caret) continue;
 
+    // Without the script, or with reduced motion, the page shows the finished
+    // line, which is the markup as it stands.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
 
-    // Until this attribute is set the CSS shows the finished mark, so nothing
-    // is ever hidden by a script that failed to run.
-    insert.dataset.armed = '';
-    root.dataset.armed = '';
-
+    const steps: string[] = JSON.parse(root.dataset.steps ?? '[]');
+    const whole = word.textContent ?? '';
     const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
-    const took = (word: HTMLElement) => parseFloat(word.style.getPropertyValue('--took')) || 500;
+
+    /** How wide the word is with `text` in it, in the line's own face and size. */
+    const measure = (text: string) => {
+      const was = word.textContent;
+      word.textContent = text;
+      const width = word.getBoundingClientRect().width;
+      word.textContent = was;
+      return width;
+    };
+
+    /** The line as Avro wrote it: nothing in the slot, and no room for it. */
+    const empty = () => {
+      word.textContent = '';
+      slot.style.width = '0px';
+      caret.style.setProperty('--at', '0px');
+    };
+
+    /** `text` in the slot, the slot as wide as it and its space, the caret after it. */
+    const put = (text: string, space: number) => {
+      const width = measure(text);
+      word.textContent = text;
+      slot.style.width = `${width + space}px`;
+      caret.style.setProperty('--at', `${width}px`);
+    };
+
+    empty();
 
     let done = false;
     const watcher = new IntersectionObserver(
@@ -291,17 +217,42 @@ const { label } = Astro.props;
         if (done || !entries.some((entry) => entry.isIntersecting)) return;
         done = true;
         watcher.disconnect();
-        // The line as Avro wrote it, a word at a time, the pen lifting between.
-        for (const word of words) {
-          word.dataset.written = '';
-          await wait(took(word) + 130);
+        await document.fonts.ready;
+
+        // The space after the word: the slot's own width less the word's.
+        slot.style.width = '';
+        word.textContent = whole;
+        const space = slot.getBoundingClientRect().width - word.getBoundingClientRect().width;
+        const still = slot.style.transition;
+        slot.style.transition = 'none';
+        empty();
+        void slot.offsetWidth;
+        slot.style.transition = still;
+
+        // The line stands as it was. Then the caret lands in it.
+        await wait(700);
+        caret.dataset.on = '';
+        caret.dataset.blink = '';
+        await wait(1100);
+
+        // Typed, a key at a time, and marked while it is being composed.
+        delete caret.dataset.blink;
+        word.dataset.marked = '';
+        for (const step of steps) {
+          put(step, space);
+          await wait(210);
         }
-        // It stands for a moment as it was. Then it parts, the caret is drawn,
-        // and the word is written in above.
-        await wait(360);
-        insert.dataset.open = '';
-        await wait(600);
-        insert.dataset.written = '';
+        put(whole, space);
+
+        // Committed: the mark goes, the caret waits a moment and goes too.
+        await wait(520);
+        delete word.dataset.marked;
+        caret.dataset.blink = '';
+        await wait(1700);
+        delete caret.dataset.blink;
+        delete caret.dataset.on;
+        // Back to its own width, so a resize or a late font cannot leave it wrong.
+        slot.style.width = '';
       },
       { threshold: 0.55 },
     );

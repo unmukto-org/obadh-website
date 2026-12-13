@@ -31,51 +31,32 @@ const c = t.community;
 ---
 
 {/*
-  Three columns and a base line. The two community marks sit under the tagline
-  as icon buttons rather than holding up a column of their own for two links,
-  the page list runs in two columns so the longest list no longer sets the
-  height of the whole footer, and the fine print moves to a single line at the
-  foot where fine print is looked for.
+  The footer is the page's own ground, not a slab of another colour under it:
+  a hairline, then the mark and the line the apps carry on one side and the
+  pages on the other, then a base line with the fine print and the two
+  community marks.
+
+  The pages are three short columns, each of one kind (getting Obadh, using
+  it, the project), and need no label over them. The heading is still there
+  for a screen reader, and scripts/smoke.mjs reads it.
 
   `site-footer` carries no styles; it is what scripts/smoke.mjs addresses.
 */}
-<footer class="site-footer mt-auto bg-raise">
+<footer class="site-footer mt-auto">
   <div class="shell">
-    <div class="grid gap-10 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12">
-      <div class="grid content-start gap-5">
+    <div class="footer-top">
+      <div class="grid content-start gap-4">
         <a class="flex w-fit items-center gap-2.5 no-underline" href={localizedPath('/', locale)}>
           <Mark size={30} decorative />
           <span class="text-lg font-semibold tracking-tight">Obadh</span>
         </a>
         <Tagline size="lg" />
-        <ul class="flex gap-2" aria-label={c.heading}>
-          <li>
-            <a class="footer-social" href={LINKS.discord} aria-label={c.discordLabel} title={c.discordLabel}>
-              <BrandIcon name="discord" size={20} />
-            </a>
-          </li>
-          <li>
-            {/* Opens the same panel as the header's icon, which lives in the
-                header on every page, so there is one copy of it. */}
-            <button
-              class="footer-social"
-              type="button"
-              popovertarget="repo-menu"
-              aria-label={c.githubLabel}
-              title={c.githubLabel}
-            >
-              <BrandIcon name="github" size={18} />
-            </button>
-          </li>
-        </ul>
       </div>
 
-      <nav class="grid content-start gap-4" aria-label={f.pages}>
-        <h2 class="footer-heading">{f.pages}</h2>
-        {/* Fills down, then across, so each column reads in order: a
-            row-first grid put Download, Developers, FAQ and Privacy in one
-            column. Four rows fit the seven pages as four and three. */}
-        <ul class="grid grid-flow-col grid-cols-3 grid-rows-3 gap-x-6 gap-y-2.5">
+      <nav aria-label={f.pages}>
+        <h2 class="visually-hidden">{f.pages}</h2>
+        {/* Fills down, then across, so each column reads in order. */}
+        <ul class="footer-pages">
           {
             pages.map((page) => (
               <li>
@@ -88,24 +69,64 @@ const c = t.community;
         </ul>
       </nav>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-hair py-5 text-xs text-faint">
-      <p>{f.licenseLine}</p>
-      {f.staticNote && <p>{f.staticNote}</p>}
+
+    <div class="footer-base">
+      <div class="footer-fine">
+        <p>{f.licenseLine}</p>
+        {f.staticNote && <p>{f.staticNote}</p>}
+      </div>
+      <ul class="flex" aria-label={c.heading}>
+        <li>
+          <a class="footer-social" href={LINKS.discord} aria-label={c.discordLabel} title={c.discordLabel}>
+            <BrandIcon name="discord" size={20} />
+          </a>
+        </li>
+        <li>
+          {/* Opens the same panel as the header's icon, which lives in the
+              header on every page, so there is one copy of it. */}
+          <button
+            class="footer-social"
+            type="button"
+            popovertarget="repo-menu"
+            aria-label={c.githubLabel}
+            title={c.githubLabel}
+          >
+            <BrandIcon name="github" size={18} />
+          </button>
+        </li>
+      </ul>
     </div>
   </div>
 </footer>
 
 <style>
-  /* Small and quiet, and not uppercased in CSS: scripts/smoke.mjs checks that,
-     because an uppercase transform reads a Bangla heading as nothing at all. */
-  .footer-heading {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--color-faint);
+  .footer-top {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-top: 1px solid var(--color-hair);
+  }
+  @media (min-width: 48rem) {
+    .footer-top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem;
+    }
   }
 
+  .footer-pages {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    justify-content: space-between;
+    gap: 0.25rem clamp(1.5rem, 5vw, 4.5rem);
+  }
+
+  /* A link is its whole row, tall enough for a thumb. */
   .footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
     font-size: var(--text-sm);
     color: var(--color-muted);
     text-decoration: none;
@@ -116,28 +137,47 @@ const c = t.community;
     color: var(--color-brand-ink);
   }
 
-  /* Outlined rather than filled, so they read as buttons against the footer's
-     own surface without competing with the page's one filled button. */
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block-end: 1.5rem;
+  }
+
+  .footer-fine {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    font-size: var(--text-xs);
+    color: var(--color-faint);
+  }
+
+  /* The header's icons, again: bare, and lit on the way over them. The pair is
+     pulled out by the icons' own padding, so the glyphs end on the shell's
+     edge: the right one beside the fine print, the left one under it on a
+     phone, where the pair wraps to a line of its own. */
   .footer-social {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--color-hair-strong);
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 999px;
     color: var(--color-muted);
     background: transparent;
     cursor: pointer;
     transition:
       color 140ms var(--ease-out),
-      background-color 140ms var(--ease-out),
-      border-color 140ms var(--ease-out);
+      background-color 140ms var(--ease-out);
+  }
+  .footer-base ul {
+    margin-inline: -0.75rem;
   }
 
   .footer-social:hover,
   .footer-social:focus-visible {
     color: var(--color-ink);
-    border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
-    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
 </style>

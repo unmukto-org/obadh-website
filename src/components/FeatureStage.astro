@@ -27,8 +27,10 @@
  *
  * What the drawn scenes show is not written here. It comes from
  * src/data/feature-words.json, which scripts/feature-words.mjs builds from the
- * engine, its autocorrect and its emoji map. The first frame of each is
- * rendered below; the rest is fetched once the page is up.
+ * engine, its autocorrect and its emoji map. The voice scene's waveform is the
+ * sound of its sentence, measured from a recording of it: src/data/
+ * voice-sound.json, which scripts/voice-sound.mjs builds. The first frame of
+ * each is rendered below; the rest is fetched once the page is up.
  *
  * NEVER SPLIT THE BANGLA INTO PER-CHARACTER SPANS (see HeroType.astro). Every
  * string here is set whole.
@@ -36,8 +38,9 @@
 import { Picture } from 'astro:assets';
 import ThemeFan from './ThemeFan.astro';
 import words from '../data/feature-words.json';
+import voiceSound from '../data/voice-sound.json';
 import gifsStill from '../assets/keyboards/gifs-still.png';
-import { WAVE, WAVE_LAYERS, wavePath } from '../lib/voice-wave';
+import { WAVE, WAVE_LAYERS, wavePath, type Sound } from '../lib/voice-wave';
 import type { Feature, HomeContent } from '../copy/types';
 
 interface Props {
@@ -51,8 +54,9 @@ const { lead, features } = Astro.props;
 const LETTERS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 
 /* The first frame of each scene. */
+const SAID_FIRST = 'চা খাবি বিকেলে?';
 const first = {
-  said: 'চা খাবি বিকেলে?',
+  said: { said: SAID_FIRST, ...(voiceSound.sound as Record<string, Sound>)[SAID_FIRST] },
   spell: words.spell[0],
   emoji: words.emoji.find((e) => e.emoji.length === 3) ?? words.emoji[0],
   swipe: words.swipe.find((s) => s.keys === 'lekha') ?? words.swipe[0],
@@ -75,8 +79,8 @@ const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
             {/* ---- voice: the microphone, the sound, and what it wrote ---- */}
             {feature.shot === 'voice' && (
               <>
-                <p class="line"><span><span lang="bn" data-line>{first.said}</span><span class="line__caret" /></span></p>
-                <div class="voice">
+                <p class="line"><span><span lang="bn" data-line>{first.said.said}</span><span class="line__caret" /></span></p>
+                <div class="voice" data-first={JSON.stringify(first.said)}>
                   <span class="mic">
                     <svg viewBox="0 0 24 24" width="24" height="24">
                       <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
@@ -652,11 +656,13 @@ const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
 </style>
 
 <script>
-  import { WAVE_LAYERS, wavePath } from '../lib/voice-wave';
+  import { WAVE_LAYERS, loudness, loudnessAt, wavePath, type Sound } from '../lib/voice-wave';
 
   type Shot = 'voice' | 'spell' | 'emoji' | 'swipe';
   type Wait = (ms: number) => Promise<void>;
   type Words = typeof import('../data/feature-words.json');
+  /** Each sentence the voice scene can say, as it sounds. */
+  type Sounds = Record<string, Sound>;
 
   /*
     Each scene is rendered in a finished frame, which is the whole of it for
@@ -694,7 +700,7 @@ const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
     /** Whether what it shows is let go before the next moment. */
     clears: boolean;
     /** The library has arrived. */
-    stock: (words: Words) => void;
+    stock: (words: Words, sounds: Sounds) => void;
     /** Takes up the next thing to show. */
     next: () => void | Promise<void>;
     /** Back to the beginning, with nothing moving. */
@@ -747,50 +753,75 @@ const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
 
     switch (shot) {
       case 'voice': {
+        type Said = Sound & { said: string };
+        /** With nobody speaking the sound is nearly a line. */
+        const QUIET = 0.16;
         const waves = [...root.querySelectorAll<SVGPathElement>('[data-wave]')];
-        let said = line?.textContent ?? '';
-        let deal: (() => string) | undefined;
-        let level = 0.55;
-        let levelTo = 0.55;
+        let item = opening<Said>();
+        let parts = item.bands.map(loudness);
+        let deal: (() => Said) | undefined;
+        /** How tall each shape stands now, and the moment the speaking began. */
+        const level = waves.map(() => QUIET);
+        let began: number | undefined;
+        let before = 0;
         let frame: number | undefined;
         const draw = (now: number) => {
-          level += (levelTo - level) * 0.07;
-          for (const [i, path] of waves.entries()) path.setAttribute('d', wavePath(WAVE_LAYERS[i], now / 1000, level));
+          const through = began === undefined ? -1 : (now - began) / (item.d * 1000);
+          const speaking = through >= 0 && through <= 1;
+          // The voice as a whole gives every shape its body; its own part of
+          // the voice gives each the rest, so no two move alike.
+          const whole = speaking ? Math.max(...parts.map((part) => loudnessAt(part, through))) : 0;
+          const passed = Math.min(64, now - before);
+          before = now;
+          for (const [i, path] of waves.entries()) {
+            const own = speaking ? loudnessAt(parts[i] ?? parts[0], through) : 0;
+            const to = QUIET + (1 - QUIET) * Math.min(1, 0.55 * whole + 0.6 * own);
+            // Up as fast as a voice rises, down a little slower, as a meter does.
+            level[i] += (to - level[i]) * (1 - Math.exp(-passed / (to > level[i] ? 45 : 120)));
+            path.setAttribute('d', wavePath(WAVE_LAYERS[i], now / 1000, level[i]));
+          }
           frame = requestAnimationFrame(draw);
         };
         const stop = () => {
           if (frame !== undefined) cancelAnimationFrame(frame);
           frame = undefined;
+          began = undefined;
         };
         return {
           rest: 4200,
           clears: true,
-          stock(words) {
-            deal = dealer(words.voice);
+          stock(words, sounds) {
+            // Only what has been recorded can be said.
+            const voiced = words.voice.filter((said) => sounds[said]).map((said) => ({ said, ...sounds[said] }));
+            if (voiced.length) deal = dealer(voiced, voiced.find((v) => v.said === item.said));
           },
           next() {
-            if (deal) said = deal();
+            if (deal) item = deal();
+            parts = item.bands.map(loudness);
           },
           wind() {
             stop();
             write('');
-            level = levelTo = 0.08;
-            for (const [i, path] of waves.entries()) path.setAttribute('d', wavePath(WAVE_LAYERS[i], 0.6, level));
+            level.fill(0.08);
+            for (const [i, path] of waves.entries()) path.setAttribute('d', wavePath(WAVE_LAYERS[i], 0.6, level[i]));
           },
           async play(wait) {
             try {
+              before = performance.now();
               frame = requestAnimationFrame(draw);
-              levelTo = 1;
-              // It is written as it is heard: a word at a time.
-              const heard = said.split(' ');
+              // The microphone is open a moment before anybody speaks.
+              await wait(420);
+              const from = (began = performance.now());
+              const until = (second: number) => wait(Math.max(0, from + second * 1000 - performance.now()));
+              // It is spoken at the speed it was spoken, and written as it is
+              // heard: each word when it has been said.
+              const heard = item.said.split(' ');
               for (const [i] of heard.entries()) {
-                await wait(i === 0 ? 520 : 380);
+                await until(item.at[i] ?? item.d);
                 write(heard.slice(0, i + 1).join(' '));
               }
-              await wait(450);
               // Nobody is speaking now, so the sound dies down, nearly to a line.
-              levelTo = 0.16;
-              await wait(1100);
+              await until(item.d + 1.1);
             } finally {
               stop();
             }
@@ -1087,8 +1118,8 @@ const stillWave = WAVE_LAYERS.map((layer) => wavePath(layer, 0.6, 0.85));
   // fetched after the page is up.
   if (scenes.length) {
     const fetchWords = () =>
-      void import('../data/feature-words.json').then((words) => {
-        for (const scene of scenes) scene.stock(words.default);
+      void Promise.all([import('../data/feature-words.json'), import('../data/voice-sound.json')]).then(([words, sounds]) => {
+        for (const scene of scenes) scene.stock(words.default, sounds.default.sound);
       });
     if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fetchWords, { timeout: 2500 });
     else globalThis.setTimeout(fetchWords, 1200);

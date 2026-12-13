@@ -5,16 +5,19 @@
  * words with emoji. (The GIF panel and the themes on that page are not drawn:
  * see scripts/feature-clip.sh and scripts/feature-shots.py.)
  *
- * Nothing in the output is written by hand. Words and their spellings come
+ * No Bangla in the output is written by hand. Words and their spellings come
  * from romanization corpora, ranked by how common the word is; every Bangla
  * string is what the engine composes for those keys; the bar's candidates are
  * the autocorrect's; the emoji are the engine's reviewed map. Words on the
- * engine's suppression list never appear.
+ * engine's suppression list never appear. The sentences the voice scene says
+ * are the one hand-written source: everyday spoken lines, kept as Roman keys
+ * in src/data/voice-lines.txt.
  *
- *   node scripts/feature-words.mjs
+ *   node scripts/feature-words.mjs           everything
+ *   node scripts/feature-words.mjs --voice   the voice sentences alone
  *
- * Needs the sibling checkouts named below. Run it again after any of them
- * changes; the JSON it writes is committed.
+ * Needs the sibling checkouts named below (--voice needs the engine only).
+ * Run it again after any of them changes; the JSON it writes is committed.
  */
 import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -34,7 +37,10 @@ const EMOJI_MAP = join(DEV, 'obadh_engine/data/emoji/map.tsv');
 const PAIRS = join(DEV, 'obadh-romanization-data/prepared');
 const OUT = join(ROOT, 'src/data/feature-words.json');
 
-for (const path of [ENGINE, CORRECT, SUPPRESSED, LEXICON, EMOJI_MAP, PAIRS]) {
+const SAID = join(ROOT, 'src/data/voice-lines.txt');
+const ONLY_VOICE = process.argv.includes('--voice');
+
+for (const path of ONLY_VOICE ? [ENGINE] : [ENGINE, CORRECT, SUPPRESSED, LEXICON, EMOJI_MAP, PAIRS]) {
   if (!existsSync(path)) {
     console.error(`Missing ${path}`);
     process.exit(2);
@@ -50,9 +56,33 @@ const SKIP = new Set(['লাশ', 'আবুল', 'বিএনপি', 'ভা
 const POOL = 48; // words kept for each scene
 const CONSIDER = 1400; // most common words looked at
 
-/* ---- sources ------------------------------------------------------------ */
-
 const lines = (path) => readFileSync(path, 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
+
+const composed = new Map();
+async function compose(text) {
+  if (!composed.has(text)) composed.set(text, (await run(ENGINE, [text])).stdout.replace(/\n$/, ''));
+  return composed.get(text);
+}
+
+/* ---- sentences, for the voice ------------------------------------------- */
+
+const voice = [];
+for (const roman of lines(SAID)) {
+  const line = await compose(roman);
+  // The engine hands a line back unchanged when it cannot compose it.
+  if (/[A-Za-z]/.test(line)) throw new Error(`The engine did not compose "${roman}"`);
+  if ([...line].length <= 24) voice.push(line);
+  else console.warn(`left out, too long for the scene: ${line}`);
+}
+
+if (ONLY_VOICE) {
+  const was = JSON.parse(readFileSync(OUT, 'utf8'));
+  writeFileSync(OUT, JSON.stringify({ ...was, voice }, null, 1) + '\n');
+  console.log(`voice ${voice.length}`);
+  process.exit(0);
+}
+
+/* ---- sources ------------------------------------------------------------ */
 
 const suppressed = new Set(lines(SUPPRESSED).map((l) => l.split('\t')[0]));
 const frequency = new Map(lines(join(PAIRS, 'bn-lexicon.tsv')).map((l) => l.split('\t')).map(([w, n]) => [w, +n]));
@@ -88,11 +118,6 @@ const EMOJI = new Map(
 
 /* ---- the engine --------------------------------------------------------- */
 
-const composed = new Map();
-async function compose(text) {
-  if (!composed.has(text)) composed.set(text, (await run(ENGINE, [text])).stdout.replace(/\n$/, ''));
-  return composed.get(text);
-}
 /** What is on the line after each key. */
 const steps = (roman) => Promise.all([...roman].map((_, i) => compose(roman.slice(0, i + 1))));
 
@@ -182,20 +207,6 @@ await each(missed.slice(0, 700), 8, async ([word, roman, typed]) => {
 });
 spell.sort((a, b) => frequency.get(b.word) - frequency.get(a.word));
 spell.length = Math.min(spell.length, POOL);
-
-/* ---- sentences, for the voice ------------------------------------------- */
-
-/* The everyday lines of the hero's first list, which the owner wrote. */
-const SAID = JSON.parse(readFileSync(join(ROOT, 'src/data/hero-lines-backup.json'), 'utf8'))
-  .groups.filter((g) => /ordinary|punctuation/.test(g.group))
-  .flatMap((g) => g.lines)
-  .filter((l) => typeof l === 'string' || !l.fix)
-  .map((l) => (typeof l === 'string' ? l : l.roman));
-const voice = [];
-for (const roman of SAID) {
-  const line = await compose(roman);
-  if ([...line].length <= 24) voice.push(line);
-}
 
 writeFileSync(
   OUT,

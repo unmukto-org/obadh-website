@@ -26,6 +26,7 @@ export const home: HomeContent = {
     badgeWord: 'বাংলা',
     headingAccent: 'fast, accurate, modern',
     cta: 'Get Obadh',
+    tryIt: 'Try it in your browser',
     // Read out in place of the animation, so the two scripts have to be marked:
     // an unmarked Bangla run here is spoken by an English voice.
     animationLabel:
@@ -81,7 +82,7 @@ export const home: HomeContent = {
    
     link: 'Where Obadh comes from',
     markLabel:
-      'Avro\u2019s line, <span lang="bn">ভাষা হোক উন্মুক্ত</span>, with one word written into it to make Obadh\u2019s: <span lang="bn">ভাষা হোক আরও উন্মুক্ত</span>.',
+      'Avro\u2019s line, <span lang="bn">ভাষা হোক উন্মুক্ত</span>, with one word typed into it to make Obadh\u2019s: <span lang="bn">ভাষা হোক আরও উন্মুক্ত</span>.',
   },
 
   get: {

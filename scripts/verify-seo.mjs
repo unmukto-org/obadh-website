@@ -14,6 +14,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkPlaygroundRedirect, playgroundRoute } from './playground-redirect.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -60,6 +61,7 @@ const attr = (html, re) => html.match(re)?.[1];
 
 // --- per page -------------------------------------------------------------
 console.log('open graph and canonical');
+if (!existsSync(join(DIST, playgroundRoute, 'index.html'))) fail(playgroundRoute, 'redirect is missing');
 
 const cards = new Set();
 let checked = 0;
@@ -67,6 +69,10 @@ let checked = 0;
 for (const file of files) {
   const route = '/' + relative(DIST, file).replace(/index\.html$/, '');
   const html = await readFile(file, 'utf8');
+  if (route === playgroundRoute) {
+    checkPlaygroundRedirect(html, fail);
+    continue;
+  }
   const noindex = /name="robots" content="[^"]*noindex/.test(html);
 
   const get = (property) =>

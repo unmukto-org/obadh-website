@@ -71,7 +71,7 @@ export const SITE = {
    * 0.11.0, in each app's rust/ObadhBridge/Cargo.toml at its release tag.
    */
   versions: {
-    engine: '1.0.0',
+    engine: '1.1.0',
     ios: '1.1',
     macos: '1.2',
   },

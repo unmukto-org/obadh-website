@@ -282,9 +282,8 @@ Nothing is attributed on the page, so nothing is misattributed.
 
 The box runs the published [`obadh-engine`](https://www.npmjs.com/package/obadh-engine) npm
 package, started with `models: false`: the typing rules alone, with no model files and no request
-to another host (`src/scripts/engine.ts`). The build emits its WebAssembly into `/_astro/`: about
-810 KB on disk, 274 KB over the wire with Brotli, fetched after first paint and only when a box on
-the page wants it.
+to another host (`src/scripts/engine.ts`). The build emits its WebAssembly as a hashed asset in
+`/_astro/`. The typing box fetches it after first paint.
 
 The finished pair is server-rendered, so the page is complete before any script runs and stays
 complete if none ever does. Nothing is sent anywhere.

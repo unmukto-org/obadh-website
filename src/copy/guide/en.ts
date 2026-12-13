@@ -277,13 +277,12 @@ export const guide: GuideContent = {
 
   /*
     What sits above the rules, for a reader who typed `valo`, got ভাল, and
-    wonders why the keyboard offered ভালো. Both pairs below are engine 1.0.0
+    wonders why the keyboard offered ভালো. Both pairs below are engine
     answers with the pinned model files: `valo` and `korce` are not rule
     spellings, so the Bangla after them is what the bar offers, not what
     scripts/verify-copy.mjs would get from the binary.
 
-    The released apps run engine 0.12.0 and 0.11.0, not 1.0, so this says where
-    obadh-lm runs today and claims nothing for the keyboards.
+    The released app versions are recorded in src/config.ts.
   */
   suggestions: {
     heading: 'Corrections and next words',
@@ -292,7 +291,7 @@ export const guide: GuideContent = {
     body: [
       'Everything on this page is the rule layer: the same keys always give the same Bangla, and no word list is consulted. Suggestions are a separate layer above it. They offer words beside what you typed, and they never change a rule.',
       'That layer reads casual spelling. Type <code>valo</code> and the rules write <span lang="bn">ভাল</span>, while the bar offers <span lang="bn">ভালো</span> beside it. For <code>korce</code> it offers <span lang="bn">করছে</span>. The word as the rules write it is always offered too, so a spelling from this page is never out of reach.',
-      'From engine 1.0, a language model, obadh-lm, orders those words by the sentence so far and proposes the next word. It runs today in the editor at <a href="https://obadh.im/">obadh.im</a>, with nothing to install. The iPhone, iPad and Mac keyboards released today still run the earlier engine.',
+      'The language model, obadh-lm, uses the sentence so far to order corrections and suggest the next word. You can try it in the editor at <a href="https://obadh.im/">obadh.im</a>.',
     ],
   },
 };

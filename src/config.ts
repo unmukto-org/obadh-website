@@ -76,7 +76,7 @@ export const SITE = {
     macos: '1.2',
   },
   /** Machine-readable date behind the privacy page's "last updated" line. */
-  privacyUpdated: '2026-12-08',
+  privacyUpdated: '2026-12-13',
   /**
    * Deployment targets: each Apple app's project.yml, and minSdk 26 in
    * obadh-android's app/build.gradle.kts, which is Android 8.0.

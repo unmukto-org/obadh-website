@@ -14,8 +14,7 @@ import type { ArticleContent } from '../types';
   Reviewed against obadh-ios release/1.1 at d81e6f9 (version 1.1, build 329,
   the build submitted to the App Store: voice typing, and GIF and sticker search
   through KLIPY in the keyboard) and obadh-macos tag v1.2 (voice typing; updater
-  unchanged since 8da440c). Android is not covered: 0.3.0 is unreleased, and its
-  sections wait on branch release/2026-12 until it ships.
+  unchanged since 8da440c) and obadh-android 0.3.0, build 9 (Google Play).
   Keep these baselines explicit: a config version bump must not silently extend
   this policy's claims to software whose privacy behavior has not been reviewed.
 */
@@ -23,7 +22,7 @@ export const privacy: ArticleContent = {
   meta: {
     title: 'Obadh privacy policy',
     description:
-      'What Obadh for iPhone, iPad and Mac keeps on your device, the two optional features that connect to the internet, and how to erase what it has learned.',
+      'What Obadh keeps on your device, when it connects to the internet, and how to delete its data on iPhone, iPad, Mac and Android.',
     ogImage: 'privacy.png',
     ogImageAlt: 'The Roman string ami tOmay bhalObasi above the Bangla it composes, আমি তোমায় ভালোবাসি',
   },
@@ -31,26 +30,26 @@ export const privacy: ArticleContent = {
   eyebrow: 'Privacy',
   heading: 'What Obadh keeps, and what it sends',
   standfirst:
-    'Typing, corrections and suggestions run on your device, and nothing you type into a text field is sent anywhere. Obadh has no account, no analytics and no server of its own. Two optional features use the internet: voice typing downloads its speech model once, and GIF and sticker search sends your search to KLIPY. What Obadh learns stays on your device, and you can erase it.',
+    'Ordinary typing, corrections and suggestions run on your device. On phones and tablets, voice typing downloads its speech model once, and online GIF and sticker searches go to KLIPY. What Obadh learns stays on your device, and you can erase it.',
 
   // The App Store privacy link points here, so this date is part of the page.
   // It matches SITE.privacyUpdated, which is what the <time> element carries.
-  updated: '8 December 2026',
+  updated: '13 December 2026',
 
   sections: [
     {
       body: [
         'A keyboard sees your messages, your searches and the words you would not say out loud, so it is fair to ask what it does with them. Each section below describes one behavior and names the source files behind it, so you can check it.',
-        'This page covers Obadh 1.1 for iPhone and iPad and Obadh 1.2 for Mac. Obadh for Android is in development and is not covered here yet.',
+        'This page covers Obadh 1.1 for iPhone and iPad, Obadh 1.2 for Mac, and Obadh 0.3.0 for Android on Google Play. Obadh is published by Unmukto.',
       ],
     },
 
     {
-      heading: 'Nothing reaches the project',
+      heading: 'Accounts and app stores',
       id: 'what-obadh-collects',
       body: [
-        'There is no account, no sign-in, no email address, no advertising identifier, no analytics SDK, no crash reporter and no telemetry. Obadh has no server, so nothing from your device reaches the project, and the project does not know how many people use it.',
-        'The one other company involved is KLIPY, and only if you turn on GIF and sticker search. The iPhone and iPad sections below list exactly what it receives.',
+        'Obadh has no user accounts, analytics SDK or crash-reporting SDK. App stores handle downloads and distribution under their own policies. If you join a Google Play test, Google explains what test information it shares with Unmukto before you opt in.',
+        'The mobile sections below describe the information sent to GitHub when you download the speech model and to KLIPY when you use online GIFs and stickers.',
       ],
     },
 
@@ -90,6 +89,33 @@ export const privacy: ArticleContent = {
       body: [
         'A keyboard extension cannot use the microphone, so the keyboard’s microphone button opens the Obadh app, and you speak there. The app uses the microphone only while its voice screen is open, and recognizes Bangla speech on the device with the downloaded model.',
         'No audio is written to storage or sent anywhere. The recognized text passes to the keyboard once, through the container the app and the keyboard share, and is deleted when the keyboard has inserted it. If it could not be inserted, the app keeps it so you can copy it, until you discard it or start another dictation.',
+      ],
+    },
+
+    {
+      heading: 'What Obadh keeps on Android',
+      id: 'android-typing-and-storage',
+      body: [
+        'Android lets the active keyboard read text around the cursor so it can edit a word and offer suggestions. Obadh uses it on the device. When learning is enabled, Obadh saves Bangla words and spellings you choose to keep. To erase them, open Settings › Privacy › Delete learned words.',
+        'Obadh also keeps your settings, text shortcuts, recent emoji, a keyboard photo if you choose one, and clipboard history if you use it. You can delete clipboard history in Settings › Clipboard. Obadh can read words from Android’s personal dictionary and add a word there at your request. Android cloud backup is disabled for Obadh’s app data. Uninstalling Obadh removes the data it keeps in its own storage.',
+      ],
+    },
+
+    {
+      heading: 'Voice typing on Android',
+      id: 'android-voice-typing',
+      body: [
+        'Obadh requests microphone permission when you first use voice typing. It uses the microphone while you dictate, recognizes Bangla speech on the device and discards the audio when dictation ends. The recognized text goes into the field where you are typing.',
+        'When you choose to download the speech model, GitHub and its download servers receive the connection details needed to serve the files, including your IP address. The request carries no audio or dictated text. To remove the files, open Settings › Voice typing › Delete speech model. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.',
+      ],
+    },
+
+    {
+      heading: 'GIFs and stickers on Android',
+      id: 'android-gifs-and-stickers',
+      body: [
+        'Online GIFs and stickers are off until you enable them. When you browse or search, Obadh sends a random identifier for this installation and your search terms, if any, to KLIPY over HTTPS. When an app accepts a GIF or sticker you pick, Obadh tells KLIPY which item you picked and the search that found it. KLIPY also receives your IP address. Ordinary typing and learned words stay on the device.',
+        'Obadh keeps up to 20 recent GIFs and 20 recent stickers as references, and up to 6 MB of preview thumbnails. To clear both, open Settings › GIFs &amp; stickers › Clear local recents &amp; thumbnails. Turning the feature off stops new requests. For information KLIPY has already received, see its <a href="https://klipy.com/support/privacy-policy">privacy policy</a>.',
       ],
     },
 
@@ -212,7 +238,7 @@ export const privacy: ArticleContent = {
       heading: 'Where to ask, and where to correct this page',
       id: 'questions-corrections-contact',
       body: [
-        'Questions about anything on this page, and corrections to it, belong in an issue on the repository they concern: <a href="https://github.com/unmukto-org/obadh_engine">obadh_engine</a>, <a href="https://github.com/unmukto-org/obadh-ios">obadh-ios</a>, <a href="https://github.com/unmukto-org/obadh-macos">obadh-macos</a>, or, for the voice typing model, <a href="https://github.com/unmukto-org/obadh-speech">obadh-speech</a>. Issues are public, so an answer given to one person is there for everyone. The <a href="/faq/">FAQ</a> answers the shorter versions of these questions, and the <a href="/contribute/">contribute page</a> says what else the project needs.',
+        'Questions about anything on this page, and corrections to it, belong in an issue on the repository they concern: <a href="https://github.com/unmukto-org/obadh_engine">obadh_engine</a>, <a href="https://github.com/unmukto-org/obadh-ios">obadh-ios</a>, <a href="https://github.com/unmukto-org/obadh-macos">obadh-macos</a>, <a href="https://github.com/unmukto-org/obadh-android">obadh-android</a>, or, for the voice typing model, <a href="https://github.com/unmukto-org/obadh-speech">obadh-speech</a>. Issues are public, so an answer given to one person is there for everyone. The <a href="/faq/">FAQ</a> answers the shorter versions of these questions, and the <a href="/contribute/">contribute page</a> says what else the project needs.',
       ],
     },
   ],

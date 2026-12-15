@@ -221,6 +221,47 @@ export interface ThanksContent extends PageContent {
   help: string;
 }
 
+/** What stays folded on /test/ until someone asks: a short question, a short answer. */
+export interface TestHint {
+  ask: string;
+  answer: string;
+}
+
+/**
+ * /test/: the Android closed test on Google Play, joined in three steps.
+ *
+ * Read on a phone by someone who was sent a link, one step to a screen. A
+ * screen is one heading, one line and one button, and the button's label is
+ * what pressing it does. Anything longer goes in the step's `hint`.
+ */
+export interface TestContent {
+  meta: Meta;
+  /** The page's own name: small, above everything, the same on every screen. */
+  heading: string;
+  /** `{n}` and `{total}` are filled in. */
+  count: string;
+  back: string;
+  /** `line` is said on a phone, `lineComputer` on a computer: each ends by
+      saying how to get back to this page, the one thing nobody guesses. */
+  steps: { heading: string; line: string; lineComputer: string; button: string; hint: TestHint }[];
+  /** After the third step. */
+  finished: {
+    heading: string;
+    line: string;
+    hint: TestHint;
+    share: { button: string; copied: string };
+    feedback: { discord: string; github: string };
+  };
+  /** On a computer, where the QR that moves the reader to their phone leads. */
+  computer: { heading: string; qrLabel: string; here: string; phone: string };
+  /** On iPhone and iPad, where this test is the wrong door. */
+  apple: { heading: string; line: string; button: string };
+  /** On Android outside Chrome: an app's own browser, where Google sign-in is
+      refused, or a browser that is likely not signed in to Google. `here` is
+      offered only in the second case. */
+  browser: { heading: string; line: string; button: string; here: string; hint: TestHint };
+}
+
 /** A code sample on /developers/. The command is the point of the block. */
 export interface CodeSample {
   /** Shown above the block, so a reader knows what they are looking at. */

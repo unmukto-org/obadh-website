@@ -1,0 +1,863 @@
+---
+/**
+ * /test/: joining the Android closed test on Google Play.
+ *
+ * Three steps, one to a screen: the Google Group (Play Console's Alpha track
+ * takes its testers from it), the opt-in page, then the store listing. Each
+ * screen is a heading, a line and the one button that opens the place where
+ * the next tap happens. That place opens in a new tab, so this page is never
+ * replaced: on Android the back button closes the new tab and lands here, and
+ * on a computer the reader switches back. Either way the page has moved on to
+ * the next step. On Android the install step opens the Google Play Store app
+ * by name, which leaves this page where it is too, and skips the "Open with"
+ * choice Samsung phones offer between Galaxy Store and Google Play.
+ *
+ * Progress is the line "Step 1 of 3" and nothing more. A big অবাধ that filled
+ * in as the steps were done, over three keycaps, read as a text box: people
+ * tried to type in it.
+ *
+ * The page changes with the device. On Android the steps are the whole page.
+ * On a computer the QR to this page leads, because the steps go wrong when
+ * they are done with a different Google account than the phone's Play Store
+ * uses, and the steps are one small button away. On iPhone and iPad it says
+ * this is the wrong door and points at the App Store.
+ *
+ * Without JavaScript the markup is the page: the three steps in order, each
+ * with its link, then what comes after. Script only folds that list into one
+ * screen at a time, so nothing here depends on it having run.
+ *
+ * noindex: it is for people who were sent the link, and it stops being true
+ * the day Obadh is public on Google Play.
+ */
+import Base from './Base.astro';
+import Alpona from '../components/Alpona.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import type { TestContent } from '../copy/types';
+import { LINKS, absoluteUrl, type Locale } from '../config';
+
+interface Props {
+  locale: Locale;
+  content: TestContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+
+const targets = [LINKS.androidTest.group, LINKS.androidTest.optIn, LINKS.androidTest.play];
+const total = c.steps.length;
+const count = (index: number) =>
+  c.count.replace('{n}', String(index + 1)).replace('{total}', String(total));
+
+const address = absoluteUrl('/test/');
+const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
+/* Opens this page in Chrome from inside another app or browser on Android. */
+const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
+---
+
+<Base
+  locale={locale}
+  route="/test/"
+  title={c.meta.title}
+  description={c.meta.description}
+  noindex
+>
+  <div class="shell">
+    <div class="test" data-test data-url={address} data-title={c.meta.title}>
+      <h1 class="eyebrow test__title">{c.heading}</h1>
+
+      {/* iPhone and iPad. */}
+      <section class="notice" data-view="apple" hidden>
+        <h2 class="stage__heading">{c.apple.heading}</h2>
+        <p class="stage__line">{c.apple.line}</p>
+        <a class="btn btn-primary stage__go" href={LINKS.appStore}>{c.apple.button}</a>
+      </section>
+
+      {/* Android outside Chrome: Google's steps need the phone's Google account. */}
+      <section class="notice" data-view="browser" hidden>
+        <h2 class="stage__heading">{c.browser.heading}</h2>
+        <p class="stage__line">{c.browser.line}</p>
+        <a class="btn btn-primary stage__go" href={inChrome}>{c.browser.button}</a>
+        <button class="quiet" type="button" data-stay hidden>{c.browser.here}</button>
+        <details class="hint">
+          <summary class="quiet">{c.browser.hint.ask}</summary>
+          <p>{c.browser.hint.answer}</p>
+        </details>
+      </section>
+
+      {/* A computer: the phone is where this goes right. */}
+      <section class="scan" data-view="scan" hidden>
+        <div class="scan__say">
+          <h2 class="scan__heading">{c.computer.heading}</h2>
+          <p class="scan__address">{addressShown}</p>
+          <button class="btn btn-ghost scan__here" type="button" data-here>{c.computer.here}</button>
+        </div>
+        <div class="scan__stage">
+          <span class="scan__art"><Alpona /></span>
+          <div class="scan__frame">
+            <i class="scan__corner"></i>
+            <i class="scan__corner"></i>
+            <i class="scan__corner"></i>
+            <i class="scan__corner"></i>
+            {/* Drawn by scripts/qr.mjs. As an image its currentColor is black, on the white tile. */}
+            <img class="scan__qr" src="/qr/test-en.svg" alt={c.computer.qrLabel} width="200" height="200" />
+          </div>
+        </div>
+      </section>
+
+      <section class="flow" data-view="flow">
+        <p class="visually-hidden" role="status" data-status></p>
+
+        <ol class="panels">
+          {
+            c.steps.map((step, index) => (
+              <li class="panel" data-panel={index} data-label={`${count(index)}: ${step.heading}`}>
+                <p class="panel__count">{count(index)}</p>
+                <h2 class="stage__heading" tabindex="-1">
+                  {step.heading}
+                </h2>
+                <p class="stage__line" data-computer={step.lineComputer}>{step.line}</p>
+                <a
+                  class="btn btn-primary stage__go"
+                  href={targets[index]}
+                  target="_blank"
+                  rel="noopener"
+                  data-go={index}
+                >
+                  {step.button}
+                </a>
+                <div class="panel__quiet">
+                  {index > 0 && (
+                    <button class="quiet quiet--back" type="button" data-back>
+                      {c.back}
+                    </button>
+                  )}
+                  <details class="hint">
+                    <summary class="quiet">{step.hint.ask}</summary>
+                    <p>{step.hint.answer}</p>
+                  </details>
+                </div>
+              </li>
+            ))
+          }
+
+          <li class="panel" data-panel={total} data-label={c.finished.heading}>
+            <h2 class="stage__heading" tabindex="-1">{c.finished.heading}</h2>
+            <p class="stage__line">{c.finished.line}</p>
+            <button class="btn btn-primary stage__go" type="button" data-share data-copied={c.finished.share.copied}>
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 15V3" />
+                <path d="m7 8 5-5 5 5" />
+                <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+              </svg>
+              <span data-share-label>{c.finished.share.button}</span>
+            </button>
+            <p class="panel__pills">
+              <a class="pill" href={LINKS.discord} target="_blank" rel="noopener">
+                <BrandIcon name="discord" size={18} />
+                <span>{c.finished.feedback.discord}</span>
+              </a>
+              <a class="pill" href={LINKS.androidTest.issues} target="_blank" rel="noopener">
+                <BrandIcon name="github" size={18} />
+                <span>{c.finished.feedback.github}</span>
+              </a>
+            </p>
+            <div class="panel__quiet">
+              <button class="quiet quiet--back" type="button" data-back>{c.back}</button>
+              <details class="hint">
+                <summary class="quiet">{c.finished.hint.ask}</summary>
+                <p>{c.finished.hint.answer}</p>
+              </details>
+            </div>
+          </li>
+        </ol>
+
+        <button class="quiet flow__phone" type="button" data-phone hidden>{c.computer.phone}</button>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { detectPlatform, DESKTOP } from '../scripts/platform';
+
+  /** `step` is the screen to show, 0 to 3, and 3 is the finished one. `pending`
+      is the step whose button was pressed and has not been come back from.
+      `here` is a computer's reader choosing the steps over the QR. */
+  interface State {
+    step: number;
+    pending: number | null;
+    here: boolean;
+  }
+
+  const KEY = 'obadh:android-test';
+  const root = document.querySelector<HTMLElement>('[data-test]');
+
+  if (root) {
+    const all = <T extends HTMLElement>(selector: string) =>
+      Array.from(root.querySelectorAll<T>(selector));
+
+    const views = all('[data-view]');
+    const panels = all('[data-panel]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const finished = panels.length - 1;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const whole = (value: unknown, max: number): number | null =>
+      typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max
+        ? value
+        : null;
+
+    const parse = (raw: unknown): State | null => {
+      // The first version of this page kept a list of the steps done.
+      if (Array.isArray(raw)) {
+        let step = 0;
+        while (step < finished && raw.includes(step)) step += 1;
+        return { step, pending: null, here: step > 0 };
+      }
+      if (raw === null || typeof raw !== 'object') return null;
+      const value = raw as Record<string, unknown>;
+      return {
+        step: whole(value.step, finished) ?? 0,
+        pending: whole(value.pending, finished - 1),
+        here: value.here === true,
+      };
+    };
+
+    /* Where storage is blocked the same three facts ride in the address
+       instead, as #s1, #s1p1 or #s1h, so coming back by the back button still
+       finds the step that was reached. */
+    const load = (): State => {
+      try {
+        const kept = localStorage.getItem(KEY);
+        const state = kept ? parse(JSON.parse(kept)) : null;
+        if (state) return state;
+      } catch {
+        /* Blocked or unreadable: fall through to the address. */
+      }
+      const hash = /^#s(\d)(?:p(\d))?(h)?$/.exec(window.location.hash);
+      const state = hash
+        ? parse({
+            step: Number(hash[1]),
+            pending: hash[2] === undefined ? null : Number(hash[2]),
+            here: hash[3] === 'h',
+          })
+        : null;
+      return state ?? { step: 0, pending: null, here: false };
+    };
+
+    const save = (state: State) => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch {
+        const pending = state.pending === null ? '' : `p${state.pending}`;
+        try {
+          window.history.replaceState(null, '', `#s${state.step}${pending}${state.here ? 'h' : ''}`);
+        } catch {
+          /* Then it is kept for as long as this page stays open. */
+        }
+      }
+    };
+
+    let state = load();
+    let shown = -1;
+    let turn = 0;
+    let waiting = 0;
+    /** Set once the reader has left this page for the step they opened. */
+    let away = false;
+
+    const mode = (name: string) => {
+      root.dataset.mode = name;
+      for (const view of views) view.hidden = view.dataset.view !== name;
+    };
+
+    const show = (step: number, moving: boolean) => {
+      if (step === shown) return;
+      const from = panels[shown];
+      const to = panels[step];
+      if (!to) return;
+      const direction = step > shown ? 'fwd' : 'back';
+      const mine = (turn += 1);
+      shown = step;
+
+      const swap = () => {
+        for (const panel of panels) {
+          panel.toggleAttribute('data-active', panel === to);
+          delete panel.dataset.anim;
+        }
+        if (!moving) return;
+        if (status) status.textContent = to.dataset.label ?? '';
+        to.querySelector<HTMLElement>('.stage__heading')?.focus({ preventScroll: true });
+      };
+
+      if (!moving || calm || !from) {
+        swap();
+        return;
+      }
+
+      from.dataset.anim = `out-${direction}`;
+      window.setTimeout(() => {
+        if (mine !== turn) return;
+        swap();
+        to.dataset.anim = `in-${direction}`;
+        to.addEventListener('animationend', () => delete to.dataset.anim, { once: true });
+      }, 170);
+    };
+
+    const move = (step: number) => {
+      window.clearTimeout(waiting);
+      state = { ...state, step, pending: null };
+      save(state);
+      show(step, true);
+    };
+
+    /** Back on the page after a step's button: that step is done. A fresh load
+        or a restore from the back/forward cache is a return on its own; a tab
+        coming forward or the window taking focus is one only after it left. */
+    const arrive = (event: Event) => {
+      if (document.visibilityState !== 'visible' || state.pending === null) return;
+      if (event.type !== 'pageshow' && !away) return;
+      away = false;
+      const next = Math.min(state.pending + 1, finished);
+      state = { ...state, step: next, pending: null };
+      save(state);
+      window.clearTimeout(waiting);
+      // A beat after the page comes back, so the change is seen happening.
+      waiting = window.setTimeout(() => show(next, true), calm ? 0 : 300);
+    };
+
+    const platform = detectPlatform();
+    const computer = DESKTOP.has(platform);
+
+    /* Google refuses to sign in inside an app's own browser (Facebook,
+       Messenger, Instagram and the rest are Android WebViews), and other
+       browsers are seldom signed in to Google, while Chrome on Android has the
+       phone's account already. So outside Chrome the page asks for Chrome
+       first. Custom Tabs, which WhatsApp and Telegram open links in, are
+       Chrome and pass. */
+    const ua = navigator.userAgent;
+    const webview = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|TikTok|LinkedInApp/i.test(ua);
+    const otherBrowser =
+      !/Chrome\//.test(ua) ||
+      /SamsungBrowser|EdgA|OPR\/|OPiOS|Opera|Firefox|UCBrowser|UCWEB|MiuiBrowser|YaBrowser|HeyTapBrowser|VivoBrowser|Puffin|DuckDuckGo|Brave/i.test(ua);
+    const STAY = `${KEY}:here`;
+    const stayed = () => {
+      try {
+        return localStorage.getItem(STAY) === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    if (platform === 'iphone' || platform === 'ipad') {
+      mode('apple');
+    } else if (platform === 'android' && (webview || (otherBrowser && !stayed()))) {
+      mode('browser');
+      const stay = root.querySelector<HTMLButtonElement>('[data-stay]');
+      if (stay) {
+        // Inside an app, staying cannot work, so it is not offered.
+        stay.hidden = webview;
+        stay.addEventListener('click', () => {
+          try {
+            localStorage.setItem(STAY, '1');
+          } catch {
+            /* Then it asks again next time, which is harmless. */
+          }
+          window.location.reload();
+        });
+      }
+    } else {
+      if (computer) {
+        for (const line of all('[data-computer]')) line.textContent = line.dataset.computer ?? line.textContent;
+      }
+
+      const started = state.here || state.step > 0 || state.pending !== null;
+      mode(computer && !started ? 'scan' : 'flow');
+      show(state.step, false);
+
+      const phone = root.querySelector<HTMLElement>('[data-phone]');
+      if (phone) phone.hidden = !computer;
+
+      /* On Android the Play Store app installs, so the last step hands over to
+         it directly instead of opening a tab that only redirects. It names the
+         Google Play Store app: a bare market:// link makes a Samsung phone ask
+         whether to open Galaxy Store, where Obadh is not. */
+      const install = root.querySelector<HTMLAnchorElement>(`[data-go="${finished - 1}"]`);
+      if (platform === 'android' && install) {
+        install.href = `intent://details?id=org.unmukto.obadh#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(install.href)};end`;
+        install.removeAttribute('target');
+      }
+
+      for (const go of all<HTMLAnchorElement>('[data-go]')) {
+        go.addEventListener('click', () => {
+          away = false;
+          state = { ...state, pending: Number(go.dataset.go), here: state.here || computer };
+          save(state);
+        });
+      }
+
+      const leave = () => {
+        if (state.pending !== null) away = true;
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') leave();
+      });
+      window.addEventListener('blur', leave);
+
+      // Back from Google: the new tab closing or being switched away from, the
+      // window taking focus again, or (from an older visit) a fresh load.
+      window.addEventListener('pageshow', arrive);
+      document.addEventListener('visibilitychange', arrive);
+      window.addEventListener('focus', arrive);
+
+      for (const back of all('[data-back]')) {
+        back.addEventListener('click', () => move(Math.max(shown - 1, 0)));
+      }
+
+      root.querySelector('[data-here]')?.addEventListener('click', () => {
+        state = { ...state, here: true };
+        save(state);
+        mode('flow');
+        panels[shown]?.querySelector<HTMLElement>('.stage__heading')?.focus({ preventScroll: true });
+      });
+
+      phone?.addEventListener('click', () => {
+        window.clearTimeout(waiting);
+        state = { ...state, here: false };
+        save(state);
+        mode('scan');
+      });
+
+      // An answer that opens under the fold has not been seen.
+      for (const hint of all<HTMLDetailsElement>('.hint')) {
+        hint.addEventListener('toggle', () => {
+          if (hint.open) hint.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+        });
+      }
+    }
+
+    const share = root.querySelector<HTMLButtonElement>('[data-share]');
+    share?.addEventListener('click', async () => {
+      const url = root.dataset.url ?? window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: root.dataset.title, url });
+        } catch {
+          /* Closing the share sheet is not an error worth showing. */
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        const label = share.querySelector('[data-share-label]');
+        if (!label) return;
+        const before = label.textContent;
+        label.textContent = share.dataset.copied ?? '';
+        window.setTimeout(() => (label.textContent = before), 2000);
+      } catch {
+        window.prompt('', url);
+      }
+    });
+
+    root.dataset.ready = '';
+  }
+</script>
+
+<style>
+  /*
+    Two layouts in one sheet. Plain, the page is a list: every step under the
+    last. With `data-ready`, which the script sets once it knows the device and
+    the step, it is one screen with one step on it. The second is never
+    promised by `.js` alone, so a script that fails leaves the list.
+  */
+  .test {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 0.75rem 4rem;
+    text-align: center;
+  }
+
+  /* Held back until the device is known, so a computer never sees the steps
+     flash before the QR. If the script never answers, the list shows itself. */
+  :global(.js) .test:not([data-ready]) {
+    visibility: hidden;
+    animation: test-anyway 0s 2.5s forwards;
+  }
+
+  @keyframes test-anyway {
+    to {
+      visibility: visible;
+    }
+  }
+
+  .test [hidden] {
+    display: none !important;
+  }
+
+  .test[data-ready] {
+    padding-block-end: 3rem;
+  }
+
+  .test__title {
+    letter-spacing: 0.1em;
+  }
+
+  /* ----------------------------------------------------------- the stage -- */
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .panels {
+    display: grid;
+    gap: 4rem;
+    width: 100%;
+    margin-block-start: 3rem;
+  }
+
+  /* The step sits in the upper middle of the screen, the first thing seen. */
+  .test[data-ready] .panels {
+    margin-block-start: 0;
+    padding-block-start: clamp(2.5rem, 12svh, 6rem);
+  }
+
+  .panel,
+  .notice {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    width: 100%;
+  }
+
+  .test[data-ready] .panel:not([data-active]) {
+    display: none;
+  }
+
+  .panel[data-anim='out-fwd'] {
+    --shift: -2.25rem;
+    animation: panel-out 170ms var(--ease-out) both;
+  }
+
+  .panel[data-anim='out-back'] {
+    --shift: 2.25rem;
+    animation: panel-out 170ms var(--ease-out) both;
+  }
+
+  .panel[data-anim='in-fwd'] {
+    --shift: 2.25rem;
+    animation: panel-in 480ms var(--ease-soft) both;
+  }
+
+  .panel[data-anim='in-back'] {
+    --shift: -2.25rem;
+    animation: panel-in 480ms var(--ease-soft) both;
+  }
+
+  @keyframes panel-out {
+    to {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+
+  .panel__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-brand-ink);
+  }
+
+  .stage__heading {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+  }
+
+  /* Focused by script when the step changes, for a screen reader's sake. */
+  .stage__heading:focus {
+    outline: none;
+  }
+
+  .stage__line {
+    max-width: 22rem;
+    color: var(--color-muted);
+  }
+
+  .stage__go {
+    width: 100%;
+    max-width: 24rem;
+    min-height: 3.75rem;
+    margin-block-start: 0.85rem;
+    font-size: var(--text-base);
+  }
+
+  .notice {
+    padding-block: 1.5rem 2.75rem;
+  }
+
+  /* ------------------------------------------------------- the quiet row -- */
+
+  .quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    background: none;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--color-hair-strong);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition: color 140ms var(--ease-out);
+  }
+
+  .quiet:hover {
+    color: var(--color-ink);
+  }
+
+  .panel__quiet {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  /* Going back is script's doing, so the list has no use for it. */
+  .quiet--back {
+    display: none;
+  }
+
+  .test[data-ready] .quiet--back {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: inline-flex;
+    gap: 0.4em;
+    text-decoration: none;
+  }
+
+  .quiet--back::before {
+    content: '←';
+  }
+
+  .hint summary {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+  }
+
+  .hint summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* With Back on the left of the row, the question takes the right. */
+  .test[data-ready] .quiet--back + .hint summary {
+    justify-content: flex-end;
+  }
+
+  .hint p {
+    margin-block-start: 0.35rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-hair);
+    border-radius: var(--radius-card);
+    background: var(--color-veil);
+    font-size: var(--text-sm);
+    text-align: start;
+    color: var(--color-muted);
+  }
+
+  .panel__pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 3rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-hair-strong);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: background-color 140ms var(--ease-out);
+  }
+
+  .pill:hover {
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  }
+
+  /* Sharing needs script too. */
+  .test:not([data-ready]) [data-share] {
+    display: none;
+  }
+
+  .flow__phone {
+    margin-block-start: 0.5rem;
+  }
+
+  /* ------------------------------------------------------------ computer -- */
+
+  .scan {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: center;
+    gap: 3.5rem;
+    width: 100%;
+    padding-block: 2rem;
+  }
+
+  .scan__say {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .scan__heading {
+    max-width: 11ch;
+    font-size: var(--text-display);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .scan__address {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-brand-ink);
+  }
+
+  .scan__here {
+    margin-block-start: 0.75rem;
+  }
+
+  .scan__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  /* The courtyard drawing, with the code where its centre is. */
+  .scan__art {
+    --alpona-size: min(40rem, 135vw);
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: var(--alpona-size);
+    height: var(--alpona-size);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .scan__frame {
+    position: relative;
+    padding: 1.35rem;
+    border-radius: 1.5rem;
+    background: var(--color-ground);
+  }
+
+  .scan__qr {
+    display: block;
+    width: 13rem;
+    height: auto;
+    padding: 1rem;
+    border-radius: 0.9rem;
+    background: #fff;
+  }
+
+  /* A viewfinder's corners: what a camera draws around the thing it reads. */
+  .scan__corner {
+    position: absolute;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0 solid var(--color-brand);
+  }
+
+  .scan__corner:nth-child(1) {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-block-start-width: 3px;
+    border-inline-start-width: 3px;
+    border-start-start-radius: 1.5rem;
+  }
+
+  .scan__corner:nth-child(2) {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    border-block-start-width: 3px;
+    border-inline-end-width: 3px;
+    border-start-end-radius: 1.5rem;
+  }
+
+  .scan__corner:nth-child(3) {
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    border-block-end-width: 3px;
+    border-inline-start-width: 3px;
+    border-end-start-radius: 1.5rem;
+  }
+
+  .scan__corner:nth-child(4) {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    border-block-end-width: 3px;
+    border-inline-end-width: 3px;
+    border-end-end-radius: 1.5rem;
+  }
+
+  /* --------------------------------------------------------- wide screens -- */
+
+  @media (min-width: 48rem) {
+    .test[data-ready]:not([data-mode='scan']) {
+      padding-block: 2rem 5rem;
+    }
+  }
+
+  /* The words on one side and the code on the other, the drawing whole. */
+  @media (min-width: 64rem) {
+    .scan {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+      min-height: 41rem;
+      text-align: start;
+    }
+
+    .scan__say {
+      justify-items: start;
+      justify-self: end;
+      padding-inline-end: 2rem;
+    }
+  }
+</style>

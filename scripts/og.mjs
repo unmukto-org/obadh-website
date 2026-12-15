@@ -117,9 +117,9 @@ const CARDS = [
     name: 'test',
     locales: ['en'],
     en: { title: 'Test Obadh on Android', product: 'Help Obadh go public on Google Play' },
-    roman: 'obadh ekhon enDroyeDe',
-    bangla: 'অবাধ এখন এন্ড্রয়েডে',
-    bar: ['এন্ড্রয়েডে', 'এন্দ্রয়েডে'],
+    roman: 'obadh ekhon aYnDroyeDe',
+    bangla: 'অবাধ এখন অ্যান্ড্রয়েডে',
+    bar: ['অ্যান্ড্রয়েডে', 'এন্ড্রয়েডে'],
   },
   {
     name: 'developers',

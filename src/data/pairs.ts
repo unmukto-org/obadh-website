@@ -164,6 +164,9 @@ export const PAIRS: Pair[] = [
   { roman: 'ndr', bangla: 'ন্দ্র', where: 'about/what-it-does' },
   { roman: 'obadh', bangla: 'অবাধ', where: 'about/the-name' },
   { roman: 'obadhe', bangla: 'অবাধে', where: 'about/the-name' },
+  // /test/ writes the name a piece at a time, one piece for each step done.
+  { roman: 'o', bangla: 'অ', where: 'test/word' },
+  { roman: 'oba', bangla: 'অবা', where: 'test/word' },
   { roman: 'zuktakShor', bangla: 'যুক্তাক্ষর', where: 'faq/conjuncts' },
   { roman: 'kSh', bangla: 'ক্ষ', where: 'faq/conjuncts' },
   { roman: 'nj', bangla: 'ঞ্জ', where: 'faq/conjuncts' },

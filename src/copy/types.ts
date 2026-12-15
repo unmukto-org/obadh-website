@@ -221,25 +221,41 @@ export interface ThanksContent extends PageContent {
   help: string;
 }
 
+/** What stays folded on /test/ until someone asks: a short question, a short answer. */
+export interface TestHint {
+  ask: string;
+  answer: string;
+}
+
 /**
  * /test/: the Android closed test on Google Play, joined in three steps.
  *
- * Read on a phone by someone who was sent a link. Each step is one button that
- * goes straight to the place where the next tap happens, and one line naming
- * that tap. Anything longer belongs in `help`, which is folded away.
+ * Read on a phone by someone who was sent a link, one step to a screen. A
+ * screen is one heading, one line and one button, and the button's label is
+ * what pressing it does. Anything longer goes in the step's `hint`.
  */
-export interface TestContent extends PageContent {
-  /** Shown away from Android: the QR that moves the reader to their phone. */
-  elsewhere: { heading: string; body: string; or: string };
-  /** Shown on iPhone and iPad, where this test is the wrong door. */
-  apple: string;
-  steps: { heading: string; body: string; button: string; note?: string }[];
-  /** The mark a finished step carries. */
-  done: string;
-  stay: { heading: string; body: string };
-  feedback: { heading: string; discord: string; github: string };
-  share: { body: string; button: string; copied: string };
-  help: { heading: string; items: { question: string; answer: string }[] };
+export interface TestContent {
+  meta: Meta;
+  /** The page's own name: small, above everything, the same on every screen. */
+  heading: string;
+  /** Read out in place of the large Bangla word that fills as the steps are done. */
+  wordLabel: string;
+  /** `{n}` and `{total}` are filled in. */
+  count: string;
+  back: string;
+  steps: { heading: string; line: string; button: string; hint: TestHint }[];
+  /** After the third step. */
+  finished: {
+    heading: string;
+    line: string;
+    hint: TestHint;
+    share: { button: string; copied: string };
+    feedback: { discord: string; github: string };
+  };
+  /** On a computer, where the QR that moves the reader to their phone leads. */
+  computer: { heading: string; qrLabel: string; here: string; phone: string };
+  /** On iPhone and iPad, where this test is the wrong door. */
+  apple: { heading: string; line: string; button: string };
 }
 
 /** A code sample on /developers/. The command is the point of the block. */

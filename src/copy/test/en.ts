@@ -1,9 +1,9 @@
 import type { TestContent } from '../types';
 
 /*
-  Written for someone holding a phone with a link a friend sent. Every step is
-  the tap they make next and nothing else; the reasons live in `help`, folded
-  away, for the few who get stuck.
+  Written for someone holding a phone with a link a friend sent. A screen is
+  one heading, one line and one button; whatever else a person might need is
+  in `hint`, which stays folded until they ask for it.
 */
 export const test: TestContent = {
   meta: {
@@ -11,69 +11,65 @@ export const test: TestContent = {
     description: 'Join the Obadh for Android test on Google Play in three steps.',
   },
 
-  eyebrow: 'Android',
   heading: 'Test Obadh on Android',
-  standfirst: 'Obadh for Android is in a closed test on Google Play. Join in three steps.',
-
-  elsewhere: {
-    heading: 'Open this page on your Android phone',
-    body: 'Scan it with the phone’s camera, so every step uses the Google account your Play Store is signed in to.',
-    or: 'Or continue here with that same account.',
-  },
-
-  apple: 'This test is for Android. On iPhone and iPad, Obadh is on the <a class="link" href="{appStore}">App Store</a>.',
+  wordLabel: 'Obadh, written in Bangla',
+  count: 'Step {n} of {total}',
+  back: 'Back',
 
   steps: [
     {
       heading: 'Join the tester group',
-      body: 'Tap <b>Join group</b> on the page that opens.',
+      line: 'Sign in with the Google account your Play Store uses.',
       button: 'Join the group',
-      note: 'Use the Google account your Play Store is signed in to.',
+      hint: {
+        ask: 'Which account?',
+        answer:
+          'Open Play Store and tap your profile picture to see the account. Switch to it on the group page, then tap Join group. If Google asks again, tap Join group once more.',
+      },
     },
     {
       heading: 'Become a tester',
-      body: 'Tap <b>Become a tester</b>.',
-      button: 'Open the test on Google Play',
+      line: 'Use the same Google account again.',
+      button: 'Become a tester',
+      hint: {
+        ask: 'Google Play shows an error?',
+        answer:
+          'Go back a step and check that you joined the group with the account your Play Store uses. Then wait a few minutes and try again.',
+      },
     },
     {
       heading: 'Install Obadh',
-      body: 'Install it, then open it. Obadh shows you how to turn the keyboard on.',
+      line: 'Then open it. Obadh shows you how to turn the keyboard on.',
       button: 'Install from Google Play',
+      hint: {
+        ask: 'Not on Google Play yet?',
+        answer: 'Google Play can take a few minutes to offer the app to a new tester. Wait a little, then try again.',
+      },
     },
   ],
 
-  done: 'Done',
-
-  stay: {
-    heading: 'Stay for 14 days',
-    body: 'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row. Keep Obadh installed until then.',
+  finished: {
+    heading: 'You’re in',
+    line: 'Keep Obadh installed for 14 days.',
+    hint: {
+      ask: 'Why 14 days?',
+      answer:
+        'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row.',
+    },
+    share: { button: 'Share this page', copied: 'Link copied' },
+    feedback: { discord: 'Talk on Discord', github: 'Report on GitHub' },
   },
 
-  feedback: {
-    heading: 'Tell us what you find',
-    discord: 'Talk on Discord',
-    github: 'Report on GitHub',
+  computer: {
+    heading: 'Open this on your Android phone',
+    qrLabel: 'QR code for this page',
+    here: 'Continue on this computer',
+    phone: 'Show the QR code',
   },
 
-  share: {
-    body: 'Know someone who writes Bangla on Android?',
-    button: 'Share this page',
-    copied: 'Link copied',
-  },
-
-  help: {
-    heading: 'Stuck?',
-    items: [
-      {
-        question: 'More than one Google account on your phone',
-        answer:
-          'Open Play Store and tap your profile picture to see which account it uses. On the group page, switch to that account with the picture at the top before you join.',
-      },
-      {
-        question: 'Google Play says you are not a tester, or the app is not available',
-        answer:
-          'Check that steps 1 and 2 used the same account, then wait a few minutes and reload. Google Play takes a little while to add a new tester.',
-      },
-    ],
+  apple: {
+    heading: 'This test is for Android',
+    line: 'On iPhone and iPad, Obadh is on the App Store.',
+    button: 'Open the App Store',
   },
 };

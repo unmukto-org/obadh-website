@@ -57,6 +57,8 @@ const word = [
 
 const address = absoluteUrl('/test/');
 const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
+/* Opens this page in Chrome from inside another app or browser on Android. */
+const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
 ---
 
 <Base
@@ -110,6 +112,18 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
         <a class="btn btn-primary stage__go" href={LINKS.appStore}>{c.apple.button}</a>
       </section>
 
+      {/* Android outside Chrome: Google's steps need the phone's Google account. */}
+      <section class="notice" data-view="browser" hidden>
+        <h2 class="stage__heading">{c.browser.heading}</h2>
+        <p class="stage__line">{c.browser.line}</p>
+        <a class="btn btn-primary stage__go" href={inChrome}>{c.browser.button}</a>
+        <button class="quiet" type="button" data-stay hidden>{c.browser.here}</button>
+        <details class="hint">
+          <summary class="quiet">{c.browser.hint.ask}</summary>
+          <p>{c.browser.hint.answer}</p>
+        </details>
+      </section>
+
       {/* A computer: the phone is where this goes right. */}
       <section class="scan" data-view="scan" hidden>
         <div class="scan__say">
@@ -141,7 +155,7 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
                 <h2 class="stage__heading" tabindex="-1">
                   {step.heading}
                 </h2>
-                <p class="stage__line">{step.line}</p>
+                <p class="stage__line" data-computer={step.lineComputer}>{step.line}</p>
                 <a
                   class="btn btn-primary stage__go"
                   href={targets[index]}
@@ -382,9 +396,50 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
     const platform = detectPlatform();
     const computer = DESKTOP.has(platform);
 
+    /* Google refuses to sign in inside an app's own browser (Facebook,
+       Messenger, Instagram and the rest are Android WebViews), and other
+       browsers are seldom signed in to Google, while Chrome on Android has the
+       phone's account already. So outside Chrome the page asks for Chrome
+       first. Custom Tabs, which WhatsApp and Telegram open links in, are
+       Chrome and pass. */
+    const ua = navigator.userAgent;
+    const webview = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|TikTok|LinkedInApp/i.test(ua);
+    const otherBrowser =
+      !/Chrome\//.test(ua) ||
+      /SamsungBrowser|EdgA|OPR\/|OPiOS|Opera|Firefox|UCBrowser|UCWEB|MiuiBrowser|YaBrowser|HeyTapBrowser|VivoBrowser|Puffin|DuckDuckGo|Brave/i.test(ua);
+    const STAY = `${KEY}:here`;
+    const stayed = () => {
+      try {
+        return localStorage.getItem(STAY) === '1';
+      } catch {
+        return false;
+      }
+    };
+
     if (platform === 'iphone' || platform === 'ipad') {
       mode('apple');
+    } else if (platform === 'android' && (webview || (otherBrowser && !stayed()))) {
+      mode('browser');
+      // Nothing is done yet here, so the word stays unwritten.
+      paint(0);
+      const stay = root.querySelector<HTMLButtonElement>('[data-stay]');
+      if (stay) {
+        // Inside an app, staying cannot work, so it is not offered.
+        stay.hidden = webview;
+        stay.addEventListener('click', () => {
+          try {
+            localStorage.setItem(STAY, '1');
+          } catch {
+            /* Then it asks again next time, which is harmless. */
+          }
+          window.location.reload();
+        });
+      }
     } else {
+      if (computer) {
+        for (const line of all('[data-computer]')) line.textContent = line.dataset.computer ?? line.textContent;
+      }
+
       const started = state.here || state.step > 0 || state.pending !== null;
       mode(computer && !started ? 'scan' : 'flow');
       show(state.step, false);
@@ -593,7 +648,7 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
     justify-content: center;
   }
 
-  .test[data-ready]:not([data-mode='apple']) .keys {
+  .test[data-ready]:not([data-mode='apple']):not([data-mode='browser']) .keys {
     display: flex;
   }
 

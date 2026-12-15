@@ -243,7 +243,9 @@ export interface TestContent {
   /** `{n}` and `{total}` are filled in. */
   count: string;
   back: string;
-  steps: { heading: string; line: string; button: string; hint: TestHint }[];
+  /** `line` is said on a phone, `lineComputer` on a computer: each ends by
+      saying how to get back to this page, the one thing nobody guesses. */
+  steps: { heading: string; line: string; lineComputer: string; button: string; hint: TestHint }[];
   /** After the third step. */
   finished: {
     heading: string;
@@ -256,6 +258,10 @@ export interface TestContent {
   computer: { heading: string; qrLabel: string; here: string; phone: string };
   /** On iPhone and iPad, where this test is the wrong door. */
   apple: { heading: string; line: string; button: string };
+  /** On Android outside Chrome: an app's own browser, where Google sign-in is
+      refused, or a browser that is likely not signed in to Google. `here` is
+      offered only in the second case. */
+  browser: { heading: string; line: string; button: string; here: string; hint: TestHint };
 }
 
 /** A code sample on /developers/. The command is the point of the block. */

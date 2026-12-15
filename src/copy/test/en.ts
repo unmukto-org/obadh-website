@@ -19,7 +19,8 @@ export const test: TestContent = {
   steps: [
     {
       heading: 'Join the tester group',
-      line: 'Sign in with the Google account your Play Store uses.',
+      line: 'Tap Join group there. Then press Back to come back here.',
+      lineComputer: 'Click Join group there, then come back to this tab.',
       button: 'Join the group',
       hint: {
         ask: 'Which account?',
@@ -29,7 +30,8 @@ export const test: TestContent = {
     },
     {
       heading: 'Become a tester',
-      line: 'Use the same Google account again.',
+      line: 'Tap Become a tester there. Then press Back to come back here.',
+      lineComputer: 'Click Become a tester there, then come back to this tab.',
       button: 'Become a tester',
       hint: {
         ask: 'Google Play shows an error?',
@@ -39,7 +41,8 @@ export const test: TestContent = {
     },
     {
       heading: 'Install Obadh',
-      line: 'Then open it. Obadh shows you how to turn the keyboard on.',
+      line: 'Tap Install, then open Obadh. It shows you how to turn the keyboard on.',
+      lineComputer: 'Click Install and choose your phone. Then open Obadh on the phone.',
       button: 'Install from Google Play',
       hint: {
         ask: 'Not on Google Play yet?',
@@ -71,5 +74,16 @@ export const test: TestContent = {
     heading: 'This test is for Android',
     line: 'On iPhone and iPad, Obadh is on the App Store.',
     button: 'Open the App Store',
+  },
+
+  browser: {
+    heading: 'Open this in Chrome',
+    line: 'Chrome already has your Google account, which the next steps need.',
+    button: 'Open in Chrome',
+    here: 'Continue in this browser',
+    hint: {
+      ask: 'Nothing happened?',
+      answer: 'Tap the ⋮ menu at the top and choose Open in Chrome or Open in browser.',
+    },
   },
 };

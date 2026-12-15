@@ -249,6 +249,9 @@ export interface TestContent {
     heading: string;
     line: string;
     hint: TestHint;
+    /** For a tester Google Play has not caught up with yet: it can take an
+        hour. `{address}` is filled in with this page's address, the way back. */
+    retry: { ask: string; answer: string[]; button: string };
     share: { button: string; copied: string };
     feedback: { discord: string; github: string };
   };

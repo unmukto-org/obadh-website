@@ -45,7 +45,8 @@ export const test: TestContent = {
       button: 'Install from Google Play',
       hint: {
         ask: 'Not on Google Play yet?',
-        answer: 'Google Play can take a few minutes to offer the app to a new tester. Wait a little, then try again.',
+        answer:
+          'Google Play can take up to an hour to offer Obadh to a new tester. If it says the app is not available, come back here later and try again.',
       },
     },
   ],
@@ -57,6 +58,14 @@ export const test: TestContent = {
       ask: 'How does that help?',
       answer:
         'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row. Sharing Obadh brings in more testers.',
+    },
+    retry: {
+      ask: 'Couldn’t install?',
+      answer: [
+        'Google Play can take up to an hour to offer Obadh to a new tester. Come back to {address} later and tap Try again.',
+        'Still not there? In Play Store, tap your profile picture: it must be the account you used in these steps. Then open Settings\u00a0› Apps\u00a0› Google Play Store\u00a0› Storage and tap Clear cache.',
+      ],
+      button: 'Try again',
     },
     share: { button: 'Share Obadh', copied: 'Link copied' },
     feedback: { discord: 'Talk on Discord', github: 'Report on GitHub' },

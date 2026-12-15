@@ -115,6 +115,15 @@ export const LINKS = {
     lm: 'https://github.com/unmukto-org/obadh-lm',
     website: 'https://github.com/unmukto-org/obadh-website',
   },
+  /* The closed test on Google Play that /test/ walks through. Play Console's
+     Alpha track takes its testers from the Google Group, so joining the group
+     is what lets an account become a tester. */
+  androidTest: {
+    group: 'https://groups.google.com/g/obadh-android-testers',
+    optIn: 'https://play.google.com/apps/testing/org.unmukto.obadh',
+    play: 'https://play.google.com/store/apps/details?id=org.unmukto.obadh',
+    issues: 'https://github.com/unmukto-org/obadh-android/issues',
+  },
   crate: 'https://crates.io/crates/obadh_engine',
   docsRs: 'https://docs.rs/obadh_engine',
   npm: 'https://www.npmjs.com/package/obadh-engine',

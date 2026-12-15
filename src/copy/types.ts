@@ -221,6 +221,27 @@ export interface ThanksContent extends PageContent {
   help: string;
 }
 
+/**
+ * /test/: the Android closed test on Google Play, joined in three steps.
+ *
+ * Read on a phone by someone who was sent a link. Each step is one button that
+ * goes straight to the place where the next tap happens, and one line naming
+ * that tap. Anything longer belongs in `help`, which is folded away.
+ */
+export interface TestContent extends PageContent {
+  /** Shown away from Android: the QR that moves the reader to their phone. */
+  elsewhere: { heading: string; body: string; or: string };
+  /** Shown on iPhone and iPad, where this test is the wrong door. */
+  apple: string;
+  steps: { heading: string; body: string; button: string; note?: string }[];
+  /** The mark a finished step carries. */
+  done: string;
+  stay: { heading: string; body: string };
+  feedback: { heading: string; discord: string; github: string };
+  share: { body: string; button: string; copied: string };
+  help: { heading: string; items: { question: string; answer: string }[] };
+}
+
 /** A code sample on /developers/. The command is the point of the block. */
 export interface CodeSample {
   /** Shown above the block, so a reader knows what they are looking at. */

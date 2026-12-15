@@ -22,6 +22,8 @@ const origin = (process.env.SITE_URL ?? 'https://obadh.unmukto.org').replace(/\/
 for (const [file, path] of [
   ['public/qr/download-en.svg', '/download/'],
   ['public/qr/download-bn.svg', '/bn/download/'],
+  // /test/, shown on a computer so the Android test is joined on the phone.
+  ['public/qr/test-en.svg', '/test/'],
 ]) {
   const target = origin + path;
 

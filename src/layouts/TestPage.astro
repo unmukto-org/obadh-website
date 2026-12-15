@@ -1,0 +1,473 @@
+---
+/**
+ * /test/: joining the Android closed test on Google Play.
+ *
+ * Three steps, each one button that goes straight to where the next tap
+ * happens: the Google Group (Play Console's Alpha track takes its testers from
+ * it), the opt-in page, then the store listing. A step is marked done when its
+ * button is pressed and the mark is kept in localStorage, so a reader who
+ * comes back with the back button finds the next button lit instead of the
+ * first one again.
+ *
+ * Done this on the phone, every step uses the account Play Store is signed in
+ * to, which is the one thing that goes wrong. So away from Android the page
+ * leads with a QR to itself, and on iPhone and iPad it says this is the wrong
+ * door.
+ *
+ * noindex: it is for people who were sent the link, and it stops being true
+ * the day Obadh is public on Google Play.
+ */
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import type { TestContent } from '../copy/types';
+import { LINKS, absoluteUrl, type Locale } from '../config';
+
+interface Props {
+  locale: Locale;
+  content: TestContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const targets = [LINKS.androidTest.group, LINKS.androidTest.optIn, LINKS.androidTest.play];
+
+---
+
+<Base
+  locale={locale}
+  route="/test/"
+  title={c.meta.title}
+  description={c.meta.description}
+  noindex
+>
+  <PageHead eyebrow={c.eyebrow} heading={c.heading} standfirst={c.standfirst} />
+
+  <div class="shell pb-24">
+    <div class="test">
+      <p class="apple card" data-apple hidden set:html={c.apple.replace('{appStore}', LINKS.appStore)} />
+
+      <section class="elsewhere card" data-elsewhere hidden>
+        {/* Drawn by scripts/qr.mjs. As an image its currentColor is black, on the white tile. */}
+        <img class="elsewhere__qr" src="/qr/test-en.svg" alt="" width="120" height="120" />
+        <div class="grid content-center gap-2">
+          <h2 class="text-base font-semibold tracking-tight">{c.elsewhere.heading}</h2>
+          <p class="text-sm text-muted">{c.elsewhere.body}</p>
+          <p class="text-sm text-muted">{c.elsewhere.or}</p>
+        </div>
+      </section>
+
+      <ol class="steps" data-steps>
+        {
+          c.steps.map((step, index) => (
+            <li class="step" data-step={index}>
+              <span class="step__mark" aria-hidden="true">
+                <span class="step__number">{index + 1}</span>
+                <svg class="step__check" viewBox="0 0 24 24" width="18" height="18">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+
+              <div class="step__body">
+                <h2 class="step__heading">
+                  {step.heading}
+                  <span class="step__done">{c.done}</span>
+                </h2>
+                <p class="text-sm text-muted" set:html={step.body} />
+                <a class="btn btn-ghost step__go" href={targets[index]} data-go={index}>
+                  {step.button}
+                </a>
+                {step.note && <p class="step__note">{step.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <section class="stay">
+        <h2 class="text-base font-semibold tracking-tight">{c.stay.heading}</h2>
+        <p class="mt-1.5 text-sm text-muted">{c.stay.body}</p>
+      </section>
+
+      <section class="after">
+        <h2 class="text-base font-semibold tracking-tight">{c.feedback.heading}</h2>
+        <p class="after__row">
+          <a class="pill" href={LINKS.discord}>
+            <BrandIcon name="discord" size={18} />
+            <span>{c.feedback.discord}</span>
+          </a>
+          <a class="pill" href={LINKS.androidTest.issues}>
+            <BrandIcon name="github" size={18} />
+            <span>{c.feedback.github}</span>
+          </a>
+        </p>
+      </section>
+
+      <section class="after">
+        <p class="text-sm text-muted">{c.share.body}</p>
+        <p class="after__row">
+          <button
+            class="pill"
+            type="button"
+            data-share
+            data-title={c.meta.title}
+            data-copied={c.share.copied}
+            data-url={absoluteUrl('/test/')}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 15V3" />
+              <path d="m7 8 5-5 5 5" />
+              <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+            </svg>
+            <span data-share-label>{c.share.button}</span>
+          </button>
+        </p>
+      </section>
+
+      <section class="help">
+        <h2 class="text-base font-semibold tracking-tight">{c.help.heading}</h2>
+        {
+          c.help.items.map((item) => (
+            <details class="help__item">
+              <summary>{item.question}</summary>
+              <p class="text-sm text-muted">{item.answer}</p>
+            </details>
+          ))
+        }
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { detectPlatform, DESKTOP } from '../scripts/platform';
+
+  const platform = detectPlatform();
+  document.querySelector<HTMLElement>('[data-elsewhere]')!.hidden = !DESKTOP.has(platform);
+  document.querySelector<HTMLElement>('[data-apple]')!.hidden = platform !== 'iphone' && platform !== 'ipad';
+
+  const KEY = 'obadh:android-test';
+  const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-step]'));
+
+  const read = (): number[] => {
+    try {
+      const value = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+      return Array.isArray(value) ? value.filter((n) => Number.isInteger(n)) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  /** Done steps carry a check; the first step not done carries the one bright button. */
+  const render = () => {
+    const done = new Set(read());
+    const next = steps.findIndex((_, index) => !done.has(index));
+    steps.forEach((step, index) => {
+      step.toggleAttribute('data-done', done.has(index));
+      step.toggleAttribute('data-next', index === next);
+      const go = step.querySelector('[data-go]');
+      go?.classList.toggle('btn-primary', index === next);
+      go?.classList.toggle('btn-ghost', index !== next);
+    });
+  };
+
+  for (const go of document.querySelectorAll<HTMLAnchorElement>('[data-go]')) {
+    go.addEventListener('click', () => {
+      const done = new Set(read());
+      done.add(Number(go.dataset.go));
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...done]));
+      } catch {
+        /* Private mode: the steps still work, they are just not remembered. */
+      }
+      render();
+    });
+  }
+
+  render();
+  // Back from Google Play comes out of the back/forward cache, which runs no script.
+  window.addEventListener('pageshow', render);
+
+  const share = document.querySelector<HTMLButtonElement>('[data-share]');
+  share?.addEventListener('click', async () => {
+    const url = share.dataset.url!;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: share.dataset.title, url });
+      } catch {
+        /* Closing the share sheet is not an error worth showing. */
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      const label = share.querySelector('[data-share-label]')!;
+      const before = label.textContent;
+      label.textContent = share.dataset.copied ?? '';
+      window.setTimeout(() => (label.textContent = before), 2000);
+    } catch {
+      window.prompt('', url);
+    }
+  });
+</script>
+
+<style>
+  /* One column at reading width: this is read on a phone, step by step. */
+  .test {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 34rem;
+    margin-inline: auto;
+    margin-block-start: -1.5rem;
+  }
+
+  .apple {
+    padding: 1rem 1.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .elsewhere {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .elsewhere__qr {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.6rem;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  @media (max-width: 30rem) {
+    .elsewhere {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+
+    .elsewhere__qr {
+      width: 8rem;
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 0;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 1.25rem;
+    padding-block-end: 2.25rem;
+  }
+
+  .step:last-child {
+    padding-block-end: 0;
+  }
+
+  /* The rail from one marker to the next, lit once the step above it is done. */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 2.75rem 0.5rem;
+    inset-inline-start: 1.125rem;
+    width: 1px;
+    background: var(--color-hair);
+    transition: background-color 300ms var(--ease-out);
+  }
+
+  .step[data-done]:not(:last-child)::before {
+    background: var(--color-brand);
+  }
+
+  .step__mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-hair-strong);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    transition:
+      background-color 300ms var(--ease-out),
+      border-color 300ms var(--ease-out),
+      color 300ms var(--ease-out);
+  }
+
+  .step[data-next] .step__mark {
+    border-color: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+
+  .step[data-done] .step__mark {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  .step__check {
+    display: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .step[data-done] .step__check {
+    display: block;
+  }
+
+  .step[data-done] .step__number {
+    display: none;
+  }
+
+  .step__body {
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+    min-width: 0;
+    padding-block-start: 0.3rem;
+  }
+
+  .step__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .step__done {
+    display: none;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-brand-ink);
+  }
+
+  .step[data-done] .step__done {
+    display: inline;
+  }
+
+  .step__go {
+    margin-block-start: 0.6rem;
+  }
+
+  /* A full-width button is the easiest thing on a phone to hit with a thumb. */
+  @media (max-width: 30rem) {
+    .step__go {
+      width: 100%;
+    }
+  }
+
+  .step__note {
+    font-size: var(--text-xs);
+    color: var(--color-faint);
+  }
+
+  .stay,
+  .after,
+  .help {
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--color-hair);
+  }
+
+  .after__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-start: 0.9rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-hair-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-out);
+  }
+
+  .pill:hover {
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  }
+
+  .help {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .help__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .help__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* display: flex drops the native triangle, so the row says it opens. */
+  .help__item summary::after {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.25rem;
+    border-inline-end: 2px solid var(--color-muted);
+    border-block-end: 2px solid var(--color-muted);
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .help__item[open] summary::after {
+    transform: translateY(0.1rem) rotate(225deg);
+  }
+
+  .help__item p {
+    padding-block-end: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step__mark,
+    .step:not(:last-child)::before {
+      transition: none;
+    }
+  }
+</style>

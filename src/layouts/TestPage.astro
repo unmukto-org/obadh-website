@@ -12,6 +12,12 @@
  * by name, which leaves this page where it is too, and skips the "Open with"
  * choice Samsung phones offer between Galaxy Store and Google Play.
  *
+ * Coming back from Google Play always lands on "You're in", installed or not:
+ * a web page cannot tell. Play can take an hour to offer the app to someone
+ * who just became a tester, so that screen keeps a way back to Play, folded
+ * under "Couldn't install?". A tester who opened it finds it open again when
+ * they come back later.
+ *
  * Progress is the line "Step 1 of 3" and nothing more. A big অবাধ that filled
  * in as the steps were done, over three keycaps, read as a text box: people
  * tried to type in it.
@@ -124,6 +130,7 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
                   target="_blank"
                   rel="noopener"
                   data-go={index}
+                  data-install={index === total - 1 ? '' : undefined}
                 >
                   {step.button}
                 </a>
@@ -173,6 +180,17 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
                 <span>{c.finished.feedback.github}</span>
               </a>
             </p>
+            <details class="hint hint--retry" data-retry>
+              <summary class="quiet">{c.finished.retry.ask}</summary>
+              <div class="hint__body">
+                {c.finished.retry.answer.map((line) => (
+                  <p>{line.replace('{address}', addressShown)}</p>
+                ))}
+                <a class="btn btn-ghost hint__go" href={LINKS.androidTest.play} target="_blank" rel="noopener" data-install>
+                  {c.finished.retry.button}
+                </a>
+              </div>
+            </details>
             <div class="panel__quiet">
               <button class="quiet quiet--back" type="button" data-back>{c.back}</button>
               <details class="hint">
@@ -202,6 +220,8 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
   }
 
   const KEY = 'obadh:android-test';
+  /** Set while "Couldn't install?" is open, so a tester told to come back later finds it open. */
+  const RETRY = `${KEY}:retry`;
   const root = document.querySelector<HTMLElement>('[data-test]');
 
   if (root) {
@@ -389,14 +409,33 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       const phone = root.querySelector<HTMLElement>('[data-phone]');
       if (phone) phone.hidden = !computer;
 
-      /* On Android the Play Store app installs, so the last step hands over to
-         it directly instead of opening a tab that only redirects. It names the
-         Google Play Store app: a bare market:// link makes a Samsung phone ask
-         whether to open Galaxy Store, where Obadh is not. */
-      const install = root.querySelector<HTMLAnchorElement>(`[data-go="${finished - 1}"]`);
-      if (platform === 'android' && install) {
-        install.href = `intent://details?id=org.unmukto.obadh#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(install.href)};end`;
-        install.removeAttribute('target');
+      /* On Android the Play Store app installs, so the install step and Try
+         again hand over to it directly instead of opening a tab that only
+         redirects. They name the Google Play Store app: a bare market:// link
+         makes a Samsung phone ask whether to open Galaxy Store, where Obadh is
+         not. */
+      if (platform === 'android') {
+        for (const install of all<HTMLAnchorElement>('[data-install]')) {
+          install.href = `intent://details?id=org.unmukto.obadh#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(install.href)};end`;
+          install.removeAttribute('target');
+        }
+      }
+
+      const retry = root.querySelector<HTMLDetailsElement>('[data-retry]');
+      if (retry) {
+        try {
+          retry.open = state.step === finished && localStorage.getItem(RETRY) === '1';
+        } catch {
+          /* Then it starts folded, as it does the first time. */
+        }
+        retry.addEventListener('toggle', () => {
+          try {
+            if (retry.open) localStorage.setItem(RETRY, '1');
+            else localStorage.removeItem(RETRY);
+          } catch {
+            /* Remembering it is a kindness, not a need. */
+          }
+        });
       }
 
       for (const go of all<HTMLAnchorElement>('[data-go]')) {
@@ -685,6 +724,35 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
     font-size: var(--text-sm);
     text-align: start;
     color: var(--color-muted);
+  }
+
+  /* An answer with more than one paragraph, and a way to act on it. */
+  .hint .hint__body {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    margin-block-start: 0.35rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-hair);
+    border-radius: var(--radius-card);
+    background: var(--color-veil);
+    font-size: var(--text-sm);
+    text-align: start;
+    color: var(--color-muted);
+  }
+
+  .hint .hint__body p {
+    justify-self: stretch;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .hint__go {
+    width: 100%;
+    min-height: 3rem;
+    margin-block-start: 0.25rem;
   }
 
   .panel__pills {

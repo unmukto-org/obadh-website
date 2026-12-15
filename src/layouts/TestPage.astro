@@ -8,12 +8,13 @@
  * the next tap happens. That place opens in a new tab, so this page is never
  * replaced: on Android the back button closes the new tab and lands here, and
  * on a computer the reader switches back. Either way the page has moved on to
- * the next step. On Android the install step opens the Play Store app with a
- * market:// link instead, which leaves this page where it is too.
+ * the next step. On Android the install step opens the Google Play Store app
+ * by name, which leaves this page where it is too, and skips the "Open with"
+ * choice Samsung phones offer between Galaxy Store and Google Play.
  *
- * Progress is the name being typed. অবাধ is three pieces on a phonetic
- * keyboard, `o`, `ba` and `dh`, so each step done presses one key and writes
- * one piece. All three, and the word stands whole.
+ * Progress is the line "Step 1 of 3" and nothing more. A big অবাধ that filled
+ * in as the steps were done, over three keycaps, read as a text box: people
+ * tried to type in it.
  *
  * The page changes with the device. On Android the steps are the whole page.
  * On a computer the QR to this page leads, because the steps go wrong when
@@ -47,14 +48,6 @@ const total = c.steps.length;
 const count = (index: number) =>
   c.count.replace('{n}', String(index + 1)).replace('{total}', String(total));
 
-/* The name, in the pieces the engine writes it in: `o` gives অ, `oba` gives
-   অবা, `obadh` gives অবাধ. All three are in src/data/pairs.ts. */
-const word = [
-  { key: 'o', bangla: 'অ' },
-  { key: 'ba', bangla: 'বা' },
-  { key: 'dh', bangla: 'ধ' },
-];
-
 const address = absoluteUrl('/test/');
 const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
 /* Opens this page in Chrome from inside another app or browser on Android. */
@@ -71,39 +64,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
   <div class="shell">
     <div class="test" data-test data-url={address} data-title={c.meta.title}>
       <h1 class="eyebrow test__title">{c.heading}</h1>
-
-      <div class="typed">
-      <div class="word" role="img" aria-label={c.wordLabel}>
-        <span class="word__caret" data-caret="0" aria-hidden="true"></span>
-        {
-          word.map((piece, index) => (
-            <>
-              <span class="word__piece" lang="bn" data-piece={index} aria-hidden="true">
-                {piece.bangla}
-              </span>
-              <span class="word__caret" data-caret={index + 1} aria-hidden="true" />
-            </>
-          ))
-        }
-      </div>
-
-        <ol class="keys">
-          {
-            word.map((piece, index) => (
-              <li>
-                <button
-                  class="key"
-                  type="button"
-                  data-key={index}
-                  aria-label={`${count(index)}: ${c.steps[index]?.heading ?? ''}`}
-                >
-                  {piece.key}
-                </button>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
 
       {/* iPhone and iPad. */}
       <section class="notice" data-view="apple" hidden>
@@ -248,9 +208,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
 
     const views = all('[data-view]');
     const panels = all('[data-panel]');
-    const pieces = all('[data-piece]');
-    const carets = all('[data-caret]');
-    const keys = all<HTMLButtonElement>('[data-key]');
     const status = root.querySelector<HTMLElement>('[data-status]');
     const finished = panels.length - 1;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -323,20 +280,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       for (const view of views) view.hidden = view.dataset.view !== name;
     };
 
-    /** The word and the keys: one piece written and one key down for each step done. */
-    const paint = (step: number) => {
-      pieces.forEach((piece, index) => piece.toggleAttribute('data-off', index >= step));
-      carets.forEach((caret, index) =>
-        caret.toggleAttribute('data-on', index === step && step < finished),
-      );
-      keys.forEach((key, index) => {
-        key.dataset.state = index < step ? 'done' : index === step ? 'now' : 'todo';
-        key.disabled = index > step;
-        if (index === step) key.setAttribute('aria-current', 'step');
-        else key.removeAttribute('aria-current');
-      });
-    };
-
     const show = (step: number, moving: boolean) => {
       if (step === shown) return;
       const from = panels[shown];
@@ -345,7 +288,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       const direction = step > shown ? 'fwd' : 'back';
       const mine = (turn += 1);
       shown = step;
-      paint(step);
 
       const swap = () => {
         for (const panel of panels) {
@@ -389,8 +331,8 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       state = { ...state, step: next, pending: null };
       save(state);
       window.clearTimeout(waiting);
-      // A beat, so the key is seen going down rather than found already down.
-      waiting = window.setTimeout(() => show(next, true), calm ? 0 : 450);
+      // A beat after the page comes back, so the change is seen happening.
+      waiting = window.setTimeout(() => show(next, true), calm ? 0 : 300);
     };
 
     const platform = detectPlatform();
@@ -420,8 +362,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       mode('apple');
     } else if (platform === 'android' && (webview || (otherBrowser && !stayed()))) {
       mode('browser');
-      // Nothing is done yet here, so the word stays unwritten.
-      paint(0);
       const stay = root.querySelector<HTMLButtonElement>('[data-stay]');
       if (stay) {
         // Inside an app, staying cannot work, so it is not offered.
@@ -448,10 +388,12 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       if (phone) phone.hidden = !computer;
 
       /* On Android the Play Store app installs, so the last step hands over to
-         it directly instead of opening a tab that only redirects. */
+         it directly instead of opening a tab that only redirects. It names the
+         Google Play Store app: a bare market:// link makes a Samsung phone ask
+         whether to open Galaxy Store, where Obadh is not. */
       const install = root.querySelector<HTMLAnchorElement>(`[data-go="${finished - 1}"]`);
       if (platform === 'android' && install) {
-        install.href = 'market://details?id=org.unmukto.obadh';
+        install.href = `intent://details?id=org.unmukto.obadh#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(install.href)};end`;
         install.removeAttribute('target');
       }
 
@@ -476,10 +418,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       window.addEventListener('pageshow', arrive);
       document.addEventListener('visibilitychange', arrive);
       window.addEventListener('focus', arrive);
-
-      for (const key of keys) {
-        key.addEventListener('click', () => move(Number(key.dataset.key)));
-      }
 
       for (const back of all('[data-back]')) {
         back.addEventListener('click', () => move(Math.max(shown - 1, 0)));
@@ -567,130 +505,12 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
     display: none !important;
   }
 
-  /* One screen: the word at the top, the button where a thumb is. */
   .test[data-ready] {
-    min-height: calc(100svh - 5rem);
-    padding-block-end: 1.5rem;
+    padding-block-end: 3rem;
   }
 
   .test__title {
     letter-spacing: 0.1em;
-  }
-
-  /* ------------------------------------------------------------ the word -- */
-
-  .word {
-    display: flex;
-    justify-content: center;
-    font-family: var(--font-bangla);
-    font-size: clamp(5.5rem, 31vw, 10rem);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: 0;
-    color: var(--color-brand);
-    user-select: none;
-  }
-
-  .word__piece {
-    transition: color 600ms var(--ease-soft);
-  }
-
-  /* Not written yet. Dim rather than outlined: a stroked Bangla glyph shows
-     every seam between the parts it is drawn from. */
-  .word__piece[data-off] {
-    color: color-mix(in srgb, var(--color-ink) 11%, transparent);
-  }
-
-  .word__caret {
-    position: relative;
-    width: 0;
-  }
-
-  .word__caret[data-on]::after {
-    content: '';
-    position: absolute;
-    inset-block: 20% 16%;
-    inset-inline-start: -0.015em;
-    width: 0.03em;
-    border-radius: 999px;
-    background: var(--color-ink);
-    animation: caret 1.1s steps(1) infinite;
-  }
-
-  @keyframes caret {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  .typed {
-    display: grid;
-    justify-items: center;
-    gap: 1.1rem;
-  }
-
-  /* Floated between the page's name and the step, so the spare height of a
-     tall phone is shared out rather than left in one block. */
-  .test[data-ready] .typed {
-    margin-block: auto;
-  }
-
-  .test[data-mode='scan'] .typed {
-    display: none;
-  }
-
-  /* ------------------------------------------------------------ the keys -- */
-
-  /* They move between steps, which needs script. */
-  .keys {
-    display: none;
-    gap: 0.6rem;
-    justify-content: center;
-  }
-
-  .test[data-ready]:not([data-mode='apple']):not([data-mode='browser']) .keys {
-    display: flex;
-  }
-
-  .key {
-    display: grid;
-    place-items: center;
-    width: 5rem;
-    height: 3.5rem;
-    border: 1px solid var(--color-hair-strong);
-    border-block-end-width: 5px;
-    border-radius: 0.8rem;
-    background: var(--color-raise);
-    font-family: var(--font-mono);
-    font-size: var(--text-base);
-    font-weight: 500;
-    color: var(--color-muted);
-    cursor: pointer;
-    transition:
-      transform 220ms var(--ease-out),
-      border-color 220ms var(--ease-out),
-      background-color 220ms var(--ease-out),
-      color 220ms var(--ease-out);
-  }
-
-  .key:disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  .key[data-state='now'] {
-    border-color: var(--color-brand);
-    color: var(--color-brand-ink);
-  }
-
-  /* Pressed: the travel is spent and the cap is lit. */
-  .key[data-state='done'] {
-    transform: translateY(4px);
-    border-color: var(--color-brand);
-    border-block-end-width: 1px;
-    height: calc(3.5rem - 4px);
-    background: var(--color-brand);
-    color: var(--color-on-brand);
   }
 
   /* ----------------------------------------------------------- the stage -- */
@@ -709,10 +529,10 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
     margin-block-start: 3rem;
   }
 
-  /* On a phone the step sits at the foot of the screen, under the thumb. */
+  /* The step sits in the upper middle of the screen, the first thing seen. */
   .test[data-ready] .panels {
     margin-block-start: 0;
-    padding-block-start: 1.5rem;
+    padding-block-start: clamp(2.5rem, 12svh, 6rem);
   }
 
   .panel,
@@ -1018,21 +838,9 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
 
   /* --------------------------------------------------------- wide screens -- */
 
-  /* With room to spare, the step sits under the word rather than at the foot
-     of a tall window. */
   @media (min-width: 48rem) {
     .test[data-ready]:not([data-mode='scan']) {
-      min-height: 0;
       padding-block: 2rem 5rem;
-    }
-
-    .test[data-ready] .typed {
-      margin-block: 0;
-    }
-
-    .test[data-ready] .panels,
-    .notice {
-      padding-block-start: 2.5rem;
     }
   }
 
@@ -1050,12 +858,6 @@ const inChrome = `intent://${address.replace(/^https?:\/\//, '')}#Intent;scheme=
       justify-items: start;
       justify-self: end;
       padding-inline-end: 2rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .word__caret[data-on]::after {
-      animation: none;
     }
   }
 </style>

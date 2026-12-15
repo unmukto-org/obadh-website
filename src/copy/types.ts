@@ -238,8 +238,6 @@ export interface TestContent {
   meta: Meta;
   /** The page's own name: small, above everything, the same on every screen. */
   heading: string;
-  /** Read out in place of the large Bangla word that fills as the steps are done. */
-  wordLabel: string;
   /** `{n}` and `{total}` are filled in. */
   count: string;
   back: string;

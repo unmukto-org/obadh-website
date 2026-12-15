@@ -12,7 +12,6 @@ export const test: TestContent = {
   },
 
   heading: 'Test Obadh on Android',
-  wordLabel: 'Obadh, written in Bangla',
   count: 'Step {n} of {total}',
   back: 'Back',
 

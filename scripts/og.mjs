@@ -12,7 +12,8 @@
  * strict, and the obvious spelling is usually the wrong one: `bhalobasa` gives
  * ভালবাসা, not ভালোবাসা. A keyboard has autocorrect; an image does not.
  *
- *   node scripts/og.mjs
+ *   node scripts/og.mjs          every card
+ *   node scripts/og.mjs test     only the cards named
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -107,6 +108,18 @@ const CARDS = [
     roman: 'ami tOmay bhalObasi',
     bangla: 'আমি তোমায় ভালোবাসি',
     bar: ['ভালোবাসি', 'ভালবাসি'],
+  },
+  {
+    // Shared as an invitation to the Android test. The site-wide product line
+    // names iPhone, iPad and Mac, which is the wrong promise on this card, so
+    // it says what the reader is asked to do instead. English only, like the
+    // page.
+    name: 'test',
+    locales: ['en'],
+    en: { title: 'Test Obadh on Android', product: 'Help Obadh go public on Google Play' },
+    roman: 'obadh ekhon enDroyeDe',
+    bangla: 'অবাধ এখন এন্ড্রয়েডে',
+    bar: ['এন্ড্রয়েডে', 'এন্দ্রয়েডে'],
   },
   {
     name: 'developers',
@@ -297,7 +310,7 @@ function page(card, locale) {
       </div>
       <div class="title"${bn ? ' lang="bn"' : ''}>${copy.title}</div>
       <div>
-        <div class="product"${bn ? ' lang="bn"' : ''}>${PRODUCT[locale]}</div>
+        <div class="product"${bn ? ' lang="bn"' : ''}>${copy.product ?? PRODUCT[locale]}</div>
         <div class="site">${SITE}</div>
       </div>
     </div>
@@ -317,8 +330,10 @@ const tab = await context.newPage();
 
 let overflowed = 0;
 
+const only = process.argv.slice(2);
 for (const card of CARDS) {
-  for (const locale of ['en', 'bn']) {
+  if (only.length && !only.includes(card.name)) continue;
+  for (const locale of card.locales ?? ['en', 'bn']) {
     await tab.setContent(page(card, locale), { waitUntil: 'load' });
     await tab.evaluate(() => document.fonts.ready);
 

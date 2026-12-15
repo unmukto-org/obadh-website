@@ -8,7 +8,7 @@ import type { TestContent } from '../types';
 export const test: TestContent = {
   meta: {
     title: 'Test Obadh on Android',
-    description: 'Join the Obadh for Android test on Google Play in three steps.',
+    description: 'Join the Obadh for Android test on Google Play in three steps, and help Obadh go public.',
   },
 
   heading: 'Test Obadh on Android',

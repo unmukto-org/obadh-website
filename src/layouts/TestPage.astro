@@ -5,8 +5,11 @@
  * Three steps, one to a screen: the Google Group (Play Console's Alpha track
  * takes its testers from it), the opt-in page, then the store listing. Each
  * screen is a heading, a line and the one button that opens the place where
- * the next tap happens. When the reader comes back, by the back button or by
- * switching back to the tab, the page has moved on to the next step.
+ * the next tap happens. That place opens in a new tab, so this page is never
+ * replaced: on Android the back button closes the new tab and lands here, and
+ * on a computer the reader switches back. Either way the page has moved on to
+ * the next step. On Android the install step opens the Play Store app with a
+ * market:// link instead, which leaves this page where it is too.
  *
  * Progress is the name being typed. অবাধ is three pieces on a phonetic
  * keyboard, `o`, `ba` and `dh`, so each step done presses one key and writes
@@ -139,7 +142,13 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
                   {step.heading}
                 </h2>
                 <p class="stage__line">{step.line}</p>
-                <a class="btn btn-primary stage__go" href={targets[index]} data-go={index}>
+                <a
+                  class="btn btn-primary stage__go"
+                  href={targets[index]}
+                  target="_blank"
+                  rel="noopener"
+                  data-go={index}
+                >
                   {step.button}
                 </a>
                 <div class="panel__quiet">
@@ -179,11 +188,11 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
               <span data-share-label>{c.finished.share.button}</span>
             </button>
             <p class="panel__pills">
-              <a class="pill" href={LINKS.discord}>
+              <a class="pill" href={LINKS.discord} target="_blank" rel="noopener">
                 <BrandIcon name="discord" size={18} />
                 <span>{c.finished.feedback.discord}</span>
               </a>
-              <a class="pill" href={LINKS.androidTest.issues}>
+              <a class="pill" href={LINKS.androidTest.issues} target="_blank" rel="noopener">
                 <BrandIcon name="github" size={18} />
                 <span>{c.finished.feedback.github}</span>
               </a>
@@ -292,6 +301,8 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
     let shown = -1;
     let turn = 0;
     let waiting = 0;
+    /** Set once the reader has left this page for the step they opened. */
+    let away = false;
 
     const mode = (name: string) => {
       root.dataset.mode = name;
@@ -353,9 +364,13 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
       show(step, true);
     };
 
-    /** Back on the page after a step's button: that step is done. */
-    const arrive = () => {
+    /** Back on the page after a step's button: that step is done. A fresh load
+        or a restore from the back/forward cache is a return on its own; a tab
+        coming forward or the window taking focus is one only after it left. */
+    const arrive = (event: Event) => {
       if (document.visibilityState !== 'visible' || state.pending === null) return;
+      if (event.type !== 'pageshow' && !away) return;
+      away = false;
       const next = Math.min(state.pending + 1, finished);
       state = { ...state, step: next, pending: null };
       save(state);
@@ -377,17 +392,35 @@ const addressShown = address.replace(/^https?:\/\//, '').replace(/\/$/, '');
       const phone = root.querySelector<HTMLElement>('[data-phone]');
       if (phone) phone.hidden = !computer;
 
+      /* On Android the Play Store app installs, so the last step hands over to
+         it directly instead of opening a tab that only redirects. */
+      const install = root.querySelector<HTMLAnchorElement>(`[data-go="${finished - 1}"]`);
+      if (platform === 'android' && install) {
+        install.href = 'market://details?id=org.unmukto.obadh';
+        install.removeAttribute('target');
+      }
+
       for (const go of all<HTMLAnchorElement>('[data-go]')) {
         go.addEventListener('click', () => {
+          away = false;
           state = { ...state, pending: Number(go.dataset.go), here: state.here || computer };
           save(state);
         });
       }
 
-      // Back from Google comes out of the back/forward cache, which runs no
-      // script again, or as a fresh load, or as the tab coming forward.
+      const leave = () => {
+        if (state.pending !== null) away = true;
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') leave();
+      });
+      window.addEventListener('blur', leave);
+
+      // Back from Google: the new tab closing or being switched away from, the
+      // window taking focus again, or (from an older visit) a fresh load.
       window.addEventListener('pageshow', arrive);
       document.addEventListener('visibilitychange', arrive);
+      window.addEventListener('focus', arrive);
 
       for (const key of keys) {
         key.addEventListener('click', () => move(Number(key.dataset.key)));

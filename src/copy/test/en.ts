@@ -58,7 +58,7 @@ export const test: TestContent = {
       answer:
         'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row.',
     },
-    share: { button: 'Share this page', copied: 'Link copied' },
+    share: { button: 'Share Obadh', copied: 'Link copied' },
     feedback: { discord: 'Talk on Discord', github: 'Report on GitHub' },
   },
 

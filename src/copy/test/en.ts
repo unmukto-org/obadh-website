@@ -52,11 +52,11 @@ export const test: TestContent = {
 
   finished: {
     heading: 'You’re in',
-    line: 'Keep Obadh installed for 14 days.',
+    line: 'Help Obadh go public: keep it installed for 14 days.',
     hint: {
-      ask: 'Why 14 days?',
+      ask: 'How does that help?',
       answer:
-        'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row.',
+        'Google Play makes a new app public only after at least 12 testers have stayed in its test for 14 days in a row. Sharing Obadh brings in more testers.',
     },
     share: { button: 'Share Obadh', copied: 'Link copied' },
     feedback: { discord: 'Talk on Discord', github: 'Report on GitHub' },
